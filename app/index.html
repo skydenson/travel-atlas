@@ -425,6 +425,16 @@ html[data-theme="dark"] .globe-tooltip{
 /* Keep panel content clear of the rail so nothing sits underneath it. */
 .wrap{padding-right:30px}
 @media print{ .scrollrail{display:none} }
+/* Phones: modules run edge to edge and a few pixels past it, like a chart laid on a table larger
+   than the screen. The rail slims to a hairline that floats over the bleed; an invisible strip to
+   its left keeps it as easy to grab as before. Header, year bar and nav keep their own gutters. */
+@media (max-width:600px){
+  .wrap{padding-left:max(14px, env(safe-area-inset-left, 0px)); padding-right:max(14px, env(safe-area-inset-right, 0px))}
+  .wrap>.grid{margin-left:-20px; margin-right:-20px}
+  .scrollrail{width:7px; background:transparent; border-left:0}
+  .scrollrail::before{content:""; position:absolute; top:0; bottom:0; left:-14px; right:0}
+  .scrollthumb{left:1px; right:1px; border-width:0; box-shadow:0 0 0 1px rgba(var(--bg-rgb),.55)}
+}
 /* The same rail laid sideways, for strips that scroll left and right (Voyage Log): the native bar is hidden
    and this one tracks, drags and pages exactly like the page rail. */
 .hrail{position:relative; height:12px; margin:6px 6px 2px; border-radius:999px; touch-action:none;
