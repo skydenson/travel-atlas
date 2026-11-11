@@ -1,0 +1,14 @@
+{
+  "_about": "Hand kept rules the pipeline applies. Edit here, not in code. Places map airport codes and short names to the city the atlas uses.",
+  "places": {
+    "IAH": "Houston", "HOU": "Houston", "LAX": "Los Angeles", "SFO": "San Francisco", "LAS": "Las Vegas",
+    "JFK": "New York", "LGA": "New York", "EWR": "New York", "MCO": "Orlando", "HNL": "Honolulu", "DFW": "Dallas",
+    "YYZ": "Toronto", "ICN": "Seoul", "HND": "Tokyo", "NRT": "Tokyo", "ZRH": "Zurich", "LHR": "London",
+    "AMS": "Amsterdam", "CPH": "Copenhagen", "DXB": "Dubai", "HAN": "Hanoi", "JB": "Johor Bahru"
+  },
+  "countsAs": {
+    "Bollendorf": "Luxembourg",
+    "Puerto Princesa": "El Nido"
+  },
+  "seaArrival": "Oversea"
+}

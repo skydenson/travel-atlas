@@ -1,0 +1,36 @@
+name: Data check and build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Read the workbook
+        run: node pipeline/parse.mjs data/Travel_Log.xlsx
+      - name: Compare with the shipped atlas
+        run: node pipeline/compare.mjs
+      - name: Build the single file atlas
+        run: node pipeline/build.mjs
+      - name: Report
+        if: always()
+        run: |
+          cat data/report.md >> "$GITHUB_STEP_SUMMARY"
+          cat data/compare.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas
+          path: |
+            dist/index.html
+            data/*.md
+            data/*.json
+      - name: Fail on workbook errors
+        run: node pipeline/parse.mjs data/Travel_Log.xlsx --check
