@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Travel Atlas</string>
+    <string name="title_activity_main">Travel Atlas</string>
+    <string name="package_name">com.skydenson.travelatlas</string>
+    <string name="custom_url_scheme">com.skydenson.travelatlas</string>
+</resources>

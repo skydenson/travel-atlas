@@ -8,9 +8,14 @@
     "test": "node pipeline/parse.mjs data/Travel_Log.xlsx --check && node pipeline/build.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "8.5.3",
+    "@capacitor/core": "8.5.3",
     "d3": "7.9.0",
     "globe.gl": "2.44.1",
     "topojson-client": "3.1.0",
     "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.3"
   }
 }

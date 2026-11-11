@@ -1,2 +1,7 @@
 node_modules/
 dist/
+www/
+*.jks
+*.keystore
+*.p12
+!android/preview.jks

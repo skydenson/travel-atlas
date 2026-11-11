@@ -1,0 +1,78 @@
+name: Android app
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'android/**', 'pipeline/**', 'package.json', 'package-lock.json', 'capacitor.config.json', '.github/workflows/apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      APP_VERSION_CODE: ${{ github.run_number }}
+      APP_VERSION_NAME: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the page
+        run: node pipeline/build.mjs
+      - name: Build the app files (local libraries, bundled fonts)
+        run: node pipeline/build-app.mjs
+      - name: Copy into the Android project
+        run: npx cap sync android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - uses: android-actions/setup-android@v3
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KS_B64" ] && [ -n "$KS_PW" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "::add-mask::$KS_PW"
+            echo "ANDROID_KEYSTORE_PASSWORD=$KS_PW" >> "$GITHUB_ENV"
+            echo "KEY_KIND=release" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Release key secrets are not set; signing with the preview key in android/preview.jks"
+            echo "ANDROID_KEYSTORE_PATH=$GITHUB_WORKSPACE/android/preview.jks" >> "$GITHUB_ENV"
+            echo "ANDROID_KEYSTORE_PASSWORD=previewkey" >> "$GITHUB_ENV"
+            echo "KEY_KIND=preview" >> "$GITHUB_ENV"
+          fi
+      - name: Build the APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew --no-daemon assembleRelease
+      - name: Name the APK
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/TravelAtlas-$APP_VERSION_NAME.apk"
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TravelAtlas-${{ env.APP_VERSION_NAME }}
+          path: out/*.apk
+      - name: Publish a release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.APP_VERSION_NAME }}
+          name: Travel Atlas ${{ env.APP_VERSION_NAME }}
+          prerelease: ${{ env.KEY_KIND == 'preview' }}
+          body: |
+            Built from ${{ github.sha }}. Signed with the ${{ env.KEY_KIND }} key.
+          files: out/*.apk

@@ -1,0 +1,8 @@
+{
+  "appId": "com.skydenson.travelatlas",
+  "appName": "Travel Atlas",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#EBDBB2"
+  }
+}
