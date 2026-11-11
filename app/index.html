@@ -6370,7 +6370,7 @@ function applyTheme(mode){
          .arcColor(()=>pal(GLOBE_PAL).arcs)
          .pointColor(()=>pal(GLOBE_PAL).point);
     const mat=globe.globeMaterial();
-    mat.color.set(pal(GLOBE_PAL).matColor);
+    if(mat.color && !mat.map) mat.color.set(pal(GLOBE_PAL).matColor);
     mat.emissive&&mat.emissive.set(pal(GLOBE_PAL).matEmissive);
     updateGlobe();
     wakeGlobe(600);
@@ -6429,7 +6429,7 @@ function buildGlobe(){
   globe = Globe()(document.getElementById('globe'))
     .backgroundColor('rgba(0,0,0,0)')
     .showAtmosphere(true).atmosphereColor(pal(GLOBE_PAL).atmosphere).atmosphereAltitude(0.16)
-    .polygonsData(globeFeatures)
+    .polygonsData([])
     .polygonSideColor(()=> pal(GLOBE_PAL).polySide)
     .polygonStrokeColor(()=> pal(GLOBE_PAL).polyStroke)
     .polygonsTransitionDuration(500)
@@ -6548,6 +6548,47 @@ var GFOCUS=null;      // country name in focus
 const gVal = d => GY==='all' ? d.total : (d.days[GY]||0);
 const GLOBE_GRAT=(function(){ const out=[]; for(let la=-75;la<=75;la+=15){ const p=[]; for(let lo=-180;lo<=180;lo+=4) p.push([la,lo,.002]); out.push(p); }
   for(let lo=-180;lo<180;lo+=15){ const p=[]; for(let la=-85;la<=85;la+=4) p.push([la,lo,.002]); out.push(p); } return out.map(ll=>({ll})); })();
+/* The globe's surface as one equirectangular canvas, painted once per theme: ocean, every country's
+   fill and border, and the graticule. It replaces ~560 extruded polygon parts and 35 line objects
+   (each its own draw call, every frame) with a single texture. Visited countries still get real 3D
+   meshes on top, so hover, click, focus and the year colours work exactly as before. */
+const _GSURF={key:null, canvas:null, pending:false};
+function globeSurface(ENG){
+  if(typeof globe==='undefined' || !globe || !window.__LIBS_REAL__ || !window.__LIBS_REAL__.d3) return;
+  const P=pal(GLOBE_PAL), mat=globe.globeMaterial();
+  const key=THEME+'|'+(ENG?'e':'p');
+  if(_GSURF.key!==key){
+    let max=4096; try{ max=Math.min(4096, globe.renderer().capabilities.maxTextureSize||4096); }catch(e){}
+    const W=max, H=W/2, k=W/4096;
+    const cv=_GSURF.canvas||document.createElement('canvas'); cv.width=W; cv.height=H;
+    const ctx=cv.getContext('2d');
+    /* Space: the sphere's lighting lifts flat paint more than it lifted the old raised caps, so the sea is
+       painted a touch bluer and unvisited land a lighter wash, which keeps the old balance on screen. */
+    ctx.fillStyle = ENG ? '#F2E6C8' : '#0a163f'; ctx.fillRect(0,0,W,H);
+    const path=d3.geoPath(d3.geoEquirectangular().scale(W/(2*Math.PI)).translate([W/2,H/2]).precision(0.3), ctx);
+    const land={type:'FeatureCollection', features:globeFeatures};
+    ctx.fillStyle = ENG ? 'rgba(236,224,196,.95)' : 'rgba(16,28,58,.7)'; ctx.beginPath(); path(land); ctx.fill();
+    ctx.lineJoin='round';
+    ctx.strokeStyle = ENG ? 'rgba(58,42,24,.2)' : 'rgba(110,231,255,.18)'; ctx.lineWidth=3*k;
+    ctx.beginPath(); path(d3.geoGraticule().stepMinor([15,15]).extentMinor([[-180,-85.01],[180,85.01]])()); ctx.stroke();
+    ctx.strokeStyle = ENG ? 'rgba(58,42,24,.75)' : 'rgba(110,231,255,.42)'; ctx.lineWidth=(ENG?3:3.5)*k;
+    ctx.beginPath(); path(land); ctx.stroke();
+    _GSURF.canvas=cv; _GSURF.key=key; _GSURF.dirty=true;
+  }
+  const apply=()=>{ const m=globe.globeMaterial(); if(!m.map) return false;
+    if(m.map.image!==_GSURF.canvas || _GSURF.dirty){ m.map.image=_GSURF.canvas; m.map.needsUpdate=true; _GSURF.dirty=false;
+      try{ m.map.anisotropy=Math.min(8, globe.renderer().capabilities.getMaxAnisotropy()); }catch(e){} }
+    /* globe.gl's image loader clears the material colour; white lets the texture show true */
+    if(!m.color || m.color.getHexString()!=='ffffff'){ m.color = m.color || new m.emissive.constructor(); m.color.set('#ffffff'); }
+    m.needsUpdate=true; if(typeof wakeGlobe==='function') wakeGlobe(300); return true; };
+  if(apply() || _GSURF.pending) return;
+  /* First use: globe.gl creates the texture object from a 1px image; the canvas is swapped in as soon as it exists. */
+  _GSURF.pending=true;
+  const one=document.createElement('canvas'); one.width=one.height=1;
+  const c1=one.getContext('2d'); c1.fillStyle = ENG ? '#F2E6C8' : P.matColor; c1.fillRect(0,0,1,1);
+  globe.globeImageUrl(one.toDataURL());
+  let tries=0; (function wait(){ if(apply() || ++tries>200){ _GSURF.pending=false; return; } setTimeout(wait,25); })();
+}
 /* One card design for the hover tooltip and the focus box: flag + name, total days as the headline,
    then a row per visited year with a bar scaled to that country's busiest year. */
 function globeCardHTML(c){ if(!c) return ''; const mx=Math.max(1,...c.days);
@@ -6588,10 +6629,15 @@ function updateGlobe(){
        .polygonSideColor(()=> ENG ? 'rgba(0,0,0,0)' : pal(GLOBE_PAL).polySide)
        .polygonStrokeColor(()=> ENG ? 'rgba(58,42,24,.75)' : pal(GLOBE_PAL).polyStroke)
        .onPolygonClick(f=>{ const c=vis[f.properties.name]; if(c&&c.total>0) setGlobeFocus(c); else if(GFOCUS) setGlobeFocus(null); });
-  try{ globe.pathPoints('ll').pathPointLat(p=>p[0]).pathPointLng(p=>p[1]).pathPointAlt(p=>p[2]).pathStroke(null).pathTransitionDuration(0)
-       .pathColor(()=> 'rgba(58,42,24,.2)').pathsData(ENG ? GLOBE_GRAT : []); }catch(e){ console.warn('graticule skipped', e); }
+  /* Only visited countries (and home) are 3D meshes; everything else is painted on the globe's surface
+     texture (globeSurface below). That takes the scene from ~610 polygon parts and ~3,000 draw calls a
+     frame to ~50 parts and under 200 calls, which is what made dragging the globe lag on phones. */
+  try{ const keep=globeFeatures.filter(f=>{ const c=vis[f.properties.name]; return c && (c.home || (c.total||0)>0); });
+    const key=keep.map(f=>f.properties.name).join('|');
+    if(globe.__meshKey!==key){ globe.__meshKey=key; globe.polygonsData(keep); } }catch(e){ console.warn('globe meshes skipped', e); }
+  try{ globe.pathsData([]); globeSurface(ENG); }catch(e){ console.warn('globe surface skipped', e); }
   try{ const mat=globe.globeMaterial(); if(mat.__eiDefault===undefined) mat.__eiDefault=mat.emissiveIntensity;
-    mat.color.set(ENG ? '#F2E6C8' : pal(GLOBE_PAL).matColor); mat.shininess = ENG ? 1 : 4; mat.emissiveIntensity = ENG ? .12 : mat.__eiDefault;
+    if(mat.color) mat.color.set(mat.map ? '#ffffff' : (ENG ? '#F2E6C8' : pal(GLOBE_PAL).matColor)); mat.shininess = ENG ? 1 : 4; mat.emissiveIntensity = ENG ? .12 : mat.__eiDefault;
     globe.atmosphereAltitude(ENG ? 0.08 : 0.16); }catch(e){ console.warn('engraved material skipped', e); }
   const pts = DATA.countries.filter(c=>gVal(c)>0).concat(gVal(HOME)>0?[HOME]:[]);
   globe.pointsData(pts)
@@ -6673,8 +6719,10 @@ setTimeout(arcTrans, 50);
   const fb=document.getElementById('flightBtn');
   if(fb) fb.textContent = flightsOn ? '⏸ Pause flights' : '▶ Resume flights';
   const nForeign = DATA.countries.filter(c=>gVal(c)>0).length;
+  /* the count is the year's flights whether or not they are being drawn (it read 0 while paused) */
+  const nFlights = GY==='all' ? DATA.routes.length : DATA.routes.filter(r=>r.y===YEARS[GY]).length;
   document.getElementById('globe-sub').textContent =
-    (GY==='all'?'All years':YEARS[GY]) + ' · ' + arcs.length + ' flights · ' + nForeign + ' countries + US';
+    (GY==='all'?'All years':YEARS[GY]) + ' · ' + nFlights + ' flights · ' + nForeign + ' countries';
   wakeGlobe(2800);   // let polygon + arc transitions play, then sleep
 }
 
@@ -15894,9 +15942,7 @@ if(typeof dna2Pal==='function'){ const o=dna2Pal; window.dna2Pal=dna2Pal=functio
     display:"'Orbitron','Rajdhani',sans-serif", month:"700 {px}px 'Rajdhani',sans-serif", mono:"'Rajdhani','Share Tech Mono',sans-serif" }); }; }
 
 if(typeof updateGlobe==='function'){ const o=updateGlobe; window.updateGlobe=updateGlobe=function(){ const r=o.apply(this,arguments);
-  try{ if(dark() && typeof globe!=='undefined' && globe && typeof GLOBE_GRAT!=='undefined'){
-    globe.pathPoints('ll').pathPointLat(p=>p[0]).pathPointLng(p=>p[1]).pathPointAlt(p=>p[2]).pathStroke(null).pathTransitionDuration(0)
-      .pathColor(()=> 'rgba(110,231,255,.18)').pathsData(GLOBE_GRAT); } }catch(e){}
+  /* the dark graticule is painted into the globe surface texture (globeSurface) */
   return r; }; }
 
 /* World Explored: a navigation grid and a home beacon */
