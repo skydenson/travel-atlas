@@ -434,6 +434,8 @@ html[data-theme="dark"] .globe-tooltip{
   .scrollrail{width:7px; background:transparent; border-left:0}
   .scrollrail::before{content:""; position:absolute; top:0; bottom:0; left:-14px; right:0}
   .scrollthumb{left:1px; right:1px; border-width:0; box-shadow:0 0 0 1px rgba(var(--bg-rgb),.55)}
+  /* the World Explored scroll stays a little narrower than the bled module, so both rods show */
+  #fog-panel .we-cart, #fog2-panel .we-cart{left:26px; right:26px}
 }
 /* The same rail laid sideways, for strips that scroll left and right (Voyage Log): the native bar is hidden
    and this one tracks, drags and pages exactly like the page rail. */
@@ -3356,10 +3358,20 @@ html[data-theme="dark"] #map2d-panel .ry-seg-n{font-family:'Orbitron',sans-serif
 #map2d-panel .ry-seg-c{font:9px var(--rt-mono); color:var(--ink-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:auto}
 #map2d-panel .ry-seg.narrow{padding:6px 4px; align-items:center}
 #map2d-panel .ry-seg.narrow .ry-seg-n,#map2d-panel .ry-seg.narrow .ry-seg-d,#map2d-panel .ry-seg.narrow .ry-seg-c{display:none}
-#map2d-panel .ry-play{position:absolute; top:0; bottom:0; left:50%; width:1px; background:var(--rt-focus); pointer-events:none; z-index:5; opacity:.75}
+#map2d-panel .ry-play{position:absolute; top:0; bottom:0; left:var(--ry-lead,50%); width:1px; background:var(--rt-focus); pointer-events:none; z-index:5; opacity:.75}
 #map2d-panel .ry-play::before{content:""; position:absolute; top:0; left:-3px; border:3.5px solid transparent; border-top:5px solid var(--rt-focus)}
 #map2d-panel .ry-step{position:absolute; top:50%; transform:translateY(-50%); width:30px; height:30px; padding:0; cursor:pointer; z-index:6; font:17px/1 var(--rt-mono); color:var(--rt-ac); background:var(--rt-surface); border:1px solid var(--rt-ac); border-radius:50%; opacity:0; pointer-events:none; left:10px; transition:opacity .22s}
 #map2d-panel .ry-step.next{left:auto; right:10px}
+/* The gutters either side of the year: hatched like the unmapped edge of a chart, headed by the
+   neighbouring year, so the space before Jan 1 and after Dec 31 reads as the year's margin. */
+#map2d-panel .ry-cap{position:absolute; top:0; bottom:0; pointer-events:none;
+  background:repeating-linear-gradient(-45deg, color-mix(in srgb, var(--rt-line) 55%, transparent) 0 1px, transparent 1px 7px)}
+#map2d-panel .ry-cap.l{left:0; border-right:1px solid var(--rt-line)}
+#map2d-panel .ry-cap.r{border-left:1px solid var(--rt-line)}
+#map2d-panel .ry-cap b{position:absolute; top:0; height:26px; display:flex; align-items:center; font:700 9.5px var(--rt-mono); letter-spacing:.16em; color:var(--ink-faint); white-space:nowrap}
+#map2d-panel .ry-cap.l b{right:8px}
+#map2d-panel .ry-cap.r b{left:8px}
+#map2d-panel .ry-step{top:calc(50% + 13px)}
 #map2d-panel .ry-step.show{opacity:1; pointer-events:auto}
 
 /* ---- modes, under the year ---- */
@@ -5704,8 +5716,8 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
             <button type="button" class="ry-playbtn" id="ryPlay" aria-label="Play the year" aria-pressed="false">▶︎</button>
             <div class="ry-prog" id="ryProg"><div class="ry-prog-rail"></div><div class="ry-prog-ticks"></div><div class="ry-prog-fill" id="ryFill"></div><span class="ry-prog-cap" id="ryCap"></span><button type="button" class="ry-prog-knob" id="ryKnob" role="slider" aria-label="Scrub the year" aria-valuemin="1" aria-valuemax="365" aria-valuenow="1"></button></div>
           </div>
-          <div class="ry-ribbon">
-            <div class="ry-scroll" id="ryScroll"><div class="ry-track" id="ryTrack"><div class="ry-months" id="ryMonths"></div><div class="ry-segs" id="rySegs"></div></div></div>
+          <div class="ry-ribbon" id="ryRibbon">
+            <div class="ry-scroll" id="ryScroll"><div class="ry-track" id="ryTrack"><div id="ryCaps"></div><div class="ry-months" id="ryMonths"></div><div class="ry-segs" id="rySegs"></div></div></div>
             <div class="ry-play" aria-hidden="true"></div>
             <button type="button" class="ry-step prev" id="ryPrev" title="Previous year">&#8249;</button>
             <button type="button" class="ry-step next" id="ryNext" title="Next year">&#8250;</button>
@@ -14573,8 +14585,13 @@ function yoBuild(){ Y.rows=D.rows[Y.year]||[]; Y.n=yoDaysIn(Y.year);
   $('ryYearList').innerHTML=YRS.map(y=>`<button type="button" class="ry-yy" data-y="${y}" aria-current="${y===Y.year}">${y}</button>`).join('');
   $('ryYearList').querySelectorAll('.ry-yy').forEach(b=>b.onclick=()=>{ $('ryYearList').classList.remove('open'); $('ryYearBtn').setAttribute('aria-expanded','false'); yoSetYear(+b.dataset.y,0); });
   syncHead();
-  const sc=$('ryScroll'), lead=Math.round((sc.clientWidth||600)/2), ppd=Y.ppd;
-  $('ryTrack').style.width=(Y.n*ppd+2*lead)+'px';
+  /* The playhead sits a quarter of the way in (half on wide screens is too much empty strip on a phone):
+     a short lead-in before Jan 1, and a long lead-out so Dec 31 can still reach the playhead. */
+  const sc=$('ryScroll'), cw=sc.clientWidth||600, lead=Math.max(64,Math.round(cw*.25)), tail=cw-lead, ppd=Y.ppd;
+  $('ryRibbon').style.setProperty('--ry-lead',lead+'px');
+  $('ryTrack').style.width=(Y.n*ppd+lead+tail)+'px';
+  const yi=YRS.indexOf(Y.year), pv=YRS[yi-1], nx=YRS[yi+1];
+  $('ryCaps').innerHTML=`<div class="ry-cap l" style="width:${lead}px">${pv?`<b>${pv}</b>`:''}</div><div class="ry-cap r" style="left:${lead+Y.n*ppd}px;width:${tail}px">${nx?`<b>${nx}</b>`:''}</div>`;
   $('ryMonths').innerHTML=d3.range(12).map(m=>{ const a=Math.round((Date.UTC(Y.year,m,1)-Date.UTC(Y.year,0,1))/DAY), b=Math.round((Date.UTC(Y.year,m+1,1)-Date.UTC(Y.year,0,1))/DAY);
     return `<div class="ry-month${m%3===0?' q':''}" style="left:${lead+a*ppd}px;width:${(b-a)*ppd}px">${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m]}</div>`; }).join('');
   $('rySegs').innerHTML=Y.rows.map((r,i)=>{ const w=r.days*ppd-3; return `<button type="button" class="ry-seg${r.k==='state'?' home':''}${w<64?' narrow':''}" data-i="${i}" style="left:${lead+r.a*ppd+1}px;width:${w}px" title="${r.name} · ${fmtMD(r.s)} – ${fmtMD(r.e)}">
