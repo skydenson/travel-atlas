@@ -1,6 +1,6 @@
 {
  "firstDate": "2022-01-07",
- "lastDate": "2027-01-19",
+ "lastDate": "2027-01-09",
  "legs": [
   {
    "date": "2022-01-07",
@@ -3322,25 +3322,12 @@
    "mode": "plane",
    "dep": "Dubai",
    "via": null,
-   "arr": "Houston",
-   "flag": "🇺🇸",
-   "notes": null,
-   "provider": null,
-   "sheet": 2027,
-   "row": 6,
-   "section": "AMERICA"
-  },
-  {
-   "date": "2027-01-19",
-   "mode": "plane",
-   "dep": "Houston",
-   "via": null,
    "arr": "New York City",
    "flag": "🇺🇸",
    "notes": null,
    "provider": null,
    "sheet": 2027,
-   "row": 7,
+   "row": 6,
    "section": "AMERICA"
   }
  ],
