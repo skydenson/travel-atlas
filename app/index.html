@@ -436,6 +436,9 @@ html[data-theme="dark"] .globe-tooltip{
   .scrollthumb{left:1px; right:1px; border-width:0; box-shadow:0 0 0 1px rgba(var(--bg-rgb),.55)}
   /* the World Explored scroll stays a little narrower than the bled module, so both rods show */
   #fog-panel .we-cart, #fog2-panel .we-cart{left:26px; right:26px}
+  /* The routes map keeps its sea inside the screen: the module still bleeds, but the chart sits
+     framed in the module's own paper with a margin, like a map mounted on a board. */
+  #map2d-panel .rt-stage{margin:14px 18px 0; border:1px solid var(--rt-line); border-radius:3px; overflow:hidden}
 }
 /* The same rail laid sideways, for strips that scroll left and right (Voyage Log): the native bar is hidden
    and this one tracks, drags and pages exactly like the page rail. */
