@@ -3971,8 +3971,8 @@ html[data-theme="light"] #tly-panel.tl-on::before,html[data-theme="light"] #tly-
 .tl-tabs{position:relative; z-index:1; display:flex; gap:0; margin-left:132px; padding-left:6px; overflow-x:auto; scrollbar-width:none}
 .tl-tabs::-webkit-scrollbar{display:none}
 .tl-tab{all:unset; cursor:pointer; flex:none; position:relative; margin-right:-6px; padding:8px 13px 12px; border-radius:7px 7px 0 0;
-  font:400 15px/1 var(--fellsc); letter-spacing:.04em; color:rgba(58,42,24,.72);
-  background:linear-gradient(180deg,hsl(calc(38 + var(--i) * 4),42%,calc(78% - var(--i) * 2%)),hsl(calc(38 + var(--i) * 4),38%,calc(72% - var(--i) * 2%)));
+  font:400 16px/1 var(--fellsc); letter-spacing:.05em; color:rgba(58,42,24,.9);
+  background:linear-gradient(180deg,hsl(40,44%,calc(82% - var(--i) * 2.5%)),hsl(38,38%,calc(75% - var(--i) * 2.5%)));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),1px -1px 3px rgba(58,40,18,.15); transform:translateY(8px); transition:transform .2s ease}
 .tl-tab:hover{transform:translateY(4px)}
 .tl-tab.on{z-index:3; transform:translateY(0); color:#3A2A18; background:#FBF6E8; box-shadow:0 -2px 4px rgba(58,40,18,.15)}
@@ -9096,7 +9096,7 @@ function openTripInline(t, col){
 /* ===== This Time Last Year (below Year over Year; follows top year selector) ===== */
 function updateLastYear(){
   const host=document.getElementById('tly-strip'); if(!host) return;
-  yearPillRow('tlyYears', YEARS, TLY_YEAR, v=>{ TLY_YEAR=v; updateLastYear(); });
+  { const cy=new Date().getFullYear(); yearPillRow('tlyYears', YEARS.filter(v=>v<cy), TLY_YEAR, v=>{ TLY_YEAR=v; updateLastYear(); }); }
   const DAY=86400000, P=iso=>new Date(iso+'T00:00:00');
   const now=new Date();
   const sel = (TLY_YEAR!=='all') ? TLY_YEAR : null;   // ALL = default (last calendar year)
@@ -15457,7 +15457,10 @@ function cardHTML(o){
     <div class="tl-head">${head}</div>
     <ul class="tl-notes">${notes.map(n=>`<li>${n}</li>`).join('')}</ul>`;
 }
-function tabs(){ const t=$('tlTabs'), opts=[['all','Last year']].concat(YEARS.map(y=>[y,String(y)]));
+/* Only years whose same date has already passed: this year is today, not a memory, and next year has not
+   happened. Last year is the first tab, so it is not repeated as a number. */
+const TLY_PAST=()=>{ const y=new Date().getFullYear(); return YEARS.filter(v=>v<y-1); };
+function tabs(){ const t=$('tlTabs'); if(TLY_YEAR!=='all'&&!TLY_PAST().includes(TLY_YEAR)) TLY_YEAR='all'; const opts=[['all','Last year']].concat(TLY_PAST().map(y=>[y,String(y)]));
   t.innerHTML=opts.map(([v,l],i)=>`<button type="button" role="tab" class="tl-tab${String(TLY_YEAR)===String(v)?' on':''}" data-v="${v}" style="--i:${i}" aria-selected="${String(TLY_YEAR)===String(v)}">${l}</button>`).join('');
   t.querySelectorAll('.tl-tab').forEach(b=>b.onclick=()=>{ const v=b.dataset.v; TLY_YEAR=v==='all'?'all':+v; render(); }); }
 
