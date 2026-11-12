@@ -3,13 +3,10 @@
 ## Countries (0 changed)
 No change.
 
-## US states (2 changed)
-* Texas: 2027 9→0
-* New York: 2027 13→22
+## US states (0 changed)
+No change.
 
-## Cities (4 changed)
-* Houston: 2027 9→0
-* New York City: 2027 13→22
+## Cities (2 changed)
 * **gone** Newark
 * **gone** Stony Point
 
