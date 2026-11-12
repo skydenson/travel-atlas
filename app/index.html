@@ -35,14 +35,15 @@ html[data-theme="light"] #dnaRange .dr-track{background:linear-gradient(180deg,r
 html[data-theme="light"] #dnaRange .dr-ticks i{background:rgba(58,42,24,.35)}
 html[data-theme="light"] #dnaRange .dr-fill{background:linear-gradient(180deg,#A47A46,#7E5A30); opacity:1}
 html[data-theme="light"] #dnaRange .dr-h{background:radial-gradient(circle at 35% 30%,#F3DFA8,#C9A35E 60%,#8E6A32); border-color:#5E4222}
-html[data-theme="light"] #dnaRange .dr-labs button{font:400 15px/1 var(--fellsc,Georgia,serif); color:rgba(58,42,24,.45)}
-html[data-theme="light"] #dnaRange .dr-labs button.on{color:#3A2A18}
+/* the ruler sits on graph paper, so the year labels get a paper halo to lift them off the grid lines */
+html[data-theme="light"] #dnaRange .dr-labs button{font:400 18px/1 var(--fellsc,Georgia,serif); color:rgba(58,42,24,.62); text-shadow:0 0 3px #F2E6C8,0 0 6px #F2E6C8,0 0 9px #F2E6C8}
+html[data-theme="light"] #dnaRange .dr-labs button.on{color:#3A2A18; text-decoration:underline 1.5px rgba(156,59,42,.55); text-underline-offset:5px}
 html[data-theme="dark"] #dnaRange .dr-track{background:rgba(110,231,255,.06); border-color:rgba(110,231,255,.25)}
 html[data-theme="dark"] #dnaRange .dr-ticks i{background:rgba(110,231,255,.3)}
 html[data-theme="dark"] #dnaRange .dr-fill{background:linear-gradient(90deg,#6ee7ff,#a78bfa); box-shadow:0 0 12px rgba(110,231,255,.45)}
 html[data-theme="dark"] #dnaRange .dr-h{background:#0b1430; border-color:#6ee7ff; box-shadow:0 0 10px rgba(110,231,255,.5)}
-html[data-theme="dark"] #dnaRange .dr-labs button{font:600 14px/1 var(--b-ui,sans-serif); color:#58698c}
-html[data-theme="dark"] #dnaRange .dr-labs button.on{color:#e6fbff}
+html[data-theme="dark"] #dnaRange .dr-labs button{font:600 16px/1 var(--b-ui,sans-serif); color:#8193b8}
+html[data-theme="dark"] #dnaRange .dr-labs button.on{color:#e6fbff; text-shadow:0 0 8px rgba(110,231,255,.55)}
 html.booting body{opacity:0!important} html.booting{background:#EBDBB2!important} html.booting[data-theme="dark"]{background:#050918!important}</style>
 </head>
 <body>
@@ -1648,6 +1649,11 @@ html[data-theme="dark"] .gc-t b{font-family:'Orbitron',sans-serif; font-size:26p
 .rtb-legend .sw{width:9px; height:9px; border-radius:3px; display:inline-block; flex:none}
 .rtb-legend .pct{color:var(--ink-faint)}
 .yoy-wrap{margin-top:8px; overflow-x:auto}
+/* phones: labels wrap in a pinned column so the years start on screen and slide under it */
+@media (max-width:600px){
+  .yoy-wrap{--yoy-lab:112px; overscroll-behavior-x:contain}
+  .yoy-tlabel{white-space:normal; line-height:1.35; position:sticky; left:0; z-index:2; background:var(--panel); padding-right:6px; align-self:stretch; display:flex; align-items:center}
+}
 .yoy-table{display:grid; row-gap:9px; column-gap:10px; align-items:center; min-width:100%}
 .yoy-trow{display:contents}
 .yoy-tlabel{font-family:'Courier Prime',monospace; font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint)}
@@ -4205,6 +4211,14 @@ html:is([data-motion="full"],[data-motion="calm"]) #yoy-panel.fx-in .yy-cell.bes
   .yy-up,.yy-dn{font-size:8px; margin-left:1px}
   .yy-cell.best::before{width:44px; height:26px; margin:-13px 0 0 -22px}
   .yy-flag{font-size:14px}
+  /* Each year keeps at least 56px; once the years outgrow the page (2027 on), the figures slide sideways
+     under a pinned label column. The fade at the right edge says there is more. */
+  .yy-table{--lab:92px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+  .yy-table::-webkit-scrollbar{display:none}
+  .yy-table.yy-end{-webkit-mask-image:none; mask-image:none}
+  .yy-row{grid-template-columns:var(--lab) repeat(var(--n),minmax(56px,1fr)); width:max-content; min-width:100%}
+  .yy-row > :first-child{position:sticky; left:0; z-index:2; background:linear-gradient(90deg,#F3E8CC 85%,rgba(243,232,204,0))}
 }
 
 /* flags: a separate card tucked in a pocket under the book; the tab pulls it out */
@@ -5754,8 +5768,8 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
     <div class="dna2-read" id="dna2-read" aria-live="polite" hidden></div>
     <div class="years years-sm" id="dnaYears"></div>
     <div class="dna2-places">
-      <details class="dna2-group" open><summary>Countries <b id="dna2-nc"></b></summary><div class="leg" id="dnaLeg"></div></details>
-      <details class="dna2-group" open><summary>States <b id="dna2-ns"></b></summary><div class="leg" id="dnaLegState"></div></details>
+      <details class="dna2-group"><summary>Countries <b id="dna2-nc"></b></summary><div class="leg" id="dnaLeg"></div></details>
+      <details class="dna2-group"><summary>States <b id="dna2-ns"></b></summary><div class="leg" id="dnaLegState"></div></details>
     </div>
     <details class="dna2-group dna2-where" id="dna2-where" open hidden><summary id="dna2-whereh">Where you were</summary><div class="viz-detail" id="dna-detail"></div></details>
     <div class="yo-bar"><button type="button" class="btn yo-btn" id="yo-btn">Year overview</button></div>
@@ -8547,7 +8561,7 @@ function updateYearCompare(){
     const cells = vals.map((v,i)=>'<div class="yoy-tval">'+v+(suffix||'')+trendArrow(vals,i)+'</div>').join('');
     return '<div class="yoy-trow"><div class="yoy-tlabel">'+label+'</div>'+cells+'</div>';
   };
-  const cols = 'auto repeat('+YEARS.length+', 1fr)';
+  const cols = 'var(--yoy-lab,auto) repeat('+YEARS.length+', minmax(52px,1fr))';
   let html = '<div class="yoy-table" style="grid-template-columns:'+cols+'">';
   html += '<div class="yoy-trow"><div></div>'+YEARS.map(y=>'<div class="yoy-tyear">'+y+'</div>').join('')+'</div>';
   html += buildRow('Time abroad', YEARS.map((y,i)=>daysFor(i)), 'd');
@@ -15579,6 +15593,9 @@ function render(){
       return `<div class="yy-cell${v===best&&best>0?' best':''}" role="cell"><span class="yy-v">${v}${suf||''}</span>${tr}</div>`; }).join('')}</div>`;
   });
   t.style.setProperty('--n',YEARS.length); t.innerHTML=h;
+  const edge=()=>t.classList.toggle('yy-end', t.scrollLeft+t.clientWidth>=t.scrollWidth-2);
+  if(!t.__edge){ t.__edge=1; t.addEventListener('scroll',edge,{passive:true}); addEventListener('resize',edge); }
+  requestAnimationFrame(edge);
   /* the flags live in a pocket at the foot of the page: each year's countries, most days first */
   const pk=$('yyPocket'), open=!!window.YOY_FLAGS_OPEN;
   /* flags in the order you first arrived in each country that year: off the per-day record, with same-day
