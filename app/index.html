@@ -4059,6 +4059,7 @@ html.cp-lock{overflow:hidden}
 .cp-when{margin-top:8px; font:italic 15px/1.4 var(--fell); color:var(--cp-ink-dim)}
 
 /* the three figures, written in the margin hand */
+.cp-pmcell{display:none!important}
 .cp-stats{display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; border-top:1.5px solid rgba(58,42,24,.45); border-bottom:1px solid var(--cp-rule)}
 .cp-stat{display:flex; flex-direction:column; align-items:center; gap:3px; padding:10px 4px 9px}
 .cp-stat + .cp-stat{border-left:1px solid var(--cp-rule)}
@@ -4189,13 +4190,15 @@ html[data-theme="dark"] .cp-jump:hover{background:rgba(110,231,255,.14); box-sha
   .cp-top{column-gap:12px; padding-right:0}
   .cp-stampbox,.cp-stampbox .stamp-item{width:92px!important}
   /* phones: stamp left and postmark right on one line, the name and dates full width beneath */
-  /* phone: the name reads first, top left; the stamp sits top right under the close button,
-     with the arrival postmark struck across its lower left corner */
-  .cp-top{grid-template-columns:minmax(0,1fr) auto; grid-template-areas:'id stamp'; column-gap:14px; align-items:start; padding-right:0}
-  .cp-id{grid-area:id; align-self:center; padding-top:30px}
-  .cp-stampbox{grid-area:stamp; margin-top:44px!important; margin-right:2px!important}
-  .cp-postmark{grid-area:stamp; justify-self:start; align-self:end; width:66px; height:66px; margin:0 0 -22px -30px; z-index:3}
-  .cp-postmark .pm-d{font-size:12px} .cp-postmark .pm-t{font-size:7.5px} .cp-postmark .pm-y{font-size:9.5px}
+  /* phone: stamp on the left, the name beside it; the arrival postmark shrinks into the stats as a fifth cell */
+  .cp-top{grid-template-columns:auto minmax(0,1fr); grid-template-areas:'stamp id'; column-gap:16px; align-items:center; padding-right:40px}
+  .cp-stampbox{grid-area:stamp} .cp-id{grid-area:id}
+  .cp-top > .cp-postmark{display:none}
+  .cp-pmcell{display:flex!important; justify-content:center; align-items:center; padding:6px 2px}
+  .cp-pmcell .cp-postmark{width:58px; height:58px; margin:0}
+  .cp-pmcell .cp-postmark .pm-d{font-size:11.5px} .cp-pmcell .cp-postmark .pm-t{font-size:7px} .cp-pmcell .cp-postmark .pm-y{font-size:9px}
+  .cp-pmcell .cp-postmark.cp-pm-home .pm-d{font-size:13px}
+  .cp-stat span{font-size:12.5px}
   .cp-jumps{grid-template-columns:1fr}
   .cp-ledger{--lab:78px}
   .cp-row{grid-template-columns:var(--lab) repeat(var(--n),minmax(58px,1fr))}
@@ -7309,7 +7312,7 @@ function countryProfileData(flag){
   const cityNames = CITYDATA.filter(x=>cityIn(x.name) && (x.total||0)>0).sort((a,b)=>b.total-a.total);
   const states = home ? yrs.map((y,i)=> DATA.states.filter(s=>(s.days&&s.days[i])>0).length) : null;
   const spans = home ? [] : ((vizSpans().country[flag])||[]).slice();
-  const visits = yrs.map(y=> spans.filter(sp=>dayDate(sp.a).getFullYear()===y).length);
+  const visits = yrs.map(y=> spans.filter(sp=>dayDate(sp.a).getFullYear()<=y && dayDate(sp.b).getFullYear()>=y).length);   // a stay over New Year counts in both years
   const firstI = days.findIndex(d=>d>0), lastI = days.length-1-days.slice().reverse().findIndex(d=>d>0);
   const span = firstI<0 ? [] : yrs.map((y,i)=>i).filter(i=>i>=firstI && i<=lastI);
   const key = home ? 'USA' : name;
@@ -7411,7 +7414,7 @@ function countryProfileHTML(P){
       + '<div class="cp-id"><div class="cp-kick">'+esc(P.region)+'</div><h3 class="cp-name" id="cp-title">'+esc(P.name)+'</h3>'
       + (P.first?'<div class="cp-when">'+(P.home?'Logged from ':'First arrived ')+fd(P.first)+(P.last&&P.last!==P.first?'<br>'+(P.home?'Last home ':'Last visit ')+fd(P.last):'')+'</div>':'')
       + '</div>'+postmark+'</header>'
-    + '<div class="cp-stats">'+stats+'</div>'
+    + '<div class="cp-stats">'+stats+(postmark?'<div class="cp-stat cp-pmcell">'+postmark+'</div>':'')+'</div>'
     + sec('Year by year', ledger, 'cp-years')
     + sec('Visits'+(P.spans.length>CAP?' <span class="cp-more">latest '+CAP+' of '+P.spans.length+'</span>':''), legs ? '<div class="cp-legs">'+legs+'</div>' : '')
     + sec('Guides & photos', tiles ? '<div class="cp-tiles">'+tiles+'</div>' : '')
@@ -7452,7 +7455,12 @@ function closeCountryProfile(keepLit){
 }
 function countryProfileGo(go, flag){
   const page=n=>{ if(typeof window.atlasSetPage==='function') window.atlasSetPage(n); };
-  const land=id=>requestAnimationFrame(()=>requestAnimationFrame(()=>{ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }));
+  /* The page swap scrolls to the top and the walls above the target re-render and replay their
+     entrance as it lands, which moves it (on a phone the stamp book above the map grows by a lot).
+     So jump straight there, then check again as things settle and correct if it has drifted. */
+  const land=id=>{ const go=()=>{ const el=document.getElementById(id); if(!el) return;
+      const top=el.getBoundingClientRect().top, want=12; if(Math.abs(top-want)>24) window.scrollTo({top:scrollY+top-want, behavior:'auto'}); };
+    requestAnimationFrame(()=>requestAnimationFrame(go)); [250,600,1100,1800].forEach(t=>setTimeout(go,t)); };
   if(go==='map'){ page('3'); if(window.atlasCountryMap) window.atlasCountryMap.open(flag); land('cmaps-panel'); }
   else if(go==='gallery'){
     /* open the gallery's Country view, inside this country's own folder */
