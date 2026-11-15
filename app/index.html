@@ -4193,8 +4193,9 @@ html[data-theme="dark"] .cp-postmark .pm-d{font:400 26px/1 var(--b-mono)!importa
 html[data-theme="dark"] .cp-postmark .pm-y{font:600 11px/1 var(--b-ui)!important; letter-spacing:.16em!important; color:var(--b-dim)!important; margin-top:0!important}
 html[data-theme="dark"] .cp-pmcell .cp-postmark .pm-d{font-size:22px!important}
 /* paper, in the stats row: a cleaner postmark, barely tilted, the date and year big enough to read at a glance */
-html:not([data-theme="dark"]) .cp-pmcell .cp-postmark{width:74px!important; height:74px!important; transform:rotate(-6deg)!important; gap:4px!important}
-html:not([data-theme="dark"]) .cp-top > .cp-postmark{transform:rotate(-6deg); gap:4px} html:not([data-theme="dark"]) .cp-top > .cp-postmark .pm-y{font-size:13px; font-weight:700; letter-spacing:.12em; color:rgba(var(--cp-red-rgb),.95)}
+html:not([data-theme="dark"]) .cp-pmcell .cp-postmark{width:74px!important; height:74px!important; transform:rotate(-6deg)!important; gap:0!important}
+html:not([data-theme="dark"]) .cp-postmark .pm-d,html:not([data-theme="dark"]) .cp-postmark .pm-y{line-height:1!important; margin:0!important}
+html:not([data-theme="dark"]) .cp-top > .cp-postmark{transform:rotate(-6deg); gap:1px} html:not([data-theme="dark"]) .cp-top > .cp-postmark .pm-y{font-size:13px; font-weight:700; letter-spacing:.12em; color:rgba(var(--cp-red-rgb),.95)}
 @keyframes cpStrike{from{opacity:0; transform:rotate(-14deg) scale(1.5)}}
 html:not([data-theme="dark"]) .cp-pmcell .cp-postmark .pm-d{font-size:15px!important; letter-spacing:.04em!important}
 html:not([data-theme="dark"]) .cp-pmcell .cp-postmark .pm-y{font-size:12.5px!important; letter-spacing:.12em!important; color:rgba(var(--cp-red-rgb),.95)!important; font-weight:700}
