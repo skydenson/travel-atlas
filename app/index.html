@@ -3690,6 +3690,9 @@ html[data-theme="dark"] #voyage-panel .vg-scope button[aria-pressed="true"]{back
 #voyage-panel .col .d{font:700 11px/1 var(--mono); color:var(--ink-dim)}
 #voyage-panel .col .track{width:26px; height:170px; border-radius:7px; background:var(--track); display:flex; align-items:flex-end; overflow:hidden}
 #voyage-panel .col .bar{width:100%; height:var(--h); border-radius:7px; background:var(--bar); transform-origin:bottom; transition:filter .2s}
+/* trips still ahead: paper gets a soft hatch over the ink, glass a cooler, dimmer violet fill */
+#voyage-panel .col.plan .bar{background:repeating-linear-gradient(135deg, rgba(244,234,210,.38) 0 3px, transparent 3px 7px), var(--bar)}
+html[data-theme="dark"] #voyage-panel .col.plan .bar{background:linear-gradient(180deg,#c9d6ec,#7f95b8 40%,#4a5f82)!important; opacity:.75; box-shadow:0 0 8px rgba(160,185,225,.22)!important}
 #voyage-panel .col.max .bar{background:var(--bar-max)}
 #voyage-panel .col:hover .bar{filter:brightness(1.12)}
 #voyage-panel .col .f{font:18px/1 var(--emoji); margin-top:2px}
@@ -15851,7 +15854,7 @@ function legs(t){ const a=Math.round((t.S-D0)/DAY), b=Math.round((t.E-D0)/DAY), 
 /* ---------- bars + the log above them ---------- */
 function build(){ const cols=$('vgCols');
   cols.innerHTML=trips.map((t,i)=>{ const h=Math.max(10,Math.round(Math.sqrt(t.d)/Math.sqrt(maxD)*100)), m=new Date(t.S).getUTCMonth(), m2=new Date(t.E).getUTCMonth();
-    return `<div class="col${t.d===maxD?' max':''}" role="listitem" tabindex="0" data-i="${i}" aria-label="${t.title}, ${t.d} days, ${fmt(t.S)}"><span class="d">${t.d}d</span><span class="track"><span class="bar" style="--h:${h}%"></span></span><span class="f">${t.pf}</span><span class="m">${m===m2?MON[m]:MON[m]+'–'+MON[m2]}</span><span class="y">${new Date(t.S).getUTCFullYear()}</span><span class="nm">${t.cs.map(c=>`<span class="ne"><span class="nf">${c.f}</span><span class="nn">${c.n}</span></span>`).join('')}</span></div>`; }).join('');
+    return `<div class="col${t.d===maxD?' max':''}${t.S>now?' plan':''}" role="listitem" tabindex="0" data-i="${i}" aria-label="${t.title}, ${t.d} days, ${fmt(t.S)}"><span class="d">${t.d}d</span><span class="track"><span class="bar" style="--h:${h}%"></span></span><span class="f">${t.pf}</span><span class="m">${m===m2?MON[m]:MON[m]+'–'+MON[m2]}</span><span class="y">${new Date(t.S).getUTCFullYear()}</span><span class="nm">${t.cs.map(c=>`<span class="ne"><span class="nf">${c.f}</span><span class="nn">${c.n}</span></span>`).join('')}</span></div>`; }).join('');
   cols.querySelectorAll('.col').forEach(c=>{ c.onclick=()=>toggle(+c.dataset.i); c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(+c.dataset.i); } }; });
   $('vgLogTab').onclick=()=>toggle('log'); }
 
