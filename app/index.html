@@ -12422,10 +12422,11 @@ function dna2Paint(ctx,w,h,view){
     if(roll) dial(rc-sp/2-bh-8,Sz*.43,Sz*.462,m=>Pf(dayOf(d0.getFullYear(),d0.getMonth()+1+m)),m=>DNA2_MONL[(d0.getMonth()+1+m)%12]);
     else dial(rc-bh-8,Sz*.43,Sz*.462,m=>Pf(dayOf(YEARS[k],m)));
     if(sel) spans.forEach(s2=>{ if(s2.b<a||s2.a>=b) return; trace(Math.max(s2.a,a),Math.min(s2.b,b-1),Pf,R,bh,g,ext,curOf(s2)); });
-    else { const placed=[]; dna2PinRuns(dna2Runs(a,lim,'c').filter(r=>r.tiny)).forEach(r=>{ const p0=Pf((r.a+r.b+1)/2); let ph=null;
+    else { const placed=[]; dna2PinRuns(dna2Runs(roll?Math.max(a,b-365):a,lim,'c').filter(r=>r.tiny))   /* rolling: only the outermost layer gets flags, so the stretch the planned turn covers keeps none on the turn beneath */
+      .forEach(r=>{ const p0=Pf((r.a+r.b+1)/2); let ph=null;
         for(const d of [0]){ if(!placed.some(x=>Math.abs(x-(p0+d))<.13)){ ph=p0+d; break; } } if(ph==null) return; placed.push(ph); const rq=R((r.a+r.b+1)/2)+bh+24; txt(r.key,cx+Math.cos(ph)*rq,cy+Math.sin(ph)*rq,{font:'15px '+P.emoji}); }); }
     /* now: a plain red stroke across the band, no label */
-    if(roll&&TODAY>=a&&TODAY<b){ const ph=Pf(TODAY+1), rn=R(TODAY+1); ctx.strokeStyle=P.hot; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx+Math.cos(ph)*(rn-bh-5),cy+Math.sin(ph)*(rn-bh-5)); ctx.lineTo(cx+Math.cos(ph)*(rn+bh+ext+5),cy+Math.sin(ph)*(rn+bh+ext+5)); ctx.stroke(); }
+    if(roll&&TODAY>=a&&TODAY<b){ const ph=Pf(TODAY+1), rn=R(TODAY+1); ctx.strokeStyle=P.hot; ctx.lineWidth=2; ctx.beginPath(); const rIn=R(a)-bh-5; ctx.moveTo(cx+Math.cos(ph)*rIn,cy+Math.sin(ph)*rIn);   /* down through the start of the turn a year ago */ ctx.lineTo(cx+Math.cos(ph)*(rn+bh+ext+5),cy+Math.sin(ph)*(rn+bh+ext+5)); ctx.stroke(); }
     const cnt=sel?spans.filter(p=>p.b>=a&&p.a<b).reduce((s,p)=>s+Math.min(p.b,b-1)-Math.max(p.a,a)+1,0):C.slice(a,b).filter(f=>f!==HOME_FLAG).length;
     const yl=roll?'Last 12 months':String(DNA2.year);
     const M3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], d1=new Date(DNA_D0.getTime()+(b-1)*864e5), rng=M3[d0.getMonth()]+' '+d0.getFullYear()+' – '+M3[d1.getMonth()]+' '+d1.getFullYear();
