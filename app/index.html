@@ -1329,6 +1329,14 @@ html[data-theme="dark"] #pie-legend::-webkit-scrollbar{width:4px} html[data-them
 
 /* ---------- DNA Spiral v2 (Year Rows ribbon + Chrono Coil) ---------- */
 .dna2-frame{position:relative}
+/* Last 12 months: a quiet tag in the coil's bottom right corner; pressed, it fills */
+.dna2-roll{all:unset; box-sizing:border-box; position:absolute; right:10px; bottom:10px; z-index:2; cursor:pointer; padding:6px 11px; border-radius:999px;
+  font:700 10.5px/1 'Courier Prime',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-dim); background:rgba(var(--bg-rgb),.85); box-shadow:inset 0 0 0 1px var(--panel-line); transition:background .2s, color .2s}
+.dna2-roll:hover{color:var(--ink)} .dna2-roll.on{background:var(--hot); color:#fff8ea; box-shadow:none}
+.dna2-roll:focus-visible{outline:2px solid var(--hot); outline-offset:2px}
+.dna2-roll[hidden]{display:none}
+html[data-theme="dark"] .dna2-roll{font-family:var(--b-ui); color:rgba(180,220,240,.7); background:rgba(4,8,23,.7); box-shadow:inset 0 0 0 1px rgba(110,231,255,.35)}
+html[data-theme="dark"] .dna2-roll.on{background:rgba(110,231,255,.18); color:var(--b-cyan); box-shadow:inset 0 0 0 1px rgba(110,231,255,.7), 0 0 12px -3px rgba(110,231,255,.5)}
 #dna2cv{display:block; width:100%; touch-action:pan-y; cursor:crosshair}
 .dna2-read{display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; min-height:30px; margin-top:6px; padding:6px 8px;
   border-top:1px solid var(--rule-soft); font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-dim)}
@@ -6065,7 +6073,7 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
       <button type="button" class="cq-toggle-btn" id="dna-mode-btn" title="Viewing the ribbon · tap for the Chrono Coil">&#127744; Coil</button>
     </div>
     <div class="sub" id="dna-sub">One row per year · country strand over state strand</div>
-    <div class="vizframe dna2-frame" id="dnaWrap"><canvas id="dna2cv" aria-label="DNA ribbon of every logged day"></canvas></div>
+    <div class="vizframe dna2-frame" id="dnaWrap"><canvas id="dna2cv" aria-label="DNA ribbon of every logged day"></canvas><button type="button" class="dna2-roll" id="dna2Roll" aria-pressed="false" hidden title="Show the last 12 months">Last 12 mo</button></div>
     <div class="dna2-read" id="dna2-read" aria-live="polite" hidden></div>
     <div class="years years-sm" id="dnaYears"></div>
     <div class="dna2-places">
@@ -12340,15 +12348,16 @@ function dna2Paint(ctx,w,h,view){
   }
 
   /* ---- Chrono Coil ---- */
+  const TAU0=Math.PI*2;
   const cx=w/2, cy=h/2, Sz=Math.min(w,h), band=.86;
   const seg=(i,p0,p1,r,bh,g,ext)=>{ const ab=C[i]!==HOME_FLAG;
     ctx.fillStyle=ab?P.home:(STATECOL[DAYS_STATE[i]]||P.faint); ctx.beginPath(); ctx.arc(cx,cy,r-g,p0,p1); ctx.arc(cx,cy,r-bh,p1,p0,true); ctx.fill();
     ctx.fillStyle=ab?(COL[C[i]]||P.hot):P.home; ctx.beginPath(); ctx.arc(cx,cy,ab?r+bh+ext:r+bh,p0,p1); ctx.arc(cx,cy,r+g,p1,p0,true); ctx.fill(); };
   const veil=()=>{ ctx.globalAlpha=P.dark?.84:.8; ctx.fillStyle=P.paper; ctx.fillRect(0,0,w,h); ctx.globalAlpha=1; };
-  const dial=(rIn,rOut,rLab,angleOf)=>{ const fs=Math.round(Math.max(11,Math.min(19,Sz*.03)));
+  const dial=(rIn,rOut,rLab,angleOf,labOf)=>{ const fs=Math.round(Math.max(11,Math.min(19,Sz*.03)));
     for(let m=0;m<12;m++){ const ph=angleOf(m), ph2=angleOf(m+1);
       ctx.strokeStyle=P.faint; ctx.globalAlpha=.55; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(cx+Math.cos(ph)*rIn,cy+Math.sin(ph)*rIn); ctx.lineTo(cx+Math.cos(ph)*rOut,cy+Math.sin(ph)*rOut); ctx.stroke(); ctx.globalAlpha=1;
-      const pm=(ph+ph2)/2; txt(DNA2_MONL[m],cx+Math.cos(pm)*rLab,cy+Math.sin(pm)*rLab,{font:monthFont(P.dark?Math.round(fs*.8):fs),color:P.dim}); } };
+      const pm=(ph+ph2)/2; txt(labOf?labOf(m):DNA2_MONL[m],cx+Math.cos(pm)*rLab,cy+Math.sin(pm)*rLab,{font:monthFont(P.dark?Math.round(fs*.8):fs),color:P.dim}); } };
   const trace=(i0,i1,Pf,Rr,bh,g,ext,cur)=>{ const st=sel.kind==='s';
     const rIn=q=>st?Rr(q)-bh:Rr(q)+g, rOut=q=>st?Rr(q)-g:Rr(q)+bh+(C[Math.min(q,N-1)]!==HOME_FLAG?ext:0);
     let q0=i0,q1=i1+1; const arc=Math.abs(Pf(q1)-Pf(q0))*Rr((q0+q1)/2); if(arc<4){ const pad=(4/Math.max(arc,.1)-1)*(q1-q0)/2; q0-=pad; q1+=pad; }
@@ -12367,7 +12376,7 @@ function dna2Paint(ctx,w,h,view){
     txt(String(n),cx,cy-R*.16,{font:'700 '+Math.round(R*.5)+'px '+P.display,color:P.ink,halo:true});
     txt(n===1?'DAY':'DAYS',cx,cy+R*.2,{font:'700 9px '+P.mono,color:P.faint});
     txt(String(sel.name).toUpperCase(),cx,cy+R*.42,{font:'700 '+Math.max(10,Math.round(R*.13))+'px '+P.mono,color:P.ink,halo:true}); };
-  if(!one){
+  if(!one&&!DNA2.roll){
     /* one turn per chosen year, innermost first; each turn runs Jan to Dec of its own year */
     const SY=dna2SelYears(), ord={}; SY.forEach((k,j)=>ord[k]=j);
     const r0=Sz*.15, rw=(Sz*.405-r0)/Math.max(SY.length,3), bh=rw*.47*band, g=Math.max(.6,rw*.03), ext=rw*.12*band;
@@ -12384,26 +12393,36 @@ function dna2Paint(ctx,w,h,view){
     SY.forEach((k,j)=>txt(String(YEARS[k]).slice(2),cx-7,cy-(r0+j*rw+rw*.5),{align:'right',font:'700 11px '+P.mono,color:P.ink,halo:true}));
     /* two or three turns: the outer turn carries flag pins like a single year does, appearing as it is drawn in.
        From four turns up the rings are too tight for them, so they're left off. */
-    if(!sel&&SY.length<=3){ const ko=SY[SY.length-1], a0=YS[ko], b0=Math.min(YS[ko+1], drawn.length?drawn[drawn.length-1]+1:a0), placed=[];
-      if(b0>a0) dna2PinRuns(dna2Runs(a0,b0,'c').filter(r=>r.tiny)).forEach(r=>{ const q=(r.a+r.b+1)/2, ph=Pf(q); if(placed.some(x=>Math.abs(x-ph)<.13)) return; placed.push(ph);
+    if(!sel&&SY.length<=3){ const end=drawn.length?drawn[drawn.length-1]+1:0, placed=[];
+      /* the outermost layer, angle by angle: the last turn as far as it goes, then the turn below it for the rest of the circle */
+      const ko=SY[SY.length-1], kp=SY.length>1?SY[SY.length-2]:null, aL=YS[ko], bL=Math.min(YS[ko+1],end), fL=bL>aL?(bL-aL)/(dna2CE(ko)-aL):0;
+      const ranges=[[aL,bL]]; if(kp!=null&&fL<1){ const n2=dna2CE(kp)-YS[kp]; ranges.push([YS[kp]+Math.ceil(fL*n2), Math.min(YS[kp+1],end)]); }
+      const runs=[].concat(...ranges.filter(([x,y])=>y>x).map(([x,y])=>dna2Runs(x,y,'c').filter(r=>r.tiny)));
+      dna2PinRuns(runs).forEach(r=>{ const q=(r.a+r.b+1)/2, ph=Pf(q), pn=((ph%TAU0)+TAU0)%TAU0; if(placed.some(x=>{ const d=Math.abs(x-pn); return Math.min(d,TAU0-d)<.13; })) return; placed.push(pn);
         const rr=Rr(q)+bh+ext+Math.max(14,rw*.32); txt(r.key,cx+Math.cos(ph)*rr,cy+Math.sin(ph)*rr,{font:Math.round(Math.max(13,Math.min(15,rw*.3)))+'px '+P.emoji}); }); }
     const big=sel?spans.reduce((s2,p)=>{ let n2=0; SY.forEach(k=>{ const a=Math.max(p.a,YS[k]), b=Math.min(p.b,YS[k+1]-1); if(a<=b) n2+=b-a+1; }); return s2+n2; },0):idx.filter(i=>C[i]!==HOME_FLAG).length;
     if(sel) selMark(big,r0*.9); else { txt(String(big),cx,cy-6,{font:'700 '+Math.round(r0*.46)+'px '+P.display,color:P.ink}); txt('DAYS ABROAD',cx,cy+r0*.36,{font:'700 9px '+P.mono,color:P.faint}); }
     if(DNA2.hover!=null&&onDay.has(DNA2.hover)){ const i=DNA2.hover, ph=Pf(i+.5), r=Rr(i); ctx.strokeStyle=P.hot; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(cx+Math.cos(ph)*r,cy+Math.sin(ph)*r,bh+3,0,7); ctx.stroke(); }
   } else {
-    const k=YEARS.indexOf(DNA2.year), a=YS[k], b=YS[k+1], n=dna2CE(k)-a, rc=Sz*.28, bh=Sz*.1*band, g=1.2, ext=8;
+    /* one turn: a calendar year, or (Last 12 months) the 365 days up to the last logged day, which is today,
+       or the end of the planned trips when those are showing */
+    const roll=!!DNA2.roll, k=roll?-1:YEARS.indexOf(DNA2.year);
+    const rb=DAYS_COUNTRY.length, a=roll?Math.max(0,rb-365):YS[k], b=roll?rb:YS[k+1], n=roll?365:dna2CE(k)-a, rc=Sz*.28, bh=Sz*.1*band, g=1.2, ext=8;
     const Pf=i=>-Math.PI/2+2*Math.PI*(i-a)/n;
+    const d0=new Date(DNA_D0.getTime()+a*864e5), dayOf=(y,m)=>Math.round((new Date(y,m,1)-DNA_D0)/864e5);
     DNA2.geo={view:'coil',mode:'year',cx,cy,rc,bh,a,b,n};
     const lim=Math.min(b,a+Math.ceil(n*rv));
     for(let i=a;i<lim;i++) seg(i,Pf(i),Pf(i+1)+.004,rc,bh,g,ext);
     if(sel){ veil(); for(let i=a;i<lim;i++) if(inSel(i)) seg(i,Pf(i),Pf(i+1)+.004,rc,bh,g,ext); }
-    dial(rc-bh-8,Sz*.43,Sz*.462,m=>Pf(Math.round((new Date(YEARS[k],m,1)-DNA_D0)/864e5)));
+    if(roll) dial(rc-bh-8,Sz*.43,Sz*.462,m=>Pf(dayOf(d0.getFullYear(),d0.getMonth()+1+m)),m=>DNA2_MONL[(d0.getMonth()+1+m)%12]);
+    else dial(rc-bh-8,Sz*.43,Sz*.462,m=>Pf(dayOf(YEARS[k],m)));
     if(sel) spans.forEach(sp=>{ if(sp.b<a||sp.a>=b) return; trace(Math.max(sp.a,a),Math.min(sp.b,b-1),Pf,()=>rc,bh,g,ext,curOf(sp)); });
     else { const placed=[]; dna2PinRuns(dna2Runs(a,lim,'c').filter(r=>r.tiny)).forEach(r=>{ const p0=Pf((r.a+r.b+1)/2); let ph=null;
         for(const d of [0]){ if(!placed.some(x=>Math.abs(x-(p0+d))<.13)){ ph=p0+d; break; } } if(ph==null) return; placed.push(ph); txt(r.key,cx+Math.cos(ph)*(rc+bh+24),cy+Math.sin(ph)*(rc+bh+24),{font:'15px '+P.emoji}); }); }
     const cnt=sel?spans.filter(p=>p.b>=a&&p.a<b).reduce((s,p)=>s+Math.min(p.b,b-1)-Math.max(p.a,a)+1,0):C.slice(a,b).filter(f=>f!==HOME_FLAG).length;
-    if(sel){ selMark(cnt,rc*.62); txt(String(DNA2.year),cx,cy+rc*.5,{font:'700 11px '+P.mono,color:P.faint}); }
-    else { txt(String(DNA2.year),cx,cy-rc*.16,{font:'700 '+Math.round(rc*.24)+'px '+P.display,color:P.ink});
+    const yl=roll?'Last 12 months':String(DNA2.year);
+    if(sel){ selMark(cnt,rc*.62); txt(yl,cx,cy+rc*.5,{font:'700 11px '+P.mono,color:P.faint}); }
+    else { txt(yl,cx,cy-rc*.16,{font:'700 '+Math.round(rc*(roll?.13:.24))+'px '+P.display,color:P.ink});
     txt(cnt+' days abroad',cx,cy+rc*.15,{font:'700 12px '+P.mono,color:P.dim}); }
     if(DNA2.hover!=null&&DNA2.hover>=a&&DNA2.hover<b){ const ph=Pf(DNA2.hover+.5); ctx.strokeStyle=P.hot; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx+Math.cos(ph)*(rc-bh-4),cy+Math.sin(ph)*(rc-bh-4)); ctx.lineTo(cx+Math.cos(ph)*(rc+bh+12),cy+Math.sin(ph)*(rc+bh+12)); ctx.stroke(); }
   }
@@ -12496,7 +12515,7 @@ function dna2Chrome(){
   const sel=dna2SelKey();
   /* a two-handle ruler picks one unbroken run of years (tap a year label for that year alone). The folder tabs are put away. */
   const yr=document.getElementById('dnaYears'); if(yr) yr.hidden=true;
-  const apply=next=>{ DNA2.sel=next.length===YEARS.length?null:next; DNA2.span=null; DNA2.hover=null; DNA2_LAY=null; dna2Readout(); dna2Chrome(); dna2Replay(); };
+  const apply=next=>{ DNA2.roll=false; DNA2.sel=next.length===YEARS.length?null:next; DNA2.span=null; DNA2.hover=null; DNA2_LAY=null; dna2Readout(); dna2Chrome(); dna2Replay(); };
   const span=(a,z)=>{ const r=[]; for(let q=a;q<=z;q++) r.push(q); return r; };
   let rg=document.getElementById('dnaRange');
   if(!rg && yr){ rg=document.createElement('div'); rg.id='dnaRange'; rg.className='dr';
@@ -12533,6 +12552,7 @@ function dna2Chrome(){
 
 
   const btn=document.getElementById('dna-mode-btn');
+  const rollB=document.getElementById('dna2Roll'); if(rollB){ rollB.hidden=DNA2.view!=='coil'; rollB.setAttribute('aria-pressed',!!DNA2.roll); rollB.classList.toggle('on',!!DNA2.roll); }
   if(btn){ btn.innerHTML = DNA2.view==='rows' ? '&#127744; Coil' : '&#129516; Ribbon'; btn.title = DNA2.view==='rows' ? 'Viewing the ribbon · tap for the Chrono Coil' : 'Viewing the Chrono Coil · tap for the ribbon'; }
   const v=o=>SY.reduce((a2,kk)=>a2+(o.days[kk]||0),0);
   // countries / states recognised as visited in the window (ledger totals), day-trip-only countries tagged
@@ -12585,7 +12605,9 @@ function dna2Bind(){
   cv.addEventListener('pointermove',pick); cv.addEventListener('pointerdown',pick);
   cv.addEventListener('pointerleave',()=>{ DNA2.hover=DNA2.span?DNA2.span.a:null; dna2Readout(); dna2Kick(); });
   const btn=document.getElementById('dna-mode-btn');
-  if(btn) btn.addEventListener('click',()=>{ DNA2.view=DNA2.view==='rows'?'coil':'rows'; DNA2.hover=null; DNA2.reveal=1; dna2Readout(); dna2Chrome(); dna2Kick(); });
+  const rollB=document.getElementById('dna2Roll');
+  if(rollB) rollB.addEventListener('click',()=>{ DNA2.roll=!DNA2.roll; DNA2.span=null; DNA2.hover=null; dna2Readout(); dna2Chrome(); if(typeof dna2Replay==='function') dna2Replay(); else dna2Kick(); });
+  if(btn) btn.addEventListener('click',()=>{ DNA2.roll=false; DNA2.view=DNA2.view==='rows'?'coil':'rows'; DNA2.hover=null; DNA2.reveal=1; dna2Readout(); dna2Chrome(); dna2Kick(); });
 }
 /* entry points reused by every existing caller */
 function renderDnaViz(){ dna2Bind(); dna2Chrome(); dna2Readout(); dna2Kick(); }
