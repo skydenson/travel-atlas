@@ -35,15 +35,14 @@ html[data-theme="light"] #dnaRange .dr-track{background:linear-gradient(180deg,r
 html[data-theme="light"] #dnaRange .dr-ticks i{background:rgba(58,42,24,.35)}
 html[data-theme="light"] #dnaRange .dr-fill{background:linear-gradient(180deg,#A47A46,#7E5A30); opacity:1}
 html[data-theme="light"] #dnaRange .dr-h{background:radial-gradient(circle at 35% 30%,#F3DFA8,#C9A35E 60%,#8E6A32); border-color:#5E4222}
-/* the ruler sits on graph paper, so the year labels get a paper halo to lift them off the grid lines */
-html[data-theme="light"] #dnaRange .dr-labs button{font:400 18px/1 var(--fellsc,Georgia,serif); color:rgba(58,42,24,.62); text-shadow:0 0 3px #F2E6C8,0 0 6px #F2E6C8,0 0 9px #F2E6C8}
-html[data-theme="light"] #dnaRange .dr-labs button.on{color:#3A2A18; text-decoration:underline 1.5px rgba(156,59,42,.55); text-underline-offset:5px}
+html[data-theme="light"] #dnaRange .dr-labs button{font:400 15px/1 var(--fellsc,Georgia,serif); color:rgba(58,42,24,.45)}
+html[data-theme="light"] #dnaRange .dr-labs button.on{color:#3A2A18}
 html[data-theme="dark"] #dnaRange .dr-track{background:rgba(110,231,255,.06); border-color:rgba(110,231,255,.25)}
 html[data-theme="dark"] #dnaRange .dr-ticks i{background:rgba(110,231,255,.3)}
 html[data-theme="dark"] #dnaRange .dr-fill{background:linear-gradient(90deg,#6ee7ff,#a78bfa); box-shadow:0 0 12px rgba(110,231,255,.45)}
 html[data-theme="dark"] #dnaRange .dr-h{background:#0b1430; border-color:#6ee7ff; box-shadow:0 0 10px rgba(110,231,255,.5)}
-html[data-theme="dark"] #dnaRange .dr-labs button{font:600 16px/1 var(--b-ui,sans-serif); color:#8193b8}
-html[data-theme="dark"] #dnaRange .dr-labs button.on{color:#e6fbff; text-shadow:0 0 8px rgba(110,231,255,.55)}
+html[data-theme="dark"] #dnaRange .dr-labs button{font:600 14px/1 var(--b-ui,sans-serif); color:#58698c}
+html[data-theme="dark"] #dnaRange .dr-labs button.on{color:#e6fbff}
 html.booting body{opacity:0!important} html.booting{background:#EBDBB2!important} html.booting[data-theme="dark"]{background:#050918!important}</style>
 </head>
 <body>
@@ -3971,7 +3970,7 @@ html[data-theme="light"] #tly-panel.tl-on::before,html[data-theme="light"] #tly-
 .tl-tabs{position:relative; z-index:1; display:flex; gap:0; margin-left:132px; padding-left:6px; overflow-x:auto; scrollbar-width:none}
 .tl-tabs::-webkit-scrollbar{display:none}
 .tl-tab{all:unset; cursor:pointer; flex:none; position:relative; margin-right:-6px; padding:8px 13px 12px; border-radius:7px 7px 0 0;
-  font:400 16px/1 var(--fellsc); letter-spacing:.05em; color:rgba(58,42,24,.9);
+  font:400 15px/1 var(--fellsc); letter-spacing:.04em; color:rgba(58,42,24,.72);
   background:linear-gradient(180deg,hsl(40,44%,calc(82% - var(--i) * 2.5%)),hsl(38,38%,calc(75% - var(--i) * 2.5%)));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),1px -1px 3px rgba(58,40,18,.15); transform:translateY(8px); transition:transform .2s ease}
 .tl-tab:hover{transform:translateY(4px)}
@@ -4026,7 +4025,7 @@ html:is([data-motion="full"],[data-motion="calm"]) #tly-panel.fx-in html:is([dat
 @media (max-width:620px){
   .tl-desk{min-height:230px}
   .tl-tabs{margin-left:0; padding-left:10px}
-  .tl-tab{padding:8px 10px 12px; font-size:14px; transform:translateY(6px)}
+  .tl-tab{padding:8px 10px 12px; font-size:13.5px; transform:translateY(6px)}
   .tl-tab:hover{transform:translateY(3px)}
   .tl-tab.on{transform:translateY(0)}
   .tl-pad,.tl-leafwrap{top:58px; left:4px; width:104px; height:136px}
@@ -4505,10 +4504,10 @@ html[data-theme="light"] .region-sep.sh-on .sh-ic{font-style:normal; font-family
 
 /* D · hand-lettered: written straight on the page in red ink with a drawn swash and a small icon */
 html[data-sh][data-theme="light"] .region-sep.sh-on .line{height:0; background:none; border-top:1px solid rgba(58,42,24,.35); border-bottom:1px solid rgba(58,42,24,.18); padding-top:2px; border-radius:0}
-html[data-sh][data-theme="light"] .region-sep.sh-on > span{position:relative; font:700 46px/1 'Caveat',cursive!important; color:#9C3B2A!important; letter-spacing:.01em; text-transform:none; padding-bottom:6px; transform:rotate(-2deg)}
+html[data-sh][data-theme="light"] .region-sep.sh-on > span{position:relative; font:700 36px/1 'Caveat',cursive!important; color:#9C3B2A!important; letter-spacing:.01em; text-transform:none; padding-bottom:6px; transform:rotate(-2deg)}
 html[data-sh][data-theme="light"] .region-sep.sh-on .sh-scr{display:block; position:absolute; left:50%; bottom:-4px; width:120px; margin-left:-60px; height:9px}
 html[data-sh][data-theme="light"] .region-sep.sh-on .sh-scr path{stroke:rgba(58,42,24,.6); stroke-width:2; stroke-linecap:round}
-html[data-sh][data-theme="light"] .region-sep.sh-on .sh-ic{display:inline; font-size:28px}
+html[data-sh][data-theme="light"] .region-sep.sh-on .sh-ic{display:inline; font-size:20px}
 
 
 /* 2 · dashed route: the rules become a travelled route, dashes ending at a pin on each side */
@@ -5184,7 +5183,7 @@ html[data-theme="light"] .we-on svg.fx-ink{--fog-unlit:#EDE2C2!important}
 :root[data-theme="dark"] .left-col .region-sep .sh-ic{display:none}
 :root[data-theme="dark"] .left-col .region-sep .line{height:1px; border-radius:0; background:linear-gradient(90deg, transparent, rgba(var(--b-cyan-rgb),.6))}
 :root[data-theme="dark"] .left-col .region-sep .line:last-child{background:linear-gradient(90deg, rgba(var(--b-cyan-rgb),.6), transparent)}
-:root[data-theme="dark"] .left-col .region-sep > span{position:relative; font:700 19px/1 var(--b-disp)!important; letter-spacing:.34em; text-transform:uppercase;
+:root[data-theme="dark"] .left-col .region-sep > span{position:relative; font:700 15px/1 var(--b-disp)!important; letter-spacing:.34em; text-transform:uppercase;
   color:var(--b-ice)!important; padding:0 22px; background:none; border:none; text-shadow:0 0 14px rgba(var(--b-cyan-rgb),.7); transform:none}
 :root[data-theme="dark"] .left-col .region-sep > span::before,:root[data-theme="dark"] .left-col .region-sep > span::after{content:""; position:absolute; top:50%; width:7px; height:7px; margin-top:-4px;
   transform:rotate(45deg); border:1.5px solid var(--b-cyan); box-shadow:0 0 8px rgba(var(--b-cyan-rgb),.8)}
