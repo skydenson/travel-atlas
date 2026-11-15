@@ -6073,7 +6073,7 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
       <button type="button" class="cq-toggle-btn" id="dna-mode-btn" title="Viewing the ribbon · tap for the Chrono Coil">&#127744; Coil</button>
     </div>
     <div class="sub" id="dna-sub">One row per year · country strand over state strand</div>
-    <div class="vizframe dna2-frame" id="dnaWrap"><canvas id="dna2cv" aria-label="DNA ribbon of every logged day"></canvas><button type="button" class="dna2-roll" id="dna2Roll" aria-pressed="false" hidden title="Show the last 12 months">Last 12 mo</button></div>
+    <div class="vizframe dna2-frame" id="dnaWrap"><canvas id="dna2cv" aria-label="DNA ribbon of every logged day"></canvas><button type="button" class="dna2-roll" id="dna2Roll" aria-pressed="false" hidden title="Show the last 12 months">12MO</button></div>
     <div class="dna2-read" id="dna2-read" aria-live="polite" hidden></div>
     <div class="years years-sm" id="dnaYears"></div>
     <div class="dna2-places">
@@ -12407,24 +12407,35 @@ function dna2Paint(ctx,w,h,view){
     /* one turn: a calendar year, or (Last 12 months) the 365 days up to the last logged day, which is today,
        or the end of the planned trips when those are showing */
     const roll=!!DNA2.roll, k=roll?-1:YEARS.indexOf(DNA2.year);
-    const rb=DAYS_COUNTRY.length, a=roll?Math.max(0,rb-365):YS[k], b=roll?rb:YS[k+1], n=roll?365:dna2CE(k)-a, rc=Sz*.28, bh=Sz*.1*band, g=1.2, ext=8;
+    /* rolling: today always lands at twelve o'clock; the past year runs the turn up to it, and planned trips carry on
+       clockwise past it, one step further out */
+    const rb=DAYS_COUNTRY.length, a=roll?Math.max(0,TODAY+1-365):YS[k], b=roll?rb:YS[k+1], n=roll?365:dna2CE(k)-a, rc=Sz*.28, bh=Sz*.1*band*(roll?.62:1), g=1.2, ext=roll?6:8;
     const Pf=i=>-Math.PI/2+2*Math.PI*(i-a)/n;
     const d0=new Date(DNA_D0.getTime()+a*864e5), dayOf=(y,m)=>Math.round((new Date(y,m,1)-DNA_D0)/864e5);
-    DNA2.geo={view:'coil',mode:'year',cx,cy,rc,bh,a,b,n};
-    const lim=Math.min(b,a+Math.ceil(n*rv));
-    for(let i=a;i<lim;i++) seg(i,Pf(i),Pf(i+1)+.004,rc,bh,g,ext);
-    if(sel){ veil(); for(let i=a;i<lim;i++) if(inSel(i)) seg(i,Pf(i),Pf(i+1)+.004,rc,bh,g,ext); }
-    if(roll) dial(rc-bh-8,Sz*.43,Sz*.462,m=>Pf(dayOf(d0.getFullYear(),d0.getMonth()+1+m)),m=>DNA2_MONL[(d0.getMonth()+1+m)%12]);
+    /* the rolling year is a spiral, not a ring: it steps outward over the twelve months, so a year ago and now
+       sit side by side at the top instead of meeting */
+    const sp=roll?bh*2+ext+5:0, R=i=>rc-sp/2+sp*Math.max(0,(i-a)/n);
+    DNA2.geo={view:'coil',mode:'year',cx,cy,rc,bh,a,b,n,sp};
+    const lim=Math.min(b,a+Math.ceil((roll?b-a:n)*rv));
+    for(let i=a;i<lim;i++) seg(i,Pf(i),Pf(i+1)+.004,R(i),bh,g,ext);
+    if(sel){ veil(); for(let i=a;i<lim;i++) if(inSel(i)) seg(i,Pf(i),Pf(i+1)+.004,R(i),bh,g,ext); }
+    if(roll) dial(rc-sp/2-bh-8,Sz*.43,Sz*.462,m=>Pf(dayOf(d0.getFullYear(),d0.getMonth()+1+m)),m=>DNA2_MONL[(d0.getMonth()+1+m)%12]);
     else dial(rc-bh-8,Sz*.43,Sz*.462,m=>Pf(dayOf(YEARS[k],m)));
-    if(sel) spans.forEach(sp=>{ if(sp.b<a||sp.a>=b) return; trace(Math.max(sp.a,a),Math.min(sp.b,b-1),Pf,()=>rc,bh,g,ext,curOf(sp)); });
+    if(sel) spans.forEach(s2=>{ if(s2.b<a||s2.a>=b) return; trace(Math.max(s2.a,a),Math.min(s2.b,b-1),Pf,R,bh,g,ext,curOf(s2)); });
     else { const placed=[]; dna2PinRuns(dna2Runs(a,lim,'c').filter(r=>r.tiny)).forEach(r=>{ const p0=Pf((r.a+r.b+1)/2); let ph=null;
-        for(const d of [0]){ if(!placed.some(x=>Math.abs(x-(p0+d))<.13)){ ph=p0+d; break; } } if(ph==null) return; placed.push(ph); txt(r.key,cx+Math.cos(ph)*(rc+bh+24),cy+Math.sin(ph)*(rc+bh+24),{font:'15px '+P.emoji}); }); }
+        for(const d of [0]){ if(!placed.some(x=>Math.abs(x-(p0+d))<.13)){ ph=p0+d; break; } } if(ph==null) return; placed.push(ph); const rq=R((r.a+r.b+1)/2)+bh+24; txt(r.key,cx+Math.cos(ph)*rq,cy+Math.sin(ph)*rq,{font:'15px '+P.emoji}); }); }
+    /* now: a plain red stroke across the band, no label */
+    if(roll&&TODAY>=a&&TODAY<b){ const ph=Pf(TODAY+1), rn=R(TODAY+1); ctx.strokeStyle=P.hot; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx+Math.cos(ph)*(rn-bh-5),cy+Math.sin(ph)*(rn-bh-5)); ctx.lineTo(cx+Math.cos(ph)*(rn+bh+ext+5),cy+Math.sin(ph)*(rn+bh+ext+5)); ctx.stroke(); }
     const cnt=sel?spans.filter(p=>p.b>=a&&p.a<b).reduce((s,p)=>s+Math.min(p.b,b-1)-Math.max(p.a,a)+1,0):C.slice(a,b).filter(f=>f!==HOME_FLAG).length;
     const yl=roll?'Last 12 months':String(DNA2.year);
-    if(sel){ selMark(cnt,rc*.62); txt(yl,cx,cy+rc*.5,{font:'700 11px '+P.mono,color:P.faint}); }
-    else { txt(yl,cx,cy-rc*.16,{font:'700 '+Math.round(rc*(roll?.13:.24))+'px '+P.display,color:P.ink});
+    const M3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], d1=new Date(DNA_D0.getTime()+(b-1)*864e5), rng=M3[d0.getMonth()]+' '+d0.getFullYear()+' – '+M3[d1.getMonth()]+' '+d1.getFullYear();
+    if(sel){ selMark(cnt,rc*.62); txt(roll?rng.toUpperCase():yl,cx,cy+rc*.5,{font:'700 11px '+P.mono,color:P.faint}); }
+    else if(roll){ /* same centre as the multi-year coil: the count big, what it counts, then the window in small caps */
+      const rr0=rc-sp/2-bh; txt(String(cnt),cx,cy-rr0*.14,{font:'700 '+Math.round(rr0*.46)+'px '+P.display,color:P.ink});
+      txt('DAYS ABROAD',cx,cy+rr0*.24,{font:'700 9px '+P.mono,color:P.faint}); txt(rng.toUpperCase(),cx,cy+rr0*.42,{font:'700 9px '+P.mono,color:P.dim}); }
+    else { txt(yl,cx,cy-rc*.16,{font:'700 '+Math.round(rc*.24)+'px '+P.display,color:P.ink});
     txt(cnt+' days abroad',cx,cy+rc*.15,{font:'700 12px '+P.mono,color:P.dim}); }
-    if(DNA2.hover!=null&&DNA2.hover>=a&&DNA2.hover<b){ const ph=Pf(DNA2.hover+.5); ctx.strokeStyle=P.hot; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx+Math.cos(ph)*(rc-bh-4),cy+Math.sin(ph)*(rc-bh-4)); ctx.lineTo(cx+Math.cos(ph)*(rc+bh+12),cy+Math.sin(ph)*(rc+bh+12)); ctx.stroke(); }
+    if(DNA2.hover!=null&&DNA2.hover>=a&&DNA2.hover<b){ const ph=Pf(DNA2.hover+.5), rh=R(DNA2.hover); ctx.strokeStyle=P.hot; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx+Math.cos(ph)*(rh-bh-4),cy+Math.sin(ph)*(rh-bh-4)); ctx.lineTo(cx+Math.cos(ph)*(rh+bh+12),cy+Math.sin(ph)*(rh+bh+12)); ctx.stroke(); }
   }
 }
 
@@ -12487,7 +12498,9 @@ function dna2Hit(x,y){ if(DNA2.m>0&&DNA2.m<1) return null; const G=DNA2.geo; if(
   if(G.view==='rows'){ const ri=G.LY.rows.findIndex(r=>y>=r.yc-8&&y<=r.ys+G.LY.sh+6); if(ri<0) return null; const k=G.rows[ri], u=(x-G.L)/G.iw; if(u<0||u>=1) return null; const i=G.YS[k]+Math.floor(u*(G.CE[k]-G.YS[k])); return i<G.YS[k+1]?i:null; }
   const dx=x-G.cx, dy=y-G.cy, rr=Math.hypot(dx,dy); let f=(Math.atan2(dy,dx)+Math.PI/2)/(2*Math.PI); f=(f%1+1)%1;
   if(G.mode==='sub'){ const j=Math.round((rr-G.r0-G.w*.5)/G.w-f); if(j<0||j>=G.SY.length) return null; const k=G.SY[j], n=G.CE[k]-G.YS[k], i=G.YS[k]+Math.floor(f*n); if(i>=G.YS[k+1]) return null; return Math.abs(rr-(G.r0+(j+f)*G.w+G.w*.5))<=G.bh+6?i:null; }
-  if(Math.abs(rr-G.rc)>G.bh+10) return null; const i=G.a+Math.min(G.n-1,Math.floor(f*G.n)); return i<G.b?i:null; }
+  const rOf=i=>G.rc+(G.sp||0)*((i-G.a)/G.n-.5); let i=G.a+Math.min(G.n-1,Math.floor(f*G.n));
+  if(G.sp&&i+G.n<G.b&&Math.abs(rr-rOf(i+G.n))<Math.abs(rr-rOf(i))) i+=G.n;   // the planned turn sits just outside the past one
+  if(Math.abs(rr-rOf(i))>G.bh+10) return null; return i<G.b?i:null; }
 
 function dna2Frame(ts){ DNA2.raf=0; const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dt=DNA2.lastTs?Math.min(50,ts-DNA2.lastTs):16; DNA2.lastTs=ts;
