@@ -1891,22 +1891,6 @@ html[data-theme="dark"]{ --prov-dark:#1b2436; }
 .stamp-wall.vault-open .stamp-item.vault-toggle .vault-ic-open{display:inline}
 .stamp-item.vault-toggle .stamp-name{letter-spacing:.06em}
 
-/* ---- Visit history under a lit stamp ------------------------------------ */
-.stamp-story{margin-top:14px; padding:11px 14px; border-radius:10px;
-  border:1px dashed var(--panel-line); background:rgba(var(--muted-rgb),.06)}
-.st-head{font-family:'Courier Prime',monospace; font-size:12px; font-weight:700;
-  color:var(--ink); margin-bottom:7px}
-.st-more{font-weight:400; color:var(--ink-faint)}
-.st-row{display:flex; align-items:center; gap:9px;
-  font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-dim);
-  padding:2.5px 0}
-.st-when{flex:0 0 auto; min-width:150px}
-.st-bar{flex:0 0 auto; height:6px; border-radius:3px;
-  background:rgba(var(--accent-rgb),.6)}
-.st-d{color:var(--ink); font-weight:700}
-.st-gap{font-family:'Courier Prime',monospace; font-size:10px;
-  color:var(--ink-faint); padding:1px 0 1px 14px}
-
 /* Waiting room for viewport-gated entrances (staggerInView): hidden until the
    wall is actually seen, then the class is swapped for the real animation.
    Print always shows everything - a hidden stamp on paper is just gone. */
@@ -3961,6 +3945,184 @@ html:is([data-motion="full"],[data-motion="calm"]) #season-panel.fx-in .ld-ink{a
 .ld-home.sel{transform:rotate(0deg) scale(1.1); border-style:solid; border-color:rgba(58,42,24,.8); background:rgba(43,92,85,.1)}
 @media (max-width:620px){ .ld-home{height:32px} }
 
+/* ============ COUNTRY PROFILE (opens from a passport stamp) ============
+   Layout: one sheet over the page. Light is a page torn from the passport, bound like the Year over
+   Year ledger; dark is a bridge dossier with the voyage card's corner brackets. Every colour below
+   comes from the page tokens or from the two themes' existing ledger and HUD palettes. */
+:root{
+  --cp-paper:linear-gradient(175deg,#F6EDD5,#EADBB3); --cp-ink:#2E2114; --cp-ink-dim:rgba(58,42,24,.78); --cp-ink-faint:rgba(58,42,24,.5);
+  --cp-red:#8C2E20; --cp-red-rgb:156,59,42; --cp-rule:rgba(62,104,112,.22); --cp-margin:rgba(170,62,48,.45); --cp-up:#3F7A45; --cp-dn:#B0402E;
+  --cp-tag:#F3E6C4; --cp-tag-edge:rgba(139,105,55,.45);
+}
+html.cp-lock{overflow:hidden}
+.cp-overlay{position:fixed; inset:0; z-index:200; display:none; overflow-y:auto; overscroll-behavior:contain;
+  background:rgba(var(--bg-rgb),.66); backdrop-filter:blur(5px) saturate(.9); -webkit-backdrop-filter:blur(5px) saturate(.9)}
+.cp-overlay.open{display:block}
+.cp-desk{position:relative; min-height:100%; display:flex; justify-content:center; align-items:flex-start;
+  padding:max(34px, calc(env(safe-area-inset-top, 0px) + 24px)) max(14px, env(safe-area-inset-right, 0px)) max(34px, calc(env(safe-area-inset-bottom, 0px) + 24px)) max(14px, env(safe-area-inset-left, 0px))}
+.cp-under{display:none}
+.cp-sheet{position:relative; width:min(580px,100%); min-width:0; display:flex; flex-direction:column; gap:20px; padding:30px 24px 24px 50px; color:var(--cp-ink)}
+.cp-overlay.open .cp-sheet{animation:cpIn .42s cubic-bezier(.3,1.15,.5,1)}
+@keyframes cpIn{from{opacity:0; transform:translateY(22px) rotate(-1.4deg)}}
+@media (prefers-reduced-motion:reduce){ .cp-overlay.open .cp-sheet,.cp-overlay.open .cp-postmark{animation:none!important} }
+.cp-sheet .hc{display:none}
+.cp-x{all:unset; cursor:pointer; position:absolute; top:10px; right:12px; z-index:3; width:38px; height:38px; display:grid; place-items:center; border-radius:50%;
+  font:300 30px/1 Georgia,serif; color:var(--cp-ink-dim)}
+.cp-x:hover{color:var(--cp-ink); background:rgba(58,42,24,.07)} .cp-x:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+
+/* header: the stamp, struck with an arrival postmark, and the country's name */
+.cp-top{display:grid; grid-template-columns:auto minmax(0,1fr); gap:30px; align-items:center; padding-right:34px}
+.cp-stampbox{position:relative; width:118px; display:block!important; padding:0!important; margin:0!important; overflow:visible!important; background:none!important; border:0!important; box-shadow:none!important}
+.cp-stampbox .stamp-item{width:118px!important; margin:0!important; cursor:default; pointer-events:none}
+.cp-flagonly{display:grid; place-items:center; width:110px; height:130px; font:64px/1 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
+.cp-postmark{position:absolute; right:-34px; top:-12px; z-index:3; width:78px; height:78px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  border:2px solid rgba(var(--cp-red-rgb),.72); box-shadow:inset 0 0 0 4px transparent, inset 0 0 0 5.5px rgba(var(--cp-red-rgb),.5);
+  color:rgba(var(--cp-red-rgb),.86); transform:rotate(-14deg); mix-blend-mode:multiply; font-family:var(--fellsc); pointer-events:none}
+.cp-overlay.open .cp-postmark{animation:cpStrike .38s cubic-bezier(.3,1.6,.5,1) .3s backwards}
+@keyframes cpStrike{from{opacity:0; transform:rotate(-26deg) scale(1.5)}}
+.pm-t{font-size:8.5px; letter-spacing:.16em} .pm-d{font-size:14px; letter-spacing:.06em; line-height:1} .pm-y{font-size:11px; letter-spacing:.2em}
+.cp-kick{font:400 13px/1 var(--fellsc); letter-spacing:.2em; color:var(--cp-ink-faint); text-transform:uppercase}
+.cp-name{margin:6px 0 0; font:400 clamp(30px,8vw,40px)/1 var(--fellsc); letter-spacing:.03em; color:var(--cp-ink); text-wrap:balance}
+.cp-when{margin-top:8px; font:italic 15px/1.4 var(--fell); color:var(--cp-ink-dim)}
+
+/* the three figures, written in the margin hand */
+.cp-stats{display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; border-top:1.5px solid rgba(58,42,24,.45); border-bottom:1px solid var(--cp-rule)}
+.cp-stat{display:flex; flex-direction:column; align-items:center; gap:3px; padding:10px 4px 9px}
+.cp-stat + .cp-stat{border-left:1px solid var(--cp-rule)}
+.cp-stat b{font:700 34px/1 var(--hand); color:var(--cp-red); font-variant-numeric:tabular-nums}
+.cp-stat span{font:italic 14px/1.1 var(--fell); color:var(--cp-ink-dim); text-align:center}
+.cp-stat small,.cp-v small{font-size:.62em; margin-right:1px; opacity:.75}
+.cp-rank b{color:var(--cp-ink)}
+
+.cp-sec{display:flex; flex-direction:column; gap:10px; min-width:0}
+.cp-h{margin:0; display:flex; align-items:baseline; gap:10px; font:400 17px/1 var(--fellsc); letter-spacing:.08em; color:var(--cp-ink)}
+.cp-h::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(58,42,24,.35),transparent)}
+.cp-more{font:italic 13px var(--fell); letter-spacing:0; color:var(--cp-ink-faint)}
+.cp-none{margin:0; font:italic 15px var(--fell); color:var(--cp-ink-faint)}
+
+/* the ledger page: Year over Year's rows, double red rule after the labels, pencil circle on the best year */
+.cp-scroll{overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; padding:2px 0}
+.cp-scroll::-webkit-scrollbar{display:none}
+.cp-ledger{--lab:96px; min-width:100%; width:max-content}
+.cp-row{display:grid; grid-template-columns:var(--lab) repeat(var(--n),minmax(64px,1fr)); align-items:center; min-height:46px; border-bottom:1px solid var(--cp-rule)}
+.cp-row > .cp-lab{position:sticky; left:0; z-index:2; align-self:stretch; display:flex; align-items:center; padding-right:8px;
+  border-right:3px double var(--cp-margin); font:italic 15.5px/1.15 var(--fell); color:var(--cp-ink-dim); background:#F2E7CC}
+.cp-hr{min-height:36px; border-bottom:1.5px solid rgba(58,42,24,.5)}
+.cp-yr{text-align:center; font:400 17px/1 var(--fellsc); color:var(--cp-ink)} .cp-yr.quiet{color:var(--cp-ink-faint)}
+.cp-cell{position:relative; display:flex; align-items:center; justify-content:center; gap:2px; align-self:stretch; padding:6px 2px 10px}
+.cp-v{font:700 22px/1 var(--hand); color:var(--cp-ink); font-variant-numeric:tabular-nums}
+.cp-cell i{font:9px/1 Arial,sans-serif; font-style:normal; position:relative; top:-3px} .cp-cell i.up{color:var(--cp-up)} .cp-cell i.dn{color:var(--cp-dn)}
+.cp-nil{font:700 20px/1 var(--hand); color:var(--cp-ink-faint)}
+.cp-cell.best .cp-v{color:var(--cp-red)}
+.cp-cell.best::before{content:""; position:absolute; left:50%; top:calc(50% - 2px); width:58px; height:32px; margin:-16px 0 0 -29px; border:1.5px solid rgba(var(--cp-red-rgb),.6);
+  border-radius:55% 45% 52% 48%/58% 50% 50% 42%; transform:rotate(-7deg); pointer-events:none}
+/* an ink wash under each year's days, to scale with the busiest year */
+.cp-ink{position:absolute; left:50%; bottom:4px; width:34px; height:3px; margin-left:-17px; border-radius:2px; background:rgba(58,42,24,.12); overflow:hidden}
+.cp-ink::after{content:""; position:absolute; inset:0; transform-origin:left; transform:scaleX(var(--h)); background:rgba(var(--cp-red-rgb),.55)}
+
+/* cities: luggage tags with a punched eyelet */
+.cp-tags{display:flex; flex-wrap:wrap; gap:8px 9px}
+.cp-tag{position:relative; display:inline-flex; align-items:baseline; gap:6px; padding:6px 11px 6px 22px; font:15px/1.1 var(--fell); color:var(--cp-ink);
+  background:radial-gradient(circle at 10px 50%, transparent 3px, var(--cp-tag-edge) 3.3px, transparent 4.2px), var(--cp-tag);
+  clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%); filter:drop-shadow(0 1px 1px rgba(58,40,18,.25))}
+.cp-tag b{font:700 16px/1 var(--hand); color:var(--cp-red)}
+.cp-tag.more{font-style:italic; color:var(--cp-ink-faint)}
+
+/* visits: the trip drill-down's rail */
+.cp-legs{display:flex; flex-direction:column}
+.cp-legs .trip-leg-n{font:15px/1.25 var(--fell); color:var(--cp-ink)}
+.cp-legs .trip-leg-d{font:italic 13px/1.3 var(--fell); color:var(--cp-ink-faint)}
+.cp-legs .trip-leg-c{font:700 18px/1 var(--hand); color:var(--cp-red)}
+
+/* guides and photos: little perforated cachets */
+.cp-tiles{display:flex; gap:12px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; margin:0 -8px; padding:4px 8px 8px}
+.cp-tiles::-webkit-scrollbar{display:none}
+.cp-tile{flex:none; width:86px; display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 6px 8px; text-decoration:none; color:var(--cp-ink);
+  background:#F7EEDA; filter:drop-shadow(1px 2px 1.5px rgba(58,40,18,.3)); transform:rotate(var(--t,-1.2deg)); transition:transform .18s ease;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle at 3px 3px,transparent 2.2px,#000 2.6px) -3px -3px/6px 6px;
+          mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle at 3px 3px,transparent 2.2px,#000 2.6px) -3px -3px/6px 6px}
+.cp-tile:nth-child(even){--t:1.4deg} .cp-tile:nth-child(3n){--t:-.4deg}
+.cp-tile:hover{transform:rotate(0) translateY(-3px)} .cp-tile:focus-visible{outline:2px solid var(--cyan); outline-offset:3px}
+.cp-tile .em{font:30px/1.1 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
+.cp-tile .nm{font:400 13px/1.1 var(--fellsc); letter-spacing:.03em; text-align:center; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.cp-tile .kd{font:italic 11.5px/1 var(--fell); color:var(--cp-ink-faint)}
+.cp-tile.guide .kd{color:#2B5C55} .cp-tile.photo .kd{color:var(--cp-red)}
+
+/* out to the rest of the atlas: index tabs along the foot of the page */
+.cp-jumps{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; padding-top:16px; border-top:1px dashed rgba(58,42,24,.3)}
+.cp-jump{all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; gap:9px; padding:11px 14px; border-radius:3px 10px 10px 3px;
+  font:400 15.5px/1.1 var(--fellsc); letter-spacing:.03em; color:var(--cp-ink); background:linear-gradient(175deg,#FDF7E6,#F0E2BC);
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 5px rgba(58,40,18,.18); border-left:4px solid rgba(var(--cp-red-rgb),.7); transition:transform .15s ease}
+.cp-jump:hover{transform:translateX(3px)} .cp-jump:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+.cp-jump .em{font:18px/1 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
+.cp-jump .ar{margin-left:auto; color:var(--cp-red)}
+
+/* ---- light: a passport page bound like the Year over Year ledger ---- */
+html[data-theme="light"] .cp-under{display:block; position:absolute; z-index:0; left:50%; width:min(580px,calc(100% - 28px)); top:46px; bottom:40px; transform:translateX(-50%) rotate(2.2deg);
+  background:linear-gradient(200deg,#EDE0BC,#DCC896); box-shadow:0 6px 16px rgba(58,40,18,.28); border-radius:2px; pointer-events:none}
+html[data-theme="light"] .cp-sheet{z-index:1; transform:rotate(-.5deg); border-radius:1px 4px 4px 1px;
+  background:radial-gradient(130% 70% at 60% 0%,rgba(255,255,255,.5),transparent 60%),repeating-linear-gradient(180deg,transparent 0 33px,rgba(62,104,112,.07) 33px 34px),var(--cp-paper);
+  box-shadow:0 18px 40px -12px rgba(58,40,18,.55),0 2px 4px rgba(58,40,18,.16)}
+html[data-theme="light"] .cp-spine{position:absolute; left:0; top:0; bottom:0; width:26px; border-radius:1px 0 0 1px;
+  background:linear-gradient(90deg,#4B3522,#6B4A2A 40%,#5a3e24 70%,rgba(58,40,18,.4)); box-shadow:inset -3px 0 5px rgba(0,0,0,.3)}
+html[data-theme="light"] .cp-spine::after{content:""; position:absolute; left:11px; top:12px; bottom:12px; width:2px; background:repeating-linear-gradient(180deg,#E7D3A6 0 9px,transparent 9px 16px)}
+html[data-theme="light"] .cp-tape{position:absolute; top:-12px; left:50%; width:118px; height:26px; margin-left:-59px; transform:rotate(-2deg);
+  background:linear-gradient(180deg,rgba(236,224,190,.88),rgba(222,206,164,.82)); box-shadow:0 1px 2px rgba(58,40,18,.18);
+  clip-path:polygon(2% 8%,6% 0,12% 6%,20% 0,30% 7%,42% 1%,55% 7%,66% 0,78% 6%,88% 1%,97% 6%,100% 92%,93% 100%,84% 94%,72% 100%,60% 94%,47% 100%,35% 93%,22% 100%,11% 94%,3% 100%,0 90%)}
+
+/* ---- dark: a bridge dossier ---- */
+html[data-theme="dark"]{
+  --cp-ink:#e6fbff; --cp-ink-dim:#9fb3d6; --cp-ink-faint:#58698c; --cp-red:#6ee7ff; --cp-red-rgb:110,231,255; --cp-rule:rgba(110,231,255,.12);
+  --cp-margin:rgba(110,231,255,.35); --cp-up:#7dffc8; --cp-dn:#ff6b81; --cp-tag:rgba(110,231,255,.07); --cp-tag-edge:rgba(110,231,255,.5)}
+html[data-theme="dark"] .cp-overlay{background:rgba(3,6,14,.72)}
+html[data-theme="dark"] .cp-sheet{padding:30px 22px 22px; border-radius:16px; border:1px solid var(--b-line,rgba(110,231,255,.16));
+  background:repeating-linear-gradient(0deg,rgba(110,231,255,.03) 0 1px,transparent 1px 3px),radial-gradient(120% 60% at 80% 0%,rgba(110,231,255,.10),transparent 60%),var(--b-glass-2,#070d1f);
+  box-shadow:0 0 0 1px rgba(110,231,255,.06),0 30px 70px -20px #000,inset 0 0 40px rgba(110,231,255,.05)}
+html[data-theme="dark"] .cp-sheet .hc{display:block; position:absolute; width:16px; height:16px; border:2px solid var(--b-cyan,#6ee7ff); filter:drop-shadow(0 0 4px var(--b-cyan,#6ee7ff)); pointer-events:none}
+html[data-theme="dark"] .cp-sheet .hc.tl{left:-3px; top:-3px; border-right:0; border-bottom:0; border-radius:6px 0 0 0}
+html[data-theme="dark"] .cp-sheet .hc.tr{right:-3px; top:-3px; border-left:0; border-bottom:0; border-radius:0 6px 0 0}
+html[data-theme="dark"] .cp-sheet .hc.bl{left:-3px; bottom:-3px; border-right:0; border-top:0; border-radius:0 0 0 6px}
+html[data-theme="dark"] .cp-sheet .hc.br{right:-3px; bottom:-3px; border-left:0; border-top:0; border-radius:0 0 6px 0}
+html[data-theme="dark"] .cp-x{color:var(--cp-ink-dim); border:1px solid rgba(110,231,255,.3)} html[data-theme="dark"] .cp-x:hover{background:rgba(110,231,255,.1); color:#fff}
+html[data-theme="dark"] .cp-postmark{mix-blend-mode:normal; border-color:rgba(255,106,43,.8); box-shadow:inset 0 0 0 5.5px rgba(255,106,43,.35),0 0 10px rgba(255,106,43,.35); color:#ffb38a; font-family:var(--b-mono); background:rgba(7,10,20,.55)}
+html[data-theme="dark"] .cp-kick{font:600 11px/1 var(--b-mono); letter-spacing:.26em; color:var(--b-cyan,#6ee7ff)}
+html[data-theme="dark"] .cp-kick::before{content:"DOSSIER // "; color:var(--cp-ink-faint)}
+html[data-theme="dark"] .cp-name{font:800 clamp(24px,6.6vw,32px)/1.05 var(--b-disp); letter-spacing:.08em; text-transform:uppercase; text-shadow:0 0 8px rgba(110,231,255,.45),0 0 22px rgba(110,231,255,.2)}
+html[data-theme="dark"] :is(.cp-when,.cp-stat span,.cp-row > .cp-lab,.cp-tag,.cp-legs .trip-leg-n,.cp-legs .trip-leg-d,.cp-more,.cp-none,.cp-tile .kd){font-family:var(--b-ui); font-style:normal}
+html[data-theme="dark"] .cp-stats{border-top:1px solid rgba(110,231,255,.35)}
+html[data-theme="dark"] :is(.cp-stat b,.cp-v,.cp-nil,.cp-tag b,.cp-legs .trip-leg-c){font-family:var(--b-mono); font-weight:400}
+html[data-theme="dark"] .cp-stat b{font-size:30px; text-shadow:0 0 10px rgba(110,231,255,.5)}
+html[data-theme="dark"] .cp-stat span{text-transform:uppercase; letter-spacing:.16em; font-size:11px; font-weight:600}
+html[data-theme="dark"] .cp-h{font:700 12px/1 var(--b-disp); letter-spacing:.24em; text-transform:uppercase; color:var(--cp-ink-dim)}
+html[data-theme="dark"] .cp-h::after{background:linear-gradient(90deg,rgba(110,231,255,.4),transparent)}
+html[data-theme="dark"] .cp-row > .cp-lab{background:#08101f; border-right:1px solid rgba(110,231,255,.35); font-size:14px}
+html[data-theme="dark"] .cp-yr{font:600 12px/1 var(--b-mono); letter-spacing:.14em; color:var(--cp-ink-dim)}
+html[data-theme="dark"] .cp-v{font-size:19px}
+html[data-theme="dark"] .cp-cell.best::before{border-radius:6px; border-color:rgba(110,231,255,.7); box-shadow:0 0 10px rgba(110,231,255,.35); transform:none; width:60px; height:30px; margin:-15px 0 0 -30px}
+html[data-theme="dark"] .cp-ink{background:rgba(110,231,255,.1)} html[data-theme="dark"] .cp-ink::after{background:linear-gradient(90deg,#6ee7ff,#a78bfa)}
+html[data-theme="dark"] .cp-tag{clip-path:none; filter:none; border:1px solid rgba(110,231,255,.28); border-radius:3px; padding-left:11px; background:var(--cp-tag); font-size:14px}
+html[data-theme="dark"] .cp-tile{-webkit-mask:none; mask:none; filter:none; transform:none; background:rgba(110,231,255,.05); border:1px solid rgba(110,231,255,.25); border-radius:10px}
+html[data-theme="dark"] .cp-tile:hover{box-shadow:0 0 14px rgba(110,231,255,.3); transform:translateY(-2px)}
+html[data-theme="dark"] .cp-tile .nm{font:600 13px/1.1 var(--b-ui)} html[data-theme="dark"] .cp-tile.guide .kd{color:#7dffc8} html[data-theme="dark"] .cp-tile.photo .kd{color:#f4b740}
+html[data-theme="dark"] .cp-jumps{border-top:1px solid rgba(110,231,255,.18)}
+html[data-theme="dark"] .cp-jump{font:600 14.5px/1.1 var(--b-ui); letter-spacing:.08em; text-transform:uppercase; border-radius:999px; background:rgba(110,231,255,.07);
+  border:1px solid rgba(110,231,255,.35); border-left-width:1px; box-shadow:none}
+html[data-theme="dark"] .cp-jump:hover{background:rgba(110,231,255,.14); box-shadow:0 0 14px rgba(110,231,255,.3); transform:none}
+
+@media (max-width:600px){
+  .cp-sheet{padding:26px 16px 18px 40px; gap:18px}
+  html[data-theme="dark"] .cp-sheet{padding:26px 16px 18px}
+  html[data-theme="light"] .cp-spine{width:20px} html[data-theme="light"] .cp-spine::after{left:8px}
+  .cp-top{gap:26px; padding-right:26px}
+  .cp-stampbox,.cp-stampbox .stamp-item{width:92px!important}
+  .cp-postmark{width:62px; height:62px; right:-20px; top:-14px} .pm-d{font-size:12px} .pm-t{font-size:7.5px}
+  .cp-jumps{grid-template-columns:1fr}
+  .cp-ledger{--lab:78px}
+  .cp-row{grid-template-columns:var(--lab) repeat(var(--n),minmax(58px,1fr))}
+  .cp-row > .cp-lab{font-size:14px}
+  .cp-stat b{font-size:30px}
+}
+
 /* ============ MODULE LAB · THIS TIME LAST YEAR (light mode) ============ */
 html[data-theme="light"] #tly-panel.tl-on{background:none!important; border:none!important; box-shadow:none!important; clip-path:none!important; padding:0!important; overflow:visible!important}
 html[data-theme="light"] #tly-panel.tl-on::before,html[data-theme="light"] #tly-panel.tl-on::after{display:none!important}
@@ -5476,10 +5638,6 @@ html[data-motion="full"] .br-grid .ring2,html[data-motion="calm"] .br-grid .ring
 :root[data-theme="dark"] :is(#statestamps-grid,#fog-statestamps-grid,.prov-stamps) .stamp-shape path{stroke:color-mix(in srgb, var(--sc) 70%, #fff 20%)}
 :root[data-theme="dark"] .left-col .stamp-sort{gap:5px}
 :root[data-theme="dark"] .left-col .prov-count{font-family:'Rajdhani',sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#ffb13b}
-:root[data-theme="dark"] #stampStory{border:1px solid #262a30; border-radius:3px; background:#020506; box-shadow:inset 0 0 14px rgba(0,0,0,.9)}
-:root[data-theme="dark"] #stampStory .st-head{font-family:'Rajdhani',sans-serif; letter-spacing:.12em; color:#ffb13b}
-:root[data-theme="dark"] #stampStory .st-bar{background:repeating-linear-gradient(90deg,var(--b-cyan) 0 4px,transparent 4px 6px)}
-:root[data-theme="dark"] #stampStory :is(.st-row,.st-gap){font-family:var(--b-mono)}
 
 /* ---------- CITY GUIDES + PHOTO GALLERY: glass data cards ---------- */
 :root[data-theme="dark"] :is(#guide-grid,#gallery-grid) .stamp-item.stamp-item{
@@ -6953,8 +7111,7 @@ function renderStampGrid(){
 
   host.innerHTML = head + '<div class="stamp-wall">' + all.map(c=>{
     return countryStampHTML(c, X);
-  }).join('') + '</div>'
-    + '<div class="stamp-story" id="stampStory" hidden></div>';
+  }).join('') + '</div>';
 
   // Sort changes re-render the wall, so a re-stamp there is intentional: the new order should
   // visibly land. Keyed on sort + year so a mere selection elsewhere never restamps.
@@ -6962,66 +7119,165 @@ function renderStampGrid(){
   host.querySelectorAll('.ss-btn').forEach(b=>{
     b.addEventListener('click',()=>{ STAMP_SORT=b.dataset.sort; renderStampGrid(); });
   });
-  // Click toggles the glow, and only one stamp is lit at a time so the wall never turns into a
-  // field of competing halos. Clicking the lit stamp again puts it out - and the lit stamp
-  // now also opens its visit history below the wall.
+  // A stamp opens that country's profile. It stays lit while the profile is open, so closing
+  // the profile lands you back on the stamp you came from.
   host.querySelectorAll('.stamp-item').forEach(el=>{
-    el.addEventListener('click',()=>{
-      const on=el.classList.contains('lit');
+    el.setAttribute('role','button'); el.setAttribute('tabindex','0');
+    const open=()=>{
       host.querySelectorAll('.stamp-item.lit').forEach(o=>o.classList.remove('lit'));
-      if(!on) el.classList.add('lit');
-      renderStampStory(host, on ? null : el.dataset.flag);
-    });
+      el.classList.add('lit');
+      openCountryProfile(el.dataset.flag, el);
+    };
+    el.addEventListener('click',open);
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
   });
   syncStampPerf(host);
 }
 
-/* The visit history behind a stamp's count disc. vizSpans() already walks the
-   per-day country array into real contiguous stints; this is the first place
-   they're shown. Each stint gets its true date span (spanLabel, the same
-   formatter the DNA detail uses), a duration bar scaled to the longest stint,
-   and the gap since the previous visit written out - the number the heat
-   scale hints at but never says. */
-function fmtGapLen(days){
-  if(days < 60) return days+' day'+(days===1?'':'s');
-  const mo = Math.round(days/30.437);
-  return mo+' month'+(mo===1?'':'s');
+/* ============================================================================================
+   COUNTRY PROFILE: what a stamp opens. One sheet per country (the USA included), built only
+   from modules the atlas already has:
+     * year ledger: the Year over Year layout, one column per year from the first visit to the
+       last, quiet years included, so the gaps between visits are visible
+     * visits: the stints from vizSpans(), the same history the wall used to print below itself
+     * explore: city guides and photo gallery folders filed under this flag, the Country Maps
+       tab for it when one exists, and the Time by City pie narrowed to this country
+   ============================================================================================ */
+function countryProfileData(flag){
+  const home = flag===HOME_FLAG;
+  const yrs = (DATA.years||YEARS).slice();
+  const c = home ? null : DATA.countries.find(x=>x.flag===flag);
+  if(!home && !c) return null;
+  const name = home ? 'United States' : c.name;
+  const label = home ? 'USA' : c.name;
+  const days = yrs.map((y,i)=> home ? DATA.states.reduce((a,s)=>a+((s.days&&s.days[i])||0),0) : ((c.days&&c.days[i])||0));
+  const cityIn = n => (CITY_FLAG[n]||'')===flag;
+  const cities = yrs.map((y,i)=> CITYDATA.filter(x=>cityIn(x.name) && (x.days[i]||0)>0).length);
+  const cityNames = CITYDATA.filter(x=>cityIn(x.name) && (x.total||0)>0).sort((a,b)=>b.total-a.total);
+  const states = home ? yrs.map((y,i)=> DATA.states.filter(s=>(s.days&&s.days[i])>0).length) : null;
+  const spans = home ? [] : ((vizSpans().country[flag])||[]).slice();
+  const visits = yrs.map(y=> spans.filter(sp=>dayDate(sp.a).getFullYear()===y).length);
+  const firstI = days.findIndex(d=>d>0), lastI = days.length-1-days.slice().reverse().findIndex(d=>d>0);
+  const span = firstI<0 ? [] : yrs.map((y,i)=>i).filter(i=>i>=firstI && i<=lastI);
+  const key = home ? 'USA' : name;
+  /* rank by days, as the workbook's "Countries visited: days by year" sheet does (the home country sits outside it) */
+  const pool = DATA.countries.filter(x=>(x.total||0)>0);
+  const rank = home ? null : 1 + pool.filter(x=>x.total>c.total).length;
+  const ranks = yrs.map((y,i)=> home || !days[i] ? 0 : 1 + DATA.countries.filter(x=>((x.days&&x.days[i])||0)>days[i]).length);
+  return { home, flag, name, label, rank, of:pool.length, ranks, region: home?'North America':(c.region||''), yrs, days, cities, states, visits, span, spans, cityNames,
+    total: days.reduce((a,b)=>a+b,0), first: FIRSTARR_COUNTRY[key]||null, last: LASTVISIT_COUNTRY[key]||null };
 }
-function renderStampStory(host, flag){
-  const el = host.querySelector('#stampStory');
-  if(!el) return;
-  if(!flag){ el.hidden = true; el.innerHTML=''; return; }
-  const name = flagToCountryName(flag) || '';
-  if(flag===HOME_FLAG){
-    el.innerHTML = '<div class="st-head"><span class="fl">'+flag+'</span> '+escapeHtml(name||'United States')
-      + ' \u2014 home base</div>'
-      + '<div class="st-gap">Stints at home are the gaps between every other stamp \u2014 '
-      + 'the State Stamp Book below tracks where that time went.</div>';
-    el.hidden = false;
-    return;
+function countryProfileLinks(P){
+  const f=P.flag, out={guides:[], gallery:[], map:false, pie:false};
+  out.guides = (typeof CITY_GUIDES!=='undefined'?CITY_GUIDES:[]).filter(g=>g.flag===f);
+  try{ out.gallery = galAllCities({cities:GALLERY_TREE.cities, folders:GALLERY_TREE.folders}).filter(g=>g.flag===f && g.url); }catch(e){}
+  out.map = !!(window.atlasCountryMap && window.atlasCountryMap.has(f));
+  out.pie = P.cityNames.length>0;
+  return out;
+}
+function countryProfileHTML(P){
+  const esc=escapeHtml, MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const d8=iso=>{ if(!iso) return null; const d=new Date(iso+'T00:00:00'); return isNaN(d)?null:d; };
+  const fd=iso=>{ const d=d8(iso); return d?MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear():''; };
+  const L=countryProfileLinks(P);
+  /* the country's own stamp from the wall, so the profile opens on the thing you just tapped */
+  let stamp='';
+  try{ const X=countryStampCtx(); const c=P.home?X.usStamp:(X.visited.find(v=>v.flag===P.flag)||DATA.countries.find(v=>v.flag===P.flag));
+    if(c) stamp=countryStampHTML(c,X).replace(/ data-flag="[^"]*"/,'').replace(/ title="[^"]*"/,''); }catch(e){}
+  if(!stamp) stamp='<span class="cp-flagonly">'+P.flag+'</span>';
+  const fa=d8(P.first);
+  const postmark = fa ? '<div class="cp-postmark" aria-hidden="true"><span class="pm-t">'+(P.home?'HOME SINCE':'ARRIVED')+'</span><span class="pm-d">'+MON[fa.getMonth()].toUpperCase()+' '+fa.getDate()+'</span><span class="pm-y">'+fa.getFullYear()+'</span></div>' : '';
+  const nCities=P.cityNames.length;
+  const stat=(n,l)=>'<div class="cp-stat"><b>'+n+'</b><span>'+l+'</span></div>';
+  const stats = (P.home ? '' : '<div class="cp-stat cp-rank"><b><small>#</small>'+P.rank+'</b><span>of '+P.of+' countries</span></div>')
+    + stat(P.total, P.home?'days home':'days')
+    + (P.home ? stat(DATA.states.filter(x=>(x.total||0)>0).length,'states') : stat(P.spans.length, P.spans.length===1?'visit':'visits'))
+    + stat(nCities, nCities===1?'city':'cities');
+
+  /* the ledger: Year over Year's page, one column per year from the first visit to the last */
+  const cols=P.span, best=Math.max(0,...cols.map(i=>P.days[i])), peak=Math.max(1,best);
+  const cell=(arr,i,k,opt)=>{ const v=arr[i], quiet=!P.days[i], prev=k>0?arr[cols[k-1]]:null;
+    const dl = (opt.delta && k>0 && v!==prev) ? (v>prev?'<i class="up" aria-label="up">▲</i>':'<i class="dn" aria-label="down">▼</i>') : '';
+    return '<div class="cp-cell'+(quiet?' quiet':'')+(opt.best&&v===best&&v>0?' best':'')+'">'
+      + (quiet&&!v ? '<span class="cp-nil">—</span>' : '<span class="cp-v">'+(opt.rank?'<small>#</small>':'')+v+(opt.unit||'')+'</span>'+dl)
+      + (opt.bar ? '<span class="cp-ink" style="--h:'+(v/peak).toFixed(3)+'"></span>' : '') + '</div>'; };
+  const row=(lab,arr,opt)=>'<div class="cp-row"><div class="cp-lab">'+lab+'</div>'+cols.map((i,k)=>cell(arr,i,k,opt)).join('')+'</div>';
+  const ledger = cols.length ? '<div class="cp-scroll"><div class="cp-ledger" style="--n:'+cols.length+'">'
+      + '<div class="cp-row cp-hr"><div class="cp-lab"></div>'+cols.map(i=>'<div class="cp-yr'+(P.days[i]?'':' quiet')+'">'+P.yrs[i]+'</div>').join('')+'</div>'
+      + row(P.home?'Days home':'Days', P.days, {unit:'d', best:true, delta:true, bar:true})
+      + (P.home ? row('States', P.states, {delta:true}) : row('Visits', P.visits, {}))
+      + row('Cities', P.cities, {delta:true})
+      + (P.home ? '' : row('Rank', P.ranks, {rank:true}))
+    + '</div></div>' : '<p class="cp-none">No days logged yet.</p>';
+
+  /* cities as luggage tags, heaviest first */
+  const tags = P.cityNames.slice(0,10).map(c=>'<span class="cp-tag"><span class="n">'+esc(c.name)+'</span><b>'+c.total+'d</b></span>').join('')
+    + (nCities>10 ? '<span class="cp-tag more">+'+(nCities-10)+' more</span>' : '');
+
+  /* visits: the trip drill-down's leg rail, each stint with the gap before it */
+  const CAP=10, shown=P.spans.slice(-CAP);
+  const gapTxt=g=> g<60 ? g+' day'+(g===1?'':'s')+' later' : (Math.round(g/30.437))+' month'+(Math.round(g/30.437)===1?'':'s')+' later';
+  const legs = P.home ? '' : shown.map((sp,k)=>{ const prev=k>0?shown[k-1]:(P.spans.length>CAP?P.spans[P.spans.length-CAP-1]:null);
+      const gap=prev?sp.a-prev.b-1:0;
+      return '<div class="trip-leg"><span class="trip-leg-f">'+P.flag+'</span><span><span class="trip-leg-n">'+spanLabel(sp)+'</span>'
+        + '<span class="trip-leg-d">'+(prev&&gap>0?'back '+gapTxt(gap):'first visit')+'</span></span><span class="trip-leg-c">'+sp.d+'d</span></div>'; }).join('');
+
+  /* guides and photo folders as small perforated stamps, the same cachets as their own walls */
+  const tile=(x,kind)=>'<a class="cp-tile '+kind+'" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.name)+(kind==='guide'?' · map guide':' · photos')+'">'
+    + '<span class="em">'+(x.emoji||P.flag)+'</span><span class="nm">'+esc(x.name)+'</span><span class="kd">'+(kind==='guide'?'Map guide':'Photos')+'</span></a>';
+  const tiles = L.guides.map(x=>tile(x,'guide')).concat(L.gallery.map(x=>tile(x,'photo'))).join('');
+
+  const jump=(go,em,lab)=>'<button type="button" class="cp-jump" data-go="'+go+'"><span class="em">'+em+'</span><span>'+lab+'</span><span class="ar" aria-hidden="true">→</span></button>';
+  const jumps = (L.map?jump('map','\u{1F5FA}️','Country map'):'') + (L.pie?jump('pie','\u{1F3D9}️','Cities in '+esc(P.label)):'')
+    + ((L.gallery.length||L.guides.length)?jump('gallery','\u{1F4F7}','Photo gallery'):'');
+  const sec=(t,body,cls)=> body ? '<section class="cp-sec '+(cls||'')+'"><h4 class="cp-h">'+t+'</h4>'+body+'</section>' : '';
+
+  return '<div class="cp-desk"><div class="cp-under" aria-hidden="true"></div>'
+    + '<article class="cp-sheet"><span class="hc tl"></span><span class="hc tr"></span><span class="hc bl"></span><span class="hc br"></span>'
+    + '<div class="cp-spine" aria-hidden="true"></div><div class="cp-tape" aria-hidden="true"></div>'
+    + '<button type="button" class="cp-x" aria-label="Close">×</button>'
+    + '<header class="cp-top"><div class="cp-stampbox city-nation-filter">'+stamp+postmark+'</div>'
+      + '<div class="cp-id"><div class="cp-kick">'+esc(P.region)+'</div><h3 class="cp-name" id="cp-title">'+esc(P.name)+'</h3>'
+      + (P.first?'<div class="cp-when">'+(P.home?'Logged from ':'First arrived ')+fd(P.first)+(P.last&&P.last!==P.first?'<br>'+(P.home?'Last home ':'Last visit ')+fd(P.last):'')+'</div>':'')
+      + '</div></header>'
+    + '<div class="cp-stats">'+stats+'</div>'
+    + sec('Year by year', ledger, 'cp-years')
+    + sec('Cities', tags ? '<div class="cp-tags">'+tags+'</div>' : '')
+    + sec('Visits'+(P.spans.length>CAP?' <span class="cp-more">latest '+CAP+' of '+P.spans.length+'</span>':''), legs ? '<div class="cp-legs">'+legs+'</div>' : '')
+    + sec('Guides & photos', tiles ? '<div class="cp-tiles">'+tiles+'</div>' : '')
+    + (jumps ? '<nav class="cp-jumps" aria-label="Open elsewhere in the atlas">'+jumps+'</nav>' : '')
+    + '</article></div>';
+}
+function openCountryProfile(flag, fromEl){
+  const P=countryProfileData(flag); if(!P) return;
+  let ov=document.getElementById('cpOverlay');
+  if(!ov){ ov=document.createElement('div'); ov.id='cpOverlay'; ov.className='cp-overlay'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-labelledby','cp-title'); document.body.appendChild(ov);
+    ov.addEventListener('click',e=>{ if(e.target===ov || e.target.classList.contains('cp-desk')) closeCountryProfile(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape' && ov.classList.contains('open')) closeCountryProfile(); }); }
+  ov.innerHTML=countryProfileHTML(P);
+  ov.__from=fromEl||null;
+  ov.querySelector('.cp-x').onclick=closeCountryProfile;
+  ov.querySelectorAll('.cp-jump').forEach(b=>b.onclick=()=>{ const go=b.dataset.go; closeCountryProfile(true); countryProfileGo(go, flag); });
+  /* a long ledger (the USA's six years) starts at its newest year on a phone */
+  const sc=ov.querySelector('.cp-scroll'); ov.classList.add('open'); document.documentElement.classList.add('cp-lock');
+  requestAnimationFrame(()=>{ if(sc) sc.scrollLeft=sc.scrollWidth; const x=ov.querySelector('.cp-x'); if(x) x.focus({preventScroll:true}); });
+}
+function closeCountryProfile(keepLit){
+  const ov=document.getElementById('cpOverlay'); if(!ov) return;
+  ov.classList.remove('open'); document.documentElement.classList.remove('cp-lock');
+  const from=ov.__from; if(from){ if(!keepLit) from.classList.remove('lit'); try{ from.focus({preventScroll:true}); }catch(e){} }
+}
+function countryProfileGo(go, flag){
+  const page=n=>{ if(typeof window.atlasSetPage==='function') window.atlasSetPage(n); };
+  const land=id=>requestAnimationFrame(()=>requestAnimationFrame(()=>{ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }));
+  if(go==='map'){ page('3'); if(window.atlasCountryMap) window.atlasCountryMap.open(flag); land('cmaps-panel'); }
+  else if(go==='gallery'){ page('3'); land('gallery-panel'); }
+  else if(go==='pie'){
+    page('2');
+    const tab=document.querySelector('#charts-panel .pc-tab[data-i="3"]'); if(tab) tab.click();
+    if(!(CITY_NATION && CITY_NATION.kind==='country' && CITY_NATION.key===flag)) selectCityNation('country', flag);
+    land(document.getElementById('charts-panel') ? 'charts-panel' : 'city-panel');
   }
-  const spans = (vizSpans().country[flag]||[]).slice();
-  if(!spans.length){ el.hidden = true; el.innerHTML=''; return; }
-  const total = spans.reduce((a,x)=>a+x.d,0);
-  const longest = Math.max.apply(null, spans.map(x=>x.d));
-  const CAP = 14;
-  const shown = spans.slice(-CAP);
-  const rows = shown.map((sp,k)=>{
-    const prev = (k>0) ? shown[k-1] : (spans.length>CAP ? spans[spans.length-CAP-1] : null);
-    const gap = prev ? (sp.a - prev.b - 1) : 0;
-    const bar = Math.max(8, Math.round(140 * sp.d / longest));
-    return (prev && gap>0
-        ? '<div class="st-gap">\u21a9 back after '+fmtGapLen(gap)+'</div>' : '')
-      + '<div class="st-row"><span class="st-when">'+spanLabel(sp)+'</span>'
-      + '<span class="st-bar" style="width:'+bar+'px"></span>'
-      + '<span class="st-d">'+sp.d+'d</span></div>';
-  }).join('');
-  el.innerHTML = '<div class="st-head"><span class="fl">'+flag+'</span> '+escapeHtml(name)
-    + ' \u2014 '+spans.length+' visit'+(spans.length===1?'':'s')
-    + ' \u00b7 '+total+'d'
-    + (spans.length>CAP ? ' <span class="st-more">(latest '+CAP+' shown)</span>' : '')
-    + '</div>' + rows;
-  el.hidden = false;
 }
 
 /* ============================================================================================
@@ -10276,7 +10532,9 @@ const CITY_CONTINENTS = [
   {key:'europe',  name:'Europe',  emoji:'\u{1F30D}', region:'Europe',
    regions:['Europe']},
   {key:'america', name:'America', emoji:'\u{1F30E}', region:'North America',
-   regions:['North America','South America','Central America','Caribbean']}
+   regions:['North America','South America','Central America','Caribbean']},
+  {key:'africa',  name:'Africa',  emoji:'\u{1F30D}', region:'Africa',
+   regions:['Africa']}
 ];
 function countryRegionOf(flag){
   if(flag===HOME_FLAG) return 'North America';
@@ -13218,8 +13476,8 @@ const YO_LEGS = {
   "2023": [["2023-01-10","Houston","New York","plane"],["2023-01-15","New York","Las Vegas","plane"],["2023-01-20","Las Vegas","Los Angeles","plane"],["2023-01-22","Los Angeles","Las Vegas","plane"],["2023-01-27","Las Vegas","Houston","plane"],["2023-01-29","Houston","Las Vegas","plane"],["2023-02-02","Las Vegas","Houston","plane"],["2023-02-05","Houston","Las Vegas","plane"],["2023-02-17","Las Vegas","Houston","plane"],["2023-02-21","Houston","Las Vegas","plane"],["2023-02-24","Las Vegas","Houston","plane"],["2023-02-26","Houston","Las Vegas","plane"],["2023-03-09","Las Vegas","Los Angeles","plane"],["2023-03-10","Los Angeles","Dubai","plane"],["2023-03-18","Dubai","Los Angeles","plane"],["2023-03-19","Los Angeles","Las Vegas","plane"],["2023-05-13","Las Vegas","Dallas","plane"],["2023-05-14","Dallas","Toronto","plane"],["2023-05-19","Toronto","Niagara Falls","ground"],["2023-05-20","Niagara Falls","Hamilton","ground"],["2023-05-22","Hamilton","Toronto","ground"],["2023-05-22","Toronto","New York","plane"],["2023-05-27","New York","Houston","plane"],["2023-06-08","Houston","Seattle","plane"],["2023-06-16","Seattle","Houston","plane"],["2023-06-25","Houston","Fort Worth","ground"],["2023-06-27","Fort Worth","Houston","ground"],["2023-07-04","Houston","Austin","ground"],["2023-07-06","Austin","Houston","ground"],["2023-07-17","Houston","Austin","ground"],["2023-07-19","Austin","Houston","ground"],["2023-07-26","Houston","Fort Worth","ground"],["2023-07-28","Fort Worth","Houston","ground"],["2023-08-14","Houston","San Antonio","ground"],["2023-08-16","San Antonio","Houston","ground"],["2023-08-16","Houston","San Antonio","ground"],["2023-08-19","San Antonio","Austin","ground"],["2023-08-19","Austin","Houston","ground"],["2023-08-25","Houston","Las Vegas","plane"],["2023-10-13","Las Vegas","Houston","plane"],["2023-10-16","Houston","Las Vegas","plane"],["2023-10-26","Las Vegas","Houston","plane"],["2023-10-29","Houston","Las Vegas","plane"],["2023-11-21","Las Vegas","Houston","plane"],["2023-11-26","Houston","Las Vegas","plane"],["2023-12-08","Las Vegas","Los Angeles","ground"],["2023-12-09","Los Angeles","Las Vegas","ground"],["2023-12-15","Las Vegas","Houston","plane"],["2023-12-21","Houston","College Station","ground"],["2023-12-22","College Station","Houston","ground"],["2023-12-23","Houston","Fort Worth","ground"],["2023-12-26","Fort Worth","Houston","ground"]],
   "2024": [["2024-01-04","Houston","Las Vegas","plane"],["2024-01-05","Las Vegas","Singapore","plane"],["2024-01-13","Singapore","Las Vegas","plane"],["2024-02-16","Las Vegas","Houston","plane"],["2024-02-19","Houston","Las Vegas","plane"],["2024-03-09","Las Vegas","Houston","plane"],["2024-03-17","Houston","Las Vegas","plane"],["2024-03-22","Las Vegas","Honolulu","plane"],["2024-03-23","Honolulu","Seoul","plane"],["2024-03-25","Seoul","Busan","train"],["2024-03-27","Busan","Seoul","train"],["2024-03-31","Seoul","Honolulu","plane"],["2024-03-31","Honolulu","Las Vegas","plane"],["2024-04-06","Las Vegas","New York","plane"],["2024-04-11","New York","Las Vegas","plane"],["2024-05-11","Las Vegas","Houston","plane"],["2024-05-12","Houston","Austin","ground"],["2024-05-16","Austin","Houston","ground"],["2024-05-17","Houston","Tokyo","plane"],["2024-05-23","Tokyo","Osaka","train"],["2024-05-25","Osaka","Yokohama","train"],["2024-05-29","Yokohama","Kyoto","train"],["2024-05-31","Kyoto","Tokyo","train"],["2024-05-31","Tokyo","Houston","plane"],["2024-06-28","Houston","New York","plane"],["2024-07-01","New York","Houston","plane"],["2024-08-07","Houston","Seattle","plane"],["2024-08-13","Seattle","Houston","plane"],["2024-08-23","Houston","Las Vegas","plane"],["2024-09-06","Las Vegas","Houston","plane"],["2024-09-09","Houston","Las Vegas","plane"],["2024-11-21","Las Vegas","Houston","plane"],["2024-11-30","Houston","Las Vegas","plane"],["2024-12-13","Las Vegas","Houston","plane"],["2024-12-28","Houston","Rusk","ground"],["2024-12-30","Rusk","Houston","ground"]],
   "2025": [["2025-01-01","Houston","Orlando","plane"],["2025-01-04","Orlando","Houston","plane"],["2025-01-20","Houston","Las Vegas","plane"],["2025-02-07","Las Vegas","San Francisco","plane"],["2025-02-09","San Francisco","Las Vegas","plane"],["2025-03-15","Las Vegas","Houston","plane"],["2025-03-23","Houston","Las Vegas","plane"],["2025-04-10","Las Vegas","Houston","plane"],["2025-04-13","Houston","Las Vegas","plane"],["2025-04-25","Las Vegas","Reno","ground"],["2025-04-27","Reno","Las Vegas","ground"],["2025-05-17","Las Vegas","Tokyo","plane"],["2025-05-23","Tokyo","Kyoto","train"],["2025-05-26","Kyoto","Osaka","train"],["2025-05-29","Osaka","Kobe","train"],["2025-05-29","Kobe","Osaka","train"],["2025-05-31","Osaka","Seoul","plane"],["2025-06-08","Seoul","Hanoi","plane"],["2025-06-08","Hanoi","Ho Chi Minh City","plane"],["2025-06-12","Ho Chi Minh City","Hanoi","plane"],["2025-06-12","Hanoi","Ha Giang","ground"],["2025-06-13","Ha Giang","Yên Minh","ground"],["2025-06-14","Yên Minh","Mèo Vac","ground"],["2025-06-15","Mèo Vac","Du Giá","ground"],["2025-06-16","Du Giá","Ha Giang","ground"],["2025-06-17","Ha Giang","Hanoi","ground"],["2025-06-19","Hanoi","Zurich","plane"],["2025-06-22","Zurich","Bern","train"],["2025-06-28","Bern","Zurich","train"],["2025-06-28","Zurich","London","plane"],["2025-07-08","London","Brussels","train"],["2025-07-08","Brussels","Luxembourg","train"],["2025-07-09","Luxembourg","Bollendorf","ground"],["2025-07-11","Luxembourg","London","plane"],["2025-07-17","London","Brighton","train"],["2025-07-17","Brighton","London","train"],["2025-07-29","London","Paris","train"],["2025-07-31","Paris","Amsterdam","train"],["2025-08-02","Amsterdam","Copenhagen","plane"],["2025-08-05","Copenhagen","Singapore","plane"],["2025-08-09","Singapore","Johor Bahru","ground"],["2025-08-10","Johor Bahru","Singapore","ground"],["2025-08-11","Johor Bahru","Forest City","ground"],["2025-08-12","Johor Bahru","Singapore","ground"],["2025-08-12","Singapore","Jakarta","plane"],["2025-08-14","Jakarta","Yogyakarta","train"],["2025-08-18","Yogyakarta","Dlingo","ground"],["2025-08-18","Yogyakarta","Malang","train"],["2025-08-21","Malang","Mt Bromo","ground"],["2025-08-22","Mt Bromo","Ijen","ground"],["2025-08-23","Ijen","Denpasar","ground"],["2025-08-24","Denpasar","Gold Coast","plane"],["2025-08-25","Gold Coast","Melbourne","plane"],["2025-09-13","Melbourne","Sydney","plane"],["2025-09-16","Sydney","Manila","plane"],["2025-09-25","Manila","Puerto Princesa","plane"],["2025-09-25","Puerto Princesa","El Nido","ground"],["2025-09-29","El Nido","Manila","plane"],["2025-09-30","Manila","Honolulu","plane"],["2025-10-05","Honolulu","Las Vegas","plane"],["2025-10-09","Las Vegas","Seattle","plane"],["2025-10-10","Seattle","Wenatchee","ground"],["2025-10-11","Wenatchee","Seattle","ground"],["2025-10-12","Seattle","Las Vegas","plane"],["2025-11-03","Las Vegas","San Francisco","plane"],["2025-11-08","San Francisco","Las Vegas","plane"],["2025-11-10","Las Vegas","Houston","plane"],["2025-12-18","Houston","New Orleans","plane"],["2025-12-21","New Orleans","Houston","plane"],["2025-12-29","Houston","Orlando","plane"]],
-  "2026": [["2026-01-04","Orlando","Houston","plane"],["2026-03-09","Houston","Las Vegas","plane"],["2026-03-11","Las Vegas","Manila","plane"],["2026-03-23","Manila","Cavite","ground"],["2026-03-31","Manila","Kuala Lumpur","plane"],["2026-04-03","Kuala Lumpur","Malang","plane"],["2026-04-10","Malang","Yogyakarta","train"],["2026-04-12","Yogyakarta","Malang","train"],["2026-04-18","Malang","Surabaya","ground"],["2026-04-20","Surabaya","Malang","train"],["2026-04-26","Malang","Batu","ground"],["2026-04-26","Batu","Malang","ground"],["2026-04-27","Surabaya","Jakarta","plane"],["2026-04-28","Jakarta","Surabaya","plane"],["2026-04-28","Surabaya","Malang","ground"],["2026-04-30","Malang","Batu","ground"],["2026-04-30","Batu","Malang","ground"],["2026-05-01","Malang","Surabaya","ground"],["2026-05-02","Surabaya","Denpasar","plane"],["2026-05-02","Denpasar","Melbourne","plane"],["2026-05-15","Melbourne","Honolulu","plane"],["2026-05-16","Honolulu","San Jose","plane"],["2026-05-18","San Jose","Las Vegas","plane"],["2026-05-25","Las Vegas","Houston","plane"],["2026-05-28","Houston","Charleston","plane"],["2026-06-14","Charleston","New Orleans","plane"],["2026-06-19","New Orleans","Las Vegas","plane"],["2026-06-26","Las Vegas","San Diego","plane"],["2026-06-26","San Diego","Rosarito","ground"],["2026-06-28","Rosarito","San Diego","ground"],["2026-06-28","San Diego","Las Vegas","plane"],["2026-07-17","Las Vegas","Zion National Park","ground"],["2026-07-18","Zion National Park","Las Vegas","ground"],["2026-07-24","Las Vegas","New York","plane"],["2026-07-30","New York","Houston","plane"],["2026-08-12","Houston","Mexico City","plane"],["2026-08-16","Mexico City","Houston","plane"],["2026-08-25","Houston","New York","plane"],["2026-09-03","New York","Chicago","plane"],["2026-09-07","Chicago","New York","plane"],["2026-09-11","New York","Philadelphia","train"],["2026-09-13","Philadelphia","New York","ground"],["2026-09-17","New York","Montreal","train"],["2026-09-20","Montreal","New York","train"],["2026-10-09","New York","Washington D.C.","train"],["2026-10-11","Washington D.C.","New York","ground"],["2026-10-16","New York","Newark","ground"],["2026-10-16","Newark","New York","ground"],["2026-10-17","New York","Stony Point","ground"],["2026-10-18","Stony Point","New York","ground"],["2026-10-29","New York","Houston","plane"],["2026-11-01","Houston","New York","plane"],["2026-11-19","New York","Lisbon","plane"],["2026-11-19","Lisbon","Paris","plane"],["2026-11-20","Paris","Grenoble","train"],["2026-11-22","Grenoble","Geneva","train"],["2026-11-23","Geneva","Grenoble","train"],["2026-11-28","Grenoble","Paris","train"],["2026-11-29","Paris","Porto","plane"],["2026-11-29","Porto","New York","plane"],["2026-12-10","New York","Houston","plane"],["2026-12-16","Houston","Fort Lauderdale","plane"],["2026-12-17","Fort Lauderdale","Aruba","cruise"],["2026-12-20","Aruba","Cartagena","cruise"],["2026-12-22","Cartagena","Colon","cruise"],["2026-12-23","Colon","Puerto Limon","cruise"],["2026-12-24","Puerto Limon","Grand Cayman","cruise"],["2026-12-26","Grand Cayman","Fort Lauderdale","cruise"],["2026-12-29","Fort Lauderdale","Zurich","plane"],["2026-12-30","Zurich","Dubai","plane"]],
-  "2027": [["2027-01-03","Dubai","Abu Dhabi","ground"],["2027-01-06","Abu Dhabi","Ras Al Khaimah","ground"],["2027-01-07","Ras Al Khaimah","Dubai","ground"],["2027-01-09","Dubai","New York","plane"]]
+  "2026": [["2026-01-04","Orlando","Houston","plane"],["2026-03-09","Houston","Las Vegas","plane"],["2026-03-11","Las Vegas","Manila","plane"],["2026-03-23","Manila","Cavite","ground"],["2026-03-31","Manila","Kuala Lumpur","plane"],["2026-04-03","Kuala Lumpur","Malang","plane"],["2026-04-10","Malang","Yogyakarta","train"],["2026-04-12","Yogyakarta","Malang","train"],["2026-04-18","Malang","Surabaya","ground"],["2026-04-20","Surabaya","Malang","train"],["2026-04-26","Malang","Batu","ground"],["2026-04-26","Batu","Malang","ground"],["2026-04-27","Surabaya","Jakarta","plane"],["2026-04-28","Jakarta","Surabaya","plane"],["2026-04-28","Surabaya","Malang","ground"],["2026-04-30","Malang","Batu","ground"],["2026-04-30","Batu","Malang","ground"],["2026-05-01","Malang","Surabaya","ground"],["2026-05-02","Surabaya","Denpasar","plane"],["2026-05-02","Denpasar","Melbourne","plane"],["2026-05-15","Melbourne","Honolulu","plane"],["2026-05-16","Honolulu","San Jose","plane"],["2026-05-18","San Jose","Las Vegas","plane"],["2026-05-25","Las Vegas","Houston","plane"],["2026-05-28","Houston","Charleston","plane"],["2026-06-14","Charleston","New Orleans","plane"],["2026-06-19","New Orleans","Las Vegas","plane"],["2026-06-26","Las Vegas","San Diego","plane"],["2026-06-26","San Diego","Rosarito","ground"],["2026-06-28","Rosarito","San Diego","ground"],["2026-06-28","San Diego","Las Vegas","plane"],["2026-07-17","Las Vegas","Zion National Park","ground"],["2026-07-18","Zion National Park","Las Vegas","ground"],["2026-07-24","Las Vegas","New York","plane"],["2026-07-30","New York","Houston","plane"],["2026-08-12","Houston","Mexico City","plane"],["2026-08-16","Mexico City","Houston","plane"],["2026-08-25","Houston","New York","plane"],["2026-09-03","New York","Chicago","plane"],["2026-09-07","Chicago","New York","plane"],["2026-09-11","New York","Philadelphia","train"],["2026-09-13","Philadelphia","New York","ground"],["2026-09-17","New York","Montreal","train"],["2026-09-20","Montreal","New York","train"],["2026-10-09","New York","Washington D.C.","train"],["2026-10-11","Washington D.C.","New York","ground"],["2026-10-16","New York","Newark","ground"],["2026-10-16","Newark","New York","ground"],["2026-10-17","New York","Stony Point","ground"],["2026-10-18","Stony Point","New York","ground"],["2026-10-29","New York","Houston","plane"],["2026-11-01","Houston","New York","plane"],["2026-11-19","New York","Lisbon","plane"],["2026-11-19","Lisbon","Paris","plane"],["2026-11-20","Paris","Grenoble","train"],["2026-11-22","Grenoble","Geneva","bus"],["2026-11-22","Geneva","Chamonix","bus"],["2026-11-23","Chamonix","Grenoble","train"],["2026-11-28","Grenoble","Paris","train"],["2026-11-29","Paris","Porto","plane"],["2026-11-29","Porto","New York","plane"],["2026-12-10","New York","Houston","plane"],["2026-12-16","Houston","Fort Lauderdale","plane"],["2026-12-17","Fort Lauderdale","Aruba","cruise"],["2026-12-20","Aruba","Cartagena","cruise"],["2026-12-22","Cartagena","Colon","cruise"],["2026-12-23","Colon","Puerto Limon","cruise"],["2026-12-24","Puerto Limon","Grand Cayman","cruise"],["2026-12-26","Grand Cayman","Fort Lauderdale","cruise"],["2026-12-29","Fort Lauderdale","Zurich","plane"],["2026-12-30","Zurich","Dubai","plane"]],
+  "2027": [["2027-01-03","Dubai","Abu Dhabi","ground"],["2027-01-06","Abu Dhabi","Ras Al Khaimah","ground"],["2027-01-07","Ras Al Khaimah","Dubai","ground"],["2027-01-09","Dubai","New York","plane"],["2027-01-20","New York","Houston","plane"],["2027-01-24","Houston","New York","plane"],["2027-01-27","New York","San Diego","plane"],["2027-01-27","San Diego","Rosarito","ground"],["2027-01-31","Rosarito","San Diego","ground"],["2027-01-31","San Diego","New York","plane"],["2027-03-10","New York","Addis Ababa","plane"],["2027-03-14","Addis Ababa","Cape Town","plane"],["2027-03-20","Cape Town","Addis Ababa","plane"],["2027-03-21","Addis Ababa","New York","plane"]]
 };
 /* TIME RANGE, part two: the legs table and the first-visit dates are defined further down the
    page than the other tables, so they are cut here, still before anything draws. */
@@ -14903,6 +15161,10 @@ function setFocus(name){ S.focus=name; const box=$('cmCard'); paint(); lightStam
 function buildTabs(){ $('cmTabs').innerHTML=NATIONS.map(N=>{ const was=S.fine; S.fine=false; const n=Object.values(units(N)).filter(x=>x.visited&&!x.x.terr).length; S.fine=was;
     return `<button type="button" role="tab" class="cm-tab" data-k="${N.k}" aria-selected="${N.k===S.n}"><span class="fl">${N.flag}</span>${N.name} <span class="ct">${n}</span></button>`; }).join('');
   $('cmTabs').querySelectorAll('.cm-tab').forEach(b=>b.onclick=()=>{ if(b.dataset.k===S.n) return; S.n=b.dataset.k; S.fine=false; S.focus=null; $('cmCard').hidden=true; untt(); buildTabs(); draw(true); }); }
+/* the country profile asks whether a nation has a map here, and opens its tab */
+window.atlasCountryMap={ has:f=>NATIONS.some(N=>N.flag===f),
+  open:f=>{ const N=NATIONS.find(N=>N.flag===f); if(!N) return false;
+    if(S.n!==N.k){ S.n=N.k; S.fine=false; S.focus=null; $('cmCard').hidden=true; untt(); buildTabs(); draw(true); } return true; } };
 function buildDetail(){ const N=nation(), el=$('cmDetail'); el.hidden=!N.groups; if(!N.groups) return;
   el.innerHTML=`<button type="button" data-f="0" aria-pressed="${!S.fine}">${N.units}</button><button type="button" data-f="1" aria-pressed="${S.fine}">${N.fine}</button>`;
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const f=b.dataset.f==='1'; if(f===S.fine) return; S.fine=f; S.focus=null; $('cmCard').hidden=true; draw(true); }); }

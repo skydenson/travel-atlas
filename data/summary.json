@@ -190,9 +190,23 @@
     0,
     0,
     6,
-    0
+    5
    ],
-   "total": 6
+   "total": 11
+  },
+  {
+   "name": "South Africa",
+   "flag": "🇿🇦",
+   "region": "Africa",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    7
+   ],
+   "total": 7
   },
   {
    "name": "Malaysia",
@@ -207,6 +221,20 @@
     0
    ],
    "total": 6
+  },
+  {
+   "name": "Ethiopia",
+   "flag": "🇪🇹",
+   "region": "Africa",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4
+   ],
+   "total": 4
   },
   {
    "name": "Luxembourg",
@@ -372,9 +400,9 @@
     126,
     73,
     97,
-    0
+    5
    ],
-   "total": 667
+   "total": 672
   },
   {
    "name": "Nevada",
@@ -396,9 +424,9 @@
     8,
     0,
     86,
-    22
+    60
    ],
-   "total": 130
+   "total": 168
   },
   {
    "name": "California",
@@ -596,9 +624,9 @@
     121,
     73,
     97,
-    0
+    5
    ],
-   "total": 641
+   "total": 646
   },
   {
    "name": "New York City",
@@ -611,9 +639,9 @@
     8,
     0,
     85,
-    22
+    60
    ],
-   "total": 129
+   "total": 167
   },
   {
    "name": "Melbourne",
@@ -856,17 +884,17 @@
    "total": 8
   },
   {
-   "name": "Grenoble",
-   "nation": "France",
+   "name": "Cape Town",
+   "nation": "South Africa",
    "flag": "",
-   "region": "Europe",
+   "region": "Africa",
    "days": [
     0,
     0,
     0,
     0,
-    7,
-    0
+    0,
+    7
    ],
    "total": 7
   },
@@ -882,6 +910,21 @@
     5,
     1,
     0
+   ],
+   "total": 7
+  },
+  {
+   "name": "Rosarito",
+   "nation": "Mexico",
+   "flag": "",
+   "region": "North America",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    5
    ],
    "total": 7
   },
@@ -911,6 +954,21 @@
     0,
     6,
     0,
+    0
+   ],
+   "total": 6
+  },
+  {
+   "name": "Grenoble",
+   "nation": "France",
+   "flag": "",
+   "region": "Europe",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    6,
     0
    ],
    "total": 6
@@ -989,6 +1047,21 @@
     0
    ],
    "total": 5
+  },
+  {
+   "name": "Addis Ababa",
+   "nation": "Ethiopia",
+   "flag": "",
+   "region": "Africa",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4
+   ],
+   "total": 4
   },
   {
    "name": "Chicago",
@@ -1366,21 +1439,6 @@
    "total": 2
   },
   {
-   "name": "Rosarito",
-   "nation": "Mexico",
-   "flag": "",
-   "region": "North America",
-   "days": [
-    0,
-    0,
-    0,
-    0,
-    2,
-    0
-   ],
-   "total": 2
-  },
-  {
    "name": "Rusk",
    "nation": "Texas",
    "flag": "",
@@ -1516,6 +1574,21 @@
    "total": 1
   },
   {
+   "name": "Chamonix",
+   "nation": "France",
+   "flag": "",
+   "region": "Europe",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "total": 1
+  },
+  {
    "name": "Colon",
    "nation": "Panama",
    "flag": "",
@@ -1636,6 +1709,21 @@
    "total": 1
   },
   {
+   "name": "Newark",
+   "nation": "New Jersey",
+   "flag": "",
+   "region": "North America",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "total": 1
+  },
+  {
    "name": "Niagara Falls",
    "nation": "Canada",
    "flag": "",
@@ -1711,6 +1799,21 @@
    "total": 1
   },
   {
+   "name": "Stony Point",
+   "nation": "New York",
+   "flag": "",
+   "region": "North America",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "total": 1
+  },
+  {
    "name": "Tucumcari",
    "nation": "New Mexico",
    "flag": "",
@@ -1756,21 +1859,6 @@
    "total": 0
   },
   {
-   "name": "Jersey City",
-   "nation": "New Jersey",
-   "flag": "",
-   "region": "North America",
-   "days": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "total": 0
-  },
-  {
    "name": "New Haven",
    "nation": "Connecticut",
    "flag": "",
@@ -1794,6 +1882,6 @@
   7,
   0
  ],
- "totalDaysAbroad": 293,
- "totalUSDays": 1564
+ "totalDaysAbroad": 309,
+ "totalUSDays": 1607
 }

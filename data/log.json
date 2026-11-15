@@ -1,6 +1,6 @@
 {
  "firstDate": "2022-01-07",
- "lastDate": "2027-01-09",
+ "lastDate": "2027-03-21",
  "legs": [
   {
    "date": "2022-01-07",
@@ -3002,7 +3002,7 @@
    "notes": null,
    "provider": "TP 204",
    "sheet": 2026,
-   "row": 60,
+   "row": 58,
    "section": "EUROPE"
   },
   {
@@ -3015,7 +3015,7 @@
    "notes": null,
    "provider": "TP 440",
    "sheet": 2026,
-   "row": 61,
+   "row": 59,
    "section": "EUROPE"
   },
   {
@@ -3028,12 +3028,12 @@
    "notes": "Reunite w/ Cem",
    "provider": null,
    "sheet": 2026,
-   "row": 62,
+   "row": 60,
    "section": "EUROPE"
   },
   {
    "date": "2026-11-22",
-   "mode": "train",
+   "mode": "bus",
    "dep": "Grenoble",
    "via": null,
    "arr": "Geneva",
@@ -3041,20 +3041,33 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 63,
+   "row": 61,
+   "section": "EUROPE"
+  },
+  {
+   "date": "2026-11-22",
+   "mode": "bus",
+   "dep": "Geneva",
+   "via": null,
+   "arr": "Chamonix",
+   "flag": "🇫🇷",
+   "notes": null,
+   "provider": null,
+   "sheet": 2026,
+   "row": 62,
    "section": "EUROPE"
   },
   {
    "date": "2026-11-23",
    "mode": "train",
-   "dep": "Geneva",
+   "dep": "Chamonix",
    "via": null,
    "arr": "Grenoble",
    "flag": "🇫🇷",
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 64,
+   "row": 63,
    "section": "EUROPE"
   },
   {
@@ -3067,7 +3080,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 67,
+   "row": 65,
    "section": "EUROPE"
   },
   {
@@ -3080,7 +3093,7 @@
    "notes": null,
    "provider": "Air Portugal TP453",
    "sheet": 2026,
-   "row": 68,
+   "row": 66,
    "section": "EUROPE"
   },
   {
@@ -3093,7 +3106,7 @@
    "notes": null,
    "provider": "Air Portugal TP211",
    "sheet": 2026,
-   "row": 70,
+   "row": 68,
    "section": "AMERICA"
   },
   {
@@ -3106,7 +3119,7 @@
    "notes": null,
    "provider": "Southwest",
    "sheet": 2026,
-   "row": 71,
+   "row": 69,
    "section": "AMERICA"
   },
   {
@@ -3119,7 +3132,7 @@
    "notes": null,
    "provider": "Southwest",
    "sheet": 2026,
-   "row": 72,
+   "row": 70,
    "section": "AMERICA"
   },
   {
@@ -3132,7 +3145,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 73,
+   "row": 71,
    "section": "AMERICA"
   },
   {
@@ -3145,7 +3158,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 74,
+   "row": 72,
    "section": "AMERICA"
   },
   {
@@ -3158,7 +3171,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 75,
+   "row": 73,
    "section": "AMERICA"
   },
   {
@@ -3171,7 +3184,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 76,
+   "row": 74,
    "section": "AMERICA"
   },
   {
@@ -3184,7 +3197,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 77,
+   "row": 75,
    "section": "AMERICA"
   },
   {
@@ -3197,7 +3210,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 78,
+   "row": 76,
    "section": "AMERICA"
   },
   {
@@ -3210,7 +3223,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 79,
+   "row": 77,
    "section": "AMERICA"
   },
   {
@@ -3223,7 +3236,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 80,
+   "row": 78,
    "section": "AMERICA"
   },
   {
@@ -3236,7 +3249,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 81,
+   "row": 79,
    "section": "AMERICA"
   },
   {
@@ -3249,7 +3262,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 82,
+   "row": 80,
    "section": "AMERICA"
   },
   {
@@ -3262,7 +3275,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 84,
+   "row": 82,
    "section": "EUROPE / MIDDLE EAST"
   },
   {
@@ -3275,7 +3288,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 85,
+   "row": 83,
    "section": "EUROPE / MIDDLE EAST"
   },
   {
@@ -3329,6 +3342,136 @@
    "sheet": 2027,
    "row": 6,
    "section": "AMERICA"
+  },
+  {
+   "date": "2027-01-20",
+   "mode": "plane",
+   "dep": "New York City",
+   "via": null,
+   "arr": "Houston",
+   "flag": "🇺🇸",
+   "notes": "Home",
+   "provider": null,
+   "sheet": 2027,
+   "row": 7,
+   "section": "AMERICA"
+  },
+  {
+   "date": "2027-01-24",
+   "mode": "plane",
+   "dep": "Houston",
+   "via": null,
+   "arr": "New York City",
+   "flag": "🇺🇸",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 8,
+   "section": "AMERICA"
+  },
+  {
+   "date": "2027-01-27",
+   "mode": "plane",
+   "dep": "New York City",
+   "via": null,
+   "arr": "San Diego",
+   "flag": "🇺🇸",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 9,
+   "section": "AMERICA"
+  },
+  {
+   "date": "2027-01-27",
+   "mode": "car",
+   "dep": "San Diego",
+   "via": null,
+   "arr": "Rosartio",
+   "flag": "🇲🇽",
+   "notes": "Rosemary",
+   "provider": null,
+   "sheet": 2027,
+   "row": 10,
+   "section": "AMERICA"
+  },
+  {
+   "date": "2027-01-31",
+   "mode": "car",
+   "dep": "Rosartio",
+   "via": null,
+   "arr": "San Diego",
+   "flag": "🇺🇸",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 13,
+   "section": "AMERICA"
+  },
+  {
+   "date": "2027-01-31",
+   "mode": "plane",
+   "dep": "San Diego",
+   "via": null,
+   "arr": "New York City",
+   "flag": "🇺🇸",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 14,
+   "section": "AMERICA"
+  },
+  {
+   "date": "2027-03-10",
+   "mode": "plane",
+   "dep": "New York City",
+   "via": null,
+   "arr": "Addis Ababa",
+   "flag": "🇪🇹",
+   "notes": "Solo trip",
+   "provider": null,
+   "sheet": 2027,
+   "row": 18,
+   "section": "AFRICA"
+  },
+  {
+   "date": "2027-03-14",
+   "mode": "plane",
+   "dep": "Addis Ababa",
+   "via": null,
+   "arr": "Cape Town",
+   "flag": "🇿🇦",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 19,
+   "section": "AFRICA"
+  },
+  {
+   "date": "2027-03-20",
+   "mode": "plane",
+   "dep": "Cape Town",
+   "via": null,
+   "arr": "Addis Ababa",
+   "flag": "🇪🇹",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 20,
+   "section": "AFRICA"
+  },
+  {
+   "date": "2027-03-21",
+   "mode": "plane",
+   "dep": "Addis Ababa",
+   "via": null,
+   "arr": "New York",
+   "flag": "🇺🇸",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 22,
+   "section": "AMERICA"
   }
  ],
  "sections": [
@@ -3369,22 +3512,32 @@
   },
   {
    "year": 2026,
-   "row": 59,
+   "row": 57,
    "name": "EUROPE"
   },
   {
    "year": 2026,
-   "row": 69,
+   "row": 67,
    "name": "AMERICA"
   },
   {
    "year": 2026,
-   "row": 83,
+   "row": 81,
    "name": "EUROPE / MIDDLE EAST"
   },
   {
    "year": 2027,
    "row": 5,
+   "name": "AMERICA"
+  },
+  {
+   "year": 2027,
+   "row": 17,
+   "name": "AFRICA"
+  },
+  {
+   "year": 2027,
+   "row": 21,
    "name": "AMERICA"
   }
  ]

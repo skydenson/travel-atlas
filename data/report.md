@@ -2,8 +2,8 @@
 
 * Source: Travel_Log.xlsx
 * Year sheets: 2022, 2023, 2024, 2025, 2026, 2027
-* Legs: 256 (car 52, plane 136, ferry 2, bus 17, train 31, motorbike 5, cruise 10, null 3), 2022-01-07 to 2027-01-09
-* Countries 25, states 17, cities 81; days abroad 293 (sea 7), US days 1564
+* Legs: 267 (car 54, plane 144, ferry 2, bus 19, train 30, motorbike 5, cruise 10, null 3), 2022-01-07 to 2027-03-21
+* Countries 27, states 17, cities 85; days abroad 309 (sea 7), US days 1607
 
 ## Errors (4)
 * 2027 row 2: mode "" not recognised
