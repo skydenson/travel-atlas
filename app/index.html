@@ -15191,7 +15191,7 @@ function yoBuild(){ Y.rows=D.rows[Y.year]||[]; Y.n=yoDaysIn(Y.year);
   $('rySegs').querySelectorAll('.ry-seg').forEach(b=>b.onclick=()=>{ yoPlay(false); yoEnter(); yoSeek(Y.rows[+b.dataset.i].a+.01,{fly:true}); });
   Y.row=-1; Y.legShown=-1; }
 function yoSetYear(y,d){ Y.year=y; yoPlay(false); yoBuild(); yoEnter(); yoSeek(d==='end'?Y.n-.01:(d||0),{fly:true}); }
-function yoEnter(){ if(Y.on) return; Y.on=true; $('rtStage').classList.add('ry-on'); $('ryExit').hidden=false; $('ryScope').hidden=false; $('ryPlace').hidden=false; syncHead();
+function yoEnter(){ if(Y.on) return; Y.on=true; if(window.FX_ROUTES_STOP) window.FX_ROUTES_STOP(); $('rtStage').classList.add('ry-on'); $('ryExit').hidden=false; $('ryScope').hidden=false; $('ryPlace').hidden=false; syncHead();
   if(S.focus) setFocus(null); fillLand(); drawRoutes(); drawCities(); drawSub(); }
 function yoExit(){ Y.on=false; yoPlay(false); $('rtStage').classList.remove('ry-on'); $('ryExit').hidden=true; $('ryScope').hidden=true; $('ryPlace').hidden=true;
   landSel().classed('seen',false).classed('focus',false); subSel().classed('seen',false).classed('grp',false).classed('focus',false); d3.select('#rtYo').selectAll('*').remove(); d3.select('#rtPin').selectAll('*').remove();
@@ -15603,7 +15603,7 @@ new MutationObserver(()=>{ const pg=[...document.body.classList].find(c=>/^pg-\d
 
 /* ---- maps: engrave on paper, trace on glass ---- */
 const MAPS=[['#fog-map','#fog-map g path'],['#fog-map-2','#fog-map-2 g path'],['#rtMap','#rtLand path'],['#cmMap','#cmSubs path, #cmOutline path']];
-function drawMaps(p){ MAPS.forEach(([s,q])=>{ const svg=p.querySelector(s); if(!svg) return;
+function drawMaps(p){ MAPS.forEach(([s,q])=>{ const svg=p.querySelector(s); if(!svg) return; if(s==='#rtMap'&&document.querySelector('#rtStage.ry-on')) return;
   /* On ½ the map develops in as one piece (fade and settle, done by the phone's compositor). Drawing every border
      line by line repaints the whole map on every frame, which is what made scrolling past a map stutter,
      so that stays on Full motion. */
@@ -15622,7 +15622,13 @@ let routeRun=0, routePending=true, mapSeen=false;
   new IntersectionObserver(es=>es.forEach(e=>{ mapSeen=e.isIntersecting; if(mapSeen&&routePending){ routePending=false; setTimeout(routes,250); } }),{threshold:.5}).observe(m);
   new MutationObserver(()=>{ routePending=true; }).observe(document.body,{attributes:true,attributeFilter:['class']}); })();
 window.FX_ROUTES=()=>{ if(mapSeen) routes(); else routePending=true; };
-function routes(){ if(!on()||typeof d3==='undefined') return; const g=document.getElementById('rtRoutes'); if(!g) return;
+const yoBusy=()=>!!document.querySelector('#rtStage.ry-on');   // a year is being replayed: the all-routes intro has no business running
+/* picking a year stops the intro wherever it is: the nib, the home pings, the half-drawn lines and the engraving */
+window.FX_ROUTES_STOP=()=>{ routeRun++; routePending=false; if(typeof d3==='undefined') return;
+  d3.selectAll('#rtRoutes path').interrupt('fx').style('stroke-dasharray',null).style('stroke-dashoffset',null);
+  d3.selectAll('#rtMap .fx-nib, #rtMap .fx-ping').interrupt().remove();
+  const svg=document.getElementById('rtMap'); if(svg){ clearTimeout(svg.__fxT); svg.classList.remove('fx-ink','fx-trace','fx-dev'); svg.querySelectorAll('.fx-p').forEach(x=>{ x.classList.remove('fx-p'); x.removeAttribute('pathLength'); }); } };
+function routes(){ if(!on()||typeof d3==='undefined'||yoBusy()) return; const g=document.getElementById('rtRoutes'); if(!g) return;
   const id=++routeRun, paper=!dark(), k=(d3.zoomTransform(document.getElementById('rtMap')).k)||1;
   const ps=[...g.querySelectorAll('path')].filter(x=>{ const da=getComputedStyle(x).strokeDasharray; return !da||da==='none'; }).slice(0,60);
   const start=paper?1400:700, per=paper?60:30, dur=paper?700:450;
