@@ -15519,6 +15519,9 @@ const NATIONS=[
   {k:'gb', name:'UK', flag:'\u{1F1EC}\u{1F1E7}', units:'Countries', topo:GB_GEO, prop:'name', nice:n=>n, proj:()=>d3.geoTransverseMercator().rotate([2,0])},
   {k:'jp', name:'Japan', flag:'\u{1F1EF}\u{1F1F5}', units:'Regions', fine:'Prefectures', topo:JP_GEO, prop:'nam', nice:n=>String(n).replace(/ (Ken|Fu|To|Do)$/,''), groups:jpGroups, proj:()=>d3.geoMercator()}
 ];
+/* tabs run by total days in each country, most first (the USA leads as home) */
+(function(){ const tot=f=>f===US_FLAG?1e9:((DATA.countries.find(c=>c.flag===f)||{}).total||0); const first=f=>{ const c=DATA.countries.find(c=>c.flag===f); return (c&&typeof FIRSTARR_COUNTRY!=='undefined'&&FIRSTARR_COUNTRY[c.name])||'9999'; };
+  NATIONS.sort((x,y)=>tot(y.flag)-tot(x.flag)||String(first(x.flag)).localeCompare(String(first(y.flag)))); })();   // ties: the one you reached first
 const S={n:'us', fine:false, focus:null, k:1};
 const year=()=>(typeof YEAR!=='undefined'?YEAR:'all');
 
