@@ -1368,6 +1368,9 @@ html[data-theme="dark"] .dna2-roll.on{background:rgba(110,231,255,.18); color:va
 .cp-mini-row[hidden]{display:none}
 /* Country Maps: hangs off the frame's lower right corner, with room under it before the caption */
 #cmaps-panel .cp-mini-row{position:relative; z-index:5; margin:-14px -12px 30px 0; height:0; overflow:visible}
+/* dark: the map box clips its corners, so the stamp tucks inside the map's lower right corner instead of hanging off it */
+html[data-theme="dark"] #cmaps-panel .cp-mini-row{position:absolute; right:14px; bottom:14px; margin:0; height:auto}
+html[data-theme="dark"] #cmaps-panel .cm-box{position:relative}
 /* Time by City: pinned on the card's lower right corner, half off the edge, taking no height of its own */
 #city-panel{position:relative}
 #city-panel .cp-mini-row{position:absolute; right:14px; bottom:-16px; z-index:5; padding:0}   /* hangs off the bottom edge, inset from the right so it stays clear of the scroll rail */
