@@ -5580,6 +5580,10 @@ html[data-motion="full"] .br-grid .ring2,html[data-motion="calm"] .br-grid .ring
 :root[data-theme="dark"] #map2d-panel .ry-title{font-size:14px; color:var(--b-ice)}
 :root[data-theme="dark"] #map2d-panel .ry-place-n{font-size:15px; color:var(--b-cyan); text-shadow:0 0 10px rgba(var(--b-cyan-rgb),.5)}
 :root[data-theme="dark"] #map2d-panel .ry-yearpill,:root[data-theme="dark"] #map2d-panel .ry-yy[aria-current="true"]{color:#031422; background:linear-gradient(180deg,#bff4ff,var(--b-cyan)); border-color:transparent; border-radius:999px}
+/* the year in the Year Overview title is plain text in the title's own type, not a pill */
+#map2d-panel .ry-panel .ry-yearpill,:root[data-theme="dark"] #map2d-panel .ry-panel .ry-yearpill{background:none!important; border:0!important; box-shadow:none!important; border-radius:0!important; padding:0!important; margin:0!important; font:inherit!important; letter-spacing:inherit!important; color:inherit!important; text-shadow:inherit!important}
+/* the ribbon scrolls by drag, swipe, the arrows and the progress rail; the native bar (a dark slab on Windows) is hidden */
+#map2d-panel .ry-scroll{scrollbar-width:none} #map2d-panel .ry-scroll::-webkit-scrollbar{display:none}
 :root[data-theme="dark"] #map2d-panel .ry-yy,:root[data-theme="dark"] #map2d-panel .ry-view,:root[data-theme="dark"] #map2d-panel .ry-exit{border-radius:999px}
 :root[data-theme="dark"] #map2d-panel .ry-playbtn{border-radius:50%; background:rgba(var(--b-cyan-rgb),.08); border:1px solid rgba(var(--b-cyan-rgb),.5); color:var(--b-cyan)}
 :root[data-theme="dark"] #map2d-panel .ry-playbtn[aria-pressed="true"]{background:rgba(var(--b-cyan-rgb),.25); box-shadow:0 0 14px rgba(var(--b-cyan-rgb),.5)}
@@ -15319,8 +15323,15 @@ function closeGap(lngSplit,gapTo){ const base=d3.geoMercator().scale(1).translat
     k=Math.min((x1-x0)/(b[1][0]-b[0][0]),(y1-y0)/(b[1][1]-b[0][1]));
     tx=(x0+x1)/2-k*(b[0][0]+b[1][0])/2; ty=(y0+y1)/2-k*(b[0][1]+b[1][1])/2; return f; };
   return f; }
+/* the shapes that set a map's framing: every polygon except specks far out to sea (Rockall, outlying atolls),
+   so a country sits in the middle of its frame instead of being pushed aside by a rock */
+function coreFC(features){ const polys=[]; features.forEach(f=>{ const g=f.geometry; if(!g) return;
+    (g.type==='MultiPolygon'?g.coordinates:g.type==='Polygon'?[g.coordinates]:[]).forEach(c=>polys.push({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:c}})); });
+  if(!polys.length) return {type:'FeatureCollection',features};
+  const ar=polys.map(f=>d3.geoArea(f)), tot=ar.reduce((a,b)=>a+b,0);
+  return {type:'FeatureCollection',features:polys.filter((f,i)=>ar[i]>=tot*.0015)}; }
 const NATIONS=[
-  {k:'us', name:'United States', flag:US_FLAG, units:'States', topo:US, key:'states', prop:'name', nice:n=>n, proj:()=>d3.geoAlbersUsa()},
+  {k:'us', name:'USA', flag:US_FLAG, units:'States', topo:US, key:'states', prop:'name', nice:n=>n, proj:()=>d3.geoAlbersUsa()},
   {k:'ca', name:'Canada', flag:'\u{1F1E8}\u{1F1E6}', units:'Provinces & territories', topo:CA_GEO, prop:'name', nice:n=>n, proj:()=>d3.geoConicConformal().rotate([96,0]).parallels([49,77])},
   {k:'au', name:'Australia', flag:'\u{1F1E6}\u{1F1FA}', units:'States & territories', topo:AU_GEO, prop:'name', nice:n=>n, proj:()=>d3.geoConicConformal().rotate([-134,0]).parallels([-18,-36])},
   {k:'id', name:'Indonesia', flag:'\u{1F1EE}\u{1F1E9}', units:'Island groups', fine:'Provinces', topo:ID_GEO, prop:'Propinsi', nice:n=>ID_NICE[n]||title(n), groups:()=>ID_ISLAND_GROUPS, proj:()=>d3.geoMercator()},
@@ -15378,7 +15389,7 @@ function fitRect(b,ms,maxK){ const [[x0,y0],[x1,y1]]=b; const k=Math.max(1,Math.
 function draw(anim){ const N=nation(); U=units(N);
   try{ cpMini($('cm-cp'), N.flag, N.name); }catch(e){}
   const isUS=N.k==='us', main=(grouped(N)?N.grouped:N.raw).filter(x=>!x.terr);
-  proj=N.proj(); proj.fitExtent([[20,N.padTop||20],[W-20,isUS?H-92:H-20]],{type:'FeatureCollection',features:main.map(x=>x.f)}); gp=d3.geoPath(proj);
+  proj=N.proj(); proj.fitExtent([[20,N.padTop||20],[W-20,isUS?H-92:H-20]],isUS?{type:'FeatureCollection',features:main.map(x=>x.f)}:coreFC(main.map(x=>x.f))); gp=d3.geoPath(proj);
   /* territories: one framed inset each, in a row under Alaska and Hawaii, every shape fitted to its own box */
   const terrs=isUS?N.raw.filter(x=>x.terr):[], BW=104, BH=70, BY=H-86, BX=158, GAP=12;
   terrs.forEach((x,i)=>{ const x0=BX+i*(BW+GAP); x.box=[x0,BY,BW,BH]; x.path=d3.geoPath(d3.geoMercator().fitExtent([[x0+10,BY+8],[x0+BW-10,BY+BH-22]],x.f)); });
@@ -15437,7 +15448,7 @@ window.atlasCountryMap={ has:f=>NATIONS.some(N=>N.flag===f),
     readPal(); const cs=getComputedStyle(panel), v=n=>cs.getPropertyValue(n).trim();
     const was=S.fine; S.fine=false; const UU=units(N); S.fine=was;
     const all=Object.values(UU).filter(u=>!u.x.terr), seen=all.filter(u=>u.visited).length;
-    const fc={type:'FeatureCollection',features:all.map(u=>u.x.f)}, WW=960;
+    const fc=coreFC(all.map(u=>u.x.f)), WW=960;
     const pj=N.proj(); pj.fitExtent([[20,20],[WW-20,4000]],fc); const g=d3.geoPath(pj), bb=g.bounds(fc);
     const pad=20, x0=bb[0][0]-pad, y0=bb[0][1]-pad, w=bb[1][0]-bb[0][0]+pad*2, h=bb[1][1]-bb[0][1]+pad*2;
     const mx=Math.max(1,...all.map(u=>u.total)), sc=scale(mx);
