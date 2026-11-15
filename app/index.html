@@ -1690,6 +1690,10 @@ html[data-theme="dark"] .gc-t b{font-family:'Orbitron',sans-serif; font-size:26p
 @media (max-width:600px){
   .yoy-wrap{--yoy-lab:112px; overscroll-behavior-x:contain}
   .yoy-tlabel{white-space:normal; line-height:1.35; position:sticky; left:0; z-index:2; background:var(--panel); padding-right:6px; align-self:stretch; display:flex; align-items:center}
+  /* the Flags toggle and the empty corner pin too (the toggle's reset would otherwise unpin it) */
+  .yoy-table .yoy-ftoggle.yoy-tlabel{position:sticky; left:0; z-index:2; background:var(--panel); align-self:stretch; align-items:flex-start; padding-top:2px}
+  .yoy-table .yoy-corner{min-height:100%}
+  html[data-theme="dark"] #yoy-panel .yoy-table .yoy-tlabel{background:rgb(15,29,55); box-shadow:10px 0 10px -8px rgb(15,29,55)}
 }
 .yoy-table{display:grid; row-gap:9px; column-gap:10px; align-items:center; min-width:100%}
 .yoy-trow{display:contents}
@@ -9090,7 +9094,7 @@ function updateYearCompare(){
   };
   const cols = 'var(--yoy-lab,auto) repeat('+YEARS.length+', minmax(52px,1fr))';
   let html = '<div class="yoy-table" style="grid-template-columns:'+cols+'">';
-  html += '<div class="yoy-trow"><div></div>'+YEARS.map(y=>'<div class="yoy-tyear">'+y+'</div>').join('')+'</div>';
+  html += '<div class="yoy-trow"><div class="yoy-tlabel yoy-corner"></div>'+YEARS.map(y=>'<div class="yoy-tyear">'+y+'</div>').join('')+'</div>';
   html += buildRow('Time abroad', YEARS.map((y,i)=>daysFor(i)), 'd');
   html += buildRow('Cities visited', YEARS.map((y,i)=>citiesFor(i)));
   html += buildRow('New Cities Visited', YEARS.map((y,i)=>newCitiesFor(i)));
@@ -9100,8 +9104,8 @@ function updateYearCompare(){
   const flagsFor = i => DATA.countries.filter(c=>(c.days[i]||0)>0).sort((a,b)=>(b.days[i]||0)-(a.days[i]||0))
     .map(c=>'<span class="yoy-flag" title="'+c.name+'">'+c.flag+'</span>').join('');
   const fOpen = !!window.YOY_FLAGS_OPEN;
-  html += '<div class="yoy-trow yoy-flagrow'+(fOpen?' open':'')+'"><button type="button" class="yoy-tlabel yoy-ftoggle" aria-expanded="'+fOpen+'">Flags <span class="yoy-caret">▸</span></button>'+YEARS.map((y,i)=>'<div class="yoy-tval yoy-flags">'+(flagsFor(i)||'<span class="yoy-none">·</span>')+'</div>').join('')+'</div>';
   html += buildRow('New Countries Visited', YEARS.map((y,i)=>newCountriesFor(i)));
+  html += '<div class="yoy-trow yoy-flagrow'+(fOpen?' open':'')+'"><button type="button" class="yoy-tlabel yoy-ftoggle" aria-expanded="'+fOpen+'">Flags <span class="yoy-caret">▸</span></button>'+YEARS.map((y,i)=>'<div class="yoy-tval yoy-flags">'+(flagsFor(i)||'<span class="yoy-none">·</span>')+'</div>').join('')+'</div>';
   html += '</div>';
   wrap.innerHTML = html;
   const ft=wrap.querySelector('.yoy-ftoggle'); if(ft) ft.onclick=()=>{ window.YOY_FLAGS_OPEN=!window.YOY_FLAGS_OPEN; const r=ft.parentElement; r.classList.toggle('open',window.YOY_FLAGS_OPEN); ft.setAttribute('aria-expanded',window.YOY_FLAGS_OPEN); };
@@ -12696,11 +12700,11 @@ function updateSeasonality(){
   renderSeasonDetail();
 
   const peak=colTot.indexOf(Math.max(...colTot));
-  const quiet=colTot.map((v,i)=>[v,i]).filter(x=>x[0]===Math.min(...colTot)).map(x=>MONTHS_FULL[x[1]]);
+  const lo=Math.min(...colTot), quiet=colTot.map((v,i)=>[v,i]).filter(x=>x[0]===lo).map(x=>MONTHS_FULL[x[1]]);   // "never" only when that month really is zero
   if(sub){
     sub.textContent = grand
       ? (seasonHome()?`Days in Texas by month \u00b7 ${grand} days \u00b7 most at home in ${MONTHS_FULL[peak]}`:`Days abroad by month \u00b7 ${grand} days \u00b7 busiest ${MONTHS_FULL[peak]}`)
-        + (quiet.length<=3?` \u00b7 never ${seasonWhat()} in ${quiet.join(', ')}`:'')
+        + (quiet.length<=3?(lo===0?` \u00b7 never ${seasonWhat()} in ${quiet.join(', ')}`:` \u00b7 least ${seasonWhat()} in ${quiet.join(', ')}`):'')
       : (seasonHome()?'Days in Texas by month':'Days abroad by month');
   }
   if(foot){
