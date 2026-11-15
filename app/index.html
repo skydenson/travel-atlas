@@ -1362,6 +1362,7 @@ html[data-theme="dark"] .dna2-roll.on{background:rgba(110,231,255,.18); color:va
   background:#FBF3DC; border:1.5px dashed rgba(90,66,30,.5); outline:3px solid #FBF3DC; border-radius:2px; transform:rotate(4deg);
   box-shadow:0 0 0 4px rgba(90,66,30,.18), 0 5px 9px -3px rgba(58,40,18,.5); transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 .dna2-cp{position:absolute; top:-7px; right:2px}
+.cp-mini[hidden]{display:none!important}   /* the stamp sets display:grid, which would otherwise outrank the hidden attribute */
 /* the same stamp, stuck on a map frame's lower right corner or under the stacked bars */
 .cp-mini-row{display:flex; justify-content:flex-end; padding-right:4px; pointer-events:none} .cp-mini-row .cp-mini{pointer-events:auto}
 .cp-mini-row[hidden]{display:none}
