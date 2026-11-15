@@ -3982,6 +3982,7 @@ html.cp-lock{overflow:hidden}
 .cp-overlay.open .cp-postmark{animation:cpStrike .38s cubic-bezier(.3,1.6,.5,1) .3s backwards}
 @keyframes cpStrike{from{opacity:0; transform:rotate(-26deg) scale(1.5)}}
 .pm-t{font-size:8.5px; letter-spacing:.16em} .pm-d{font-size:14px; letter-spacing:.06em; line-height:1} .pm-y{font-size:11px; letter-spacing:.2em}
+.cp-pm-home .pm-d{font-size:17px; letter-spacing:.14em}
 .cp-kick{font:400 13px/1 var(--fellsc); letter-spacing:.2em; color:var(--cp-ink-faint); text-transform:uppercase}
 .cp-name{margin:6px 0 0; font:400 clamp(30px,8vw,40px)/1 var(--fellsc); letter-spacing:.03em; color:var(--cp-ink); text-wrap:balance}
 .cp-when{margin-top:8px; font:italic 15px/1.4 var(--fell); color:var(--cp-ink-dim)}
@@ -7189,7 +7190,8 @@ function countryProfileHTML(P){
     if(c) stamp=countryStampHTML(c,X).replace(/ data-flag="[^"]*"/,'').replace(/ title="[^"]*"/,''); }catch(e){}
   if(!stamp) stamp='<span class="cp-flagonly">'+P.flag+'</span>';
   const fa=d8(P.first);
-  const postmark = fa ? '<div class="cp-postmark" aria-hidden="true"><span class="pm-t">'+(P.home?'HOME SINCE':'ARRIVED')+'</span><span class="pm-d">'+MON[fa.getMonth()].toUpperCase()+' '+fa.getDate()+'</span><span class="pm-y">'+fa.getFullYear()+'</span></div>' : '';
+  const postmark = P.home ? '<div class="cp-postmark cp-pm-home" aria-hidden="true"><span class="pm-d">HOME</span></div>'
+    : fa ? '<div class="cp-postmark" aria-hidden="true"><span class="pm-t">ARRIVED</span><span class="pm-d">'+MON[fa.getMonth()].toUpperCase()+' '+fa.getDate()+'</span><span class="pm-y">'+fa.getFullYear()+'</span></div>' : '';
   const nCities=P.cityNames.length;
   const stat=(n,l)=>'<div class="cp-stat"><b>'+n+'</b><span>'+l+'</span></div>';
   const stats = (P.home ? '' : '<div class="cp-stat cp-rank"><b><small>#</small>'+P.rank+'</b><span>of '+P.of+' countries</span></div>')
