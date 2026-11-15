@@ -3998,7 +3998,8 @@ html.cp-lock{overflow:hidden}
 .cp-top{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:20px; align-items:center; padding-right:30px}
 .cp-stampbox{position:relative; width:118px; display:block!important; padding:0!important; margin:0!important; overflow:visible!important; background:none!important; border:0!important; box-shadow:none!important}
 .cp-stampbox .stamp-item{width:118px!important; margin:0!important; cursor:default; pointer-events:none}
-.cp-stampbox :is(.stamp-count,.stamp-count-side){display:none!important}
+.cp-stampbox :is(.stamp-count,.stamp-count-side,.stamp-days,.stamp-badges,.stamp-arrived){display:none!important}   /* days and arrival live in the stats and postmark */
+.cp-stampbox .stamp-flag{font-size:min(68px, 58cqw)!important}
 .cp-flagonly{display:grid; place-items:center; width:110px; height:130px; font:64px/1 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
 .cp-postmark{position:relative; align-self:center; z-index:1; width:86px; height:86px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
   border:2px solid rgba(var(--cp-red-rgb),.72); box-shadow:inset 0 0 0 4px transparent, inset 0 0 0 5.5px rgba(var(--cp-red-rgb),.5);
@@ -5005,26 +5006,27 @@ html[data-theme="light"] .tc-hint::after{content:" ↓"; font-family:var(--fell)
 html[data-theme="light"] .tc-panel:not(.open) .tc-head:hover .tc-roll{transform:translateY(-1px)}
 html[data-theme="light"] .tc-panel:not(.open) .tc-head:hover .tc-knot{transform:rotate(-8deg) scale(1.05)}
 
-/* ---- rolled up, compact: the label is a small paper slip laid across the roll itself, the ribbon and seal tie it
-   on toward the right, and the unroll cue tucks under the roll beside the ribbon tails. One band, no spare height. ---- */
-html[data-theme="light"] .tc-panel:not(.open) .tc-head{height:112px}
+/* ---- rolled up: a paper label band wrapped around the middle of the roll, the ribbon tied over its right edge,
+   and the unroll cue centred under it. Everything sits on one axis inside the roll's own height. ---- */
+html[data-theme="light"] .tc-panel:not(.open) .tc-head{height:112px; --bw:min(340px, calc(100% - 150px))}
 html[data-theme="light"] .tc-panel:not(.open) .tc-head::before,html[data-theme="light"] .tc-panel:not(.open) .tc-head::after{top:49px}
-html[data-theme="light"] .tc-panel:not(.open) .tc-tie{left:auto; right:76px; top:13px}
-html[data-theme="light"] .tc-panel:not(.open) .tc-plate{position:absolute; z-index:2; top:49px; left:64px; margin:0; max-width:calc(100% - 200px); padding:7px 16px 8px 24px;
-  transform:translateY(-50%) rotate(-1.5deg); transform-origin:0 50%; border-radius:2px 9px 9px 2px;
-  box-shadow:0 3px 6px -2px rgba(58,40,18,.4),inset 0 0 0 1px rgba(90,66,30,.25)}
-html[data-theme="light"] .tc-panel:not(.open) .tc-plate::before{left:8px; width:6px; height:6px; margin-top:-3px}
-html[data-theme="light"] .tc-panel:not(.open) .tc-title{font-size:18px}
-html[data-theme="light"] .tc-panel:not(.open) .tc-title em{font-size:17px}
-html[data-theme="light"] .tc-panel:not(.open) .tc-sum{margin-top:2px; font-size:14px}
+html[data-theme="light"] .tc-panel:not(.open) .tc-plate{position:absolute; z-index:1; top:16px; left:50%; width:var(--bw); max-width:none; height:66px; margin:0; padding:0 18px;
+  box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; transform:translateX(-50%); border-radius:0;
+  background:linear-gradient(180deg,#B89A62 0%,#E9D8AE 10%,#FBF4E0 34%,#FFF9EA 46%,#F1E3BE 68%,#CDB07A 90%,#9C7A45 100%);
+  box-shadow:inset 1px 0 0 rgba(90,66,30,.3),inset -1px 0 0 rgba(90,66,30,.3)}
+html[data-theme="light"] .tc-panel:not(.open) .tc-plate::before{display:none}
+html[data-theme="light"] .tc-panel:not(.open) .tc-title{font-size:19px}
+html[data-theme="light"] .tc-panel:not(.open) .tc-title em{font-size:18px}
+html[data-theme="light"] .tc-panel:not(.open) .tc-sum{margin-top:3px; font-size:14px}
 html[data-theme="light"] .tc-panel:not(.open) .tc-sum b{font-size:16px}
-html[data-theme="light"] .tc-panel:not(.open) .tc-hint{right:118px; bottom:auto; top:88px; font-size:16px; transform:rotate(-3deg); transition:transform .25s}
-html[data-theme="light"] .tc-panel:not(.open) .tc-head:hover .tc-hint{transform:rotate(-3deg) translateY(2px)}
+html[data-theme="light"] .tc-panel:not(.open) .tc-tie{z-index:2; top:13px; left:calc(50% + var(--bw) / 2 - 13px)}
+html[data-theme="light"] .tc-panel:not(.open) .tc-hint{left:50%; right:auto; bottom:auto; top:88px; font-size:16px; transform:translateX(-50%); transition:transform .25s}
+html[data-theme="light"] .tc-panel:not(.open) .tc-head:hover .tc-hint{transform:translate(-50%,2px)}
 @media (max-width:600px){
-  html[data-theme="light"] .tc-panel:not(.open) .tc-plate{left:46px; max-width:calc(100% - 130px); padding:6px 12px 7px 20px}
-  html[data-theme="light"] .tc-panel:not(.open) .tc-title{font-size:15.5px} html[data-theme="light"] .tc-panel:not(.open) .tc-title em{font-size:15px}
-  html[data-theme="light"] .tc-panel:not(.open) .tc-sum{font-size:12.5px} html[data-theme="light"] .tc-panel:not(.open) .tc-sum b{font-size:14px}
-  html[data-theme="light"] .tc-panel:not(.open) .tc-tie{right:50px} html[data-theme="light"] .tc-panel:not(.open) .tc-hint{right:88px} }
+  html[data-theme="light"] .tc-panel:not(.open) .tc-head{--bw:calc(100% - 120px)}
+  html[data-theme="light"] .tc-panel:not(.open) .tc-plate{padding:0 10px}
+  html[data-theme="light"] .tc-panel:not(.open) .tc-title{font-size:16px} html[data-theme="light"] .tc-panel:not(.open) .tc-title em{font-size:15px}
+  html[data-theme="light"] .tc-panel:not(.open) .tc-sum{font-size:12.5px} html[data-theme="light"] .tc-panel:not(.open) .tc-sum b{font-size:14px} }
 /* ---- unrolled: the paper hangs between the two rods ---- */
 html[data-theme="light"] .tc-panel.open .tc-roll,html[data-theme="light"] .tc-panel.open .tc-tie,html[data-theme="light"] .tc-panel.open .tc-hint{display:none}
 html[data-theme="light"] .tc-panel.open .tc-rod{display:block}
@@ -5045,8 +5047,6 @@ html[data-theme="light"] .tc-panel.open .tc-head{padding:8px 0 4px}
 html[data-theme="light"] .tc-pick{margin:14px 16px 0; text-align:center; font:400 27px/1.2 var(--fellsc)!important; letter-spacing:.05em; color:#3A2A18!important; text-transform:none!important}
 html[data-theme="light"] .tc-pick::before,html[data-theme="light"] .tc-pick::after{display:none!important}
 html[data-theme="light"] .tc-pick em{font:italic 25px/1 var(--fell); color:#9C3B2A; margin:0 2px}
-html[data-theme="light"] .tc-panel .cq-solo{display:none}
-html[data-theme="light"] .tc-solo-sub{margin:4px 0 10px; text-align:center; font:italic 15px/1.3 var(--fell); color:rgba(58,42,24,.62)}
 html[data-theme="light"] .tc-mark{all:unset; cursor:pointer; position:relative; display:inline-block; padding:0 2px 6px; font:inherit!important; letter-spacing:inherit; color:rgba(58,42,24,.42)!important; transition:color .25s}
 html[data-theme="light"] .tc-mark::after{content:""; position:absolute; left:2px; right:2px; bottom:1px; height:0; border-bottom:1.5px dotted rgba(58,42,24,.4); transition:border-color .25s}
 html[data-theme="light"] .tc-mark:hover{color:rgba(58,42,24,.75)!important}
@@ -16215,18 +16215,17 @@ box.innerHTML=`<button type="button" class="tc-head" aria-expanded="false" aria-
     <span class="tc-hint" aria-hidden="true">unroll</span>
   </button>
   <div class="tc-body" id="tcBody" hidden>
-    <h2 class="tc-pick" role="tablist" aria-label="Which list">Top <button type="button" role="tab" class="tc-mark" data-t="0" aria-controls="tcPane0">Cities</button><em>,</em> <button type="button" role="tab" class="tc-mark" data-t="1" aria-controls="tcPane1">Routes</button> <em>&amp;</em> <button type="button" role="tab" class="tc-mark" data-t="2" aria-controls="tcPane2">Solo</button></h2>
+    <h2 class="tc-pick" role="tablist" aria-label="Which list">Top <button type="button" role="tab" class="tc-mark" data-t="0" aria-controls="tcPane0">Cities</button> <em>&amp;</em> <button type="button" role="tab" class="tc-mark" data-t="1" aria-controls="tcPane1">Routes</button></h2>
     <div class="tc-sum2" id="tcSum2"></div>
     <div class="tc-sheet">
       <div class="tc-pane" id="tcPane0" role="tabpanel"></div>
       <div class="tc-pane" id="tcPane1" role="tabpanel" hidden></div>
-      <div class="tc-pane" id="tcPane2" role="tabpanel" hidden><div class="tc-solo-sub">Cities travelled solo · by first arrival</div><div class="city-list" id="solo-list"></div></div>
       <button type="button" class="tc-close" aria-label="Roll the scroll back up">roll up ▴</button>
     </div>
   </div>
   <span class="tc-rod bot" aria-hidden="true"><i></i></span>`;
 outer(A).before(box);
-const head=box.querySelector('.tc-head'), body=$('tcBody'), P0=$('tcPane0'), P1=$('tcPane1'), P2=$('tcPane2');
+const head=box.querySelector('.tc-head'), body=$('tcBody'), P0=$('tcPane0'), P1=$('tcPane1');
 
 /* ---- dressing the two lists as the scroll's own entries ---- */
 function inkCities(){ const l=$('city-list'); if(!l) return;
@@ -16242,8 +16241,7 @@ function inkRoutes(){ const l=$('rank-list'); if(!l) return;
   sum(); }
 function sum(){ const s=$('tcSum'); if(!s) return;
   const c=document.querySelectorAll('#city-list .city-row').length, r=document.querySelectorAll('#rank-list .rank-row').length;
-  s.innerHTML=`<b>${c}</b> cities · <b>${r}</b> routes`; const s2=$('tcSum2'); if(s2) s2.innerHTML=s.innerHTML+` · <b>${soloItems().length}</b> solo`; }
-function solo(){ renderSoloList($('solo-list')); const l=$('solo-list'); l&&l.querySelectorAll('.city-row').forEach(r=>{ const cy=r.querySelector('.cy'); if(cy){ const m=cy.textContent.match(/(\d+)\s*days?(.*)/); if(m) cy.innerHTML=`<b>${m[1]}</b> days${m[2]?'<i>'+m[2]+'</i>':''}`; } }); }
+  s.innerHTML=`<b>${c}</b> cities · <b>${r}</b> routes`; const s2=$('tcSum2'); if(s2) s2.innerHTML=s.innerHTML; }
 ['updateCityTrend','updateRanking'].forEach(fn=>{ const o=window[fn]; if(typeof o!=='function') return;
   const w=function(){ const x=o.apply(this,arguments); try{ if(light()){ inkCities(); inkRoutes(); } }catch(e){ console.warn(e); } return x; };
   window[fn]=w; try{ eval(fn+'=w'); }catch(e){} });
@@ -16254,8 +16252,8 @@ function solo(){ renderSoloList($('solo-list')); const l=$('solo-list'); l&&l.qu
 /* ---- the bookmarks ---- */
 let tab=0; try{ tab=+(localStorage.getItem('labTcTab')||0)||0; }catch(e){}
 function show(i){ tab=i; box.querySelectorAll('.tc-mark').forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-selected',k===i); });
-  P0.hidden=i!==0; P1.hidden=i!==1; P2.hidden=i!==2; if(i===2) solo(); try{ localStorage.setItem('labTcTab',i); }catch(e){}
-  if(!reduce()&&box.classList.contains('open')){ const p=[P0,P1,P2][i]; p.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'}); } }
+  P0.hidden=i!==0; P1.hidden=i!==1; try{ localStorage.setItem('labTcTab',i); }catch(e){}
+  if(!reduce()&&box.classList.contains('open')){ const p=i?P1:P0; p.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'}); } }
 box.querySelectorAll('.tc-mark').forEach(b=>b.onclick=()=>show(+b.dataset.t));
 
 /* ---- rolling and unrolling ---- */
@@ -16280,13 +16278,12 @@ box.querySelector('.tc-close').onclick=()=>{ setOpen(false); const t=box.getBoun
 function place(){
   const on=light();
   box.hidden=!on; outer(A).classList.toggle('tc-gone',on); outer(B).classList.toggle('tc-gone',on);
-  if(on){ if(CITY_SORT_MODE==='solo'){ CITY_SORT_MODE='days'; A.querySelectorAll('.cq-toggle-btn').forEach(b=>b.classList.toggle('active',b.dataset.sort==='days')); }
-    kidsA.forEach(k=>P0.appendChild(k)); kidsB.forEach(k=>P1.appendChild(k)); inkCities(); inkRoutes(); solo(); }
+  if(on){ kidsA.forEach(k=>P0.appendChild(k)); kidsB.forEach(k=>P1.appendChild(k)); inkCities(); inkRoutes(); }
   else { kidsA.forEach(k=>bodyA.appendChild(k)); kidsB.forEach(k=>bodyB.appendChild(k));
     try{ updateCityTrend(); updateRanking(); }catch(e){} }
 }
 new MutationObserver(()=>{ place(); try{ updateCityTrend(); updateRanking(); }catch(e){} }).observe(root,{attributes:true,attributeFilter:['data-theme']});
-place(); show(Math.min(2,Math.max(0,tab)));
+place(); show(Math.min(1,Math.max(0,tab)));
 })();
 
 /* ============ MODULE LAB · COUNTRY MAPS AS A CHART PINNED IN THE ALBUM (light mode) ============
