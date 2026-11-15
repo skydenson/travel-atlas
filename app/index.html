@@ -4071,7 +4071,12 @@ html.cp-lock{overflow:hidden}
 .cp-top{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:20px; align-items:center; padding-right:30px}
 .cp-stampbox{position:relative; width:118px; display:block!important; padding:0!important; margin:0!important; overflow:visible!important; background:none!important; border:0!important; box-shadow:none!important}
 .cp-stampbox .stamp-item{width:118px!important; margin:0!important; cursor:default; pointer-events:none}
-#stamp-grid :is(.stamp-count,.stamp-count-side){display:none!important}   /* the trip count lives in the Most trips sort and the profile */
+#stamp-grid :is(.stamp-count,.stamp-count-side){display:none!important}
+/* the arrival month lives in each country's profile now; the wall shows just the name, centred in its band */
+#stamp-grid .stamp-arrived{display:none!important}
+#stamp-grid .stamp-foot{display:flex!important; flex-direction:column; justify-content:center; align-items:center}
+html:not([data-theme="dark"]) #stamp-grid .stamp-foot{min-height:24%; padding-top:6px!important; padding-bottom:8px!important; box-sizing:border-box}
+html:not([data-theme="dark"]) #stamp-grid .stamp-name{margin:0!important}   /* the trip count lives in the Most trips sort and the profile */
 .cp-stampbox :is(.stamp-count,.stamp-count-side,.stamp-days,.stamp-badges,.stamp-arrived){display:none!important}   /* days and arrival live in the stats and postmark */
 .cp-stampbox .stamp-flag{font-size:min(68px, 58cqw)!important}
 /* no badge row in the profile, so the flag centres in the whole picture area and the name lifts off the bottom edge */
