@@ -4189,8 +4189,13 @@ html[data-theme="dark"] .cp-jump:hover{background:rgba(110,231,255,.14); box-sha
   .cp-top{column-gap:12px; padding-right:0}
   .cp-stampbox,.cp-stampbox .stamp-item{width:92px!important}
   /* phones: stamp left and postmark right on one line, the name and dates full width beneath */
-  .cp-top{grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:'stamp . mark' 'id id id'; row-gap:14px}
-  .cp-stampbox{grid-area:stamp} .cp-id{grid-area:id} .cp-postmark{grid-area:mark; width:80px; height:80px; margin-right:6px; align-self:end}
+  /* phone: the name reads first, top left; the stamp sits top right under the close button,
+     with the arrival postmark struck across its lower left corner */
+  .cp-top{grid-template-columns:minmax(0,1fr) auto; grid-template-areas:'id stamp'; column-gap:14px; align-items:start; padding-right:0}
+  .cp-id{grid-area:id; align-self:center; padding-top:30px}
+  .cp-stampbox{grid-area:stamp; margin-top:44px!important; margin-right:2px!important}
+  .cp-postmark{grid-area:stamp; justify-self:start; align-self:end; width:66px; height:66px; margin:0 0 -22px -30px; z-index:3}
+  .cp-postmark .pm-d{font-size:12px} .cp-postmark .pm-t{font-size:7.5px} .cp-postmark .pm-y{font-size:9.5px}
   .cp-jumps{grid-template-columns:1fr}
   .cp-ledger{--lab:78px}
   .cp-row{grid-template-columns:var(--lab) repeat(var(--n),minmax(58px,1fr))}
