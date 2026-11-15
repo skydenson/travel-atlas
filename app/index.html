@@ -4021,10 +4021,10 @@ html:is([data-motion="full"],[data-motion="calm"]) #season-panel.fx-in .ld-ink{a
   --cp-tag:#F3E6C4; --cp-tag-edge:rgba(139,105,55,.45);
 }
 html.cp-lock{overflow:hidden}
-.cp-overlay{position:fixed; inset:0; z-index:200; display:none; overflow-y:auto; overscroll-behavior:contain;
+.cp-overlay{position:fixed; inset:0; z-index:200; display:none; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; touch-action:pan-y;   /* the tilted under-sheet pokes past the edges; it must not make the page swing sideways */
   background:rgba(var(--bg-rgb),.66); backdrop-filter:blur(5px) saturate(.9); -webkit-backdrop-filter:blur(5px) saturate(.9)}
 .cp-overlay.open{display:block}
-.cp-desk{position:relative; min-height:100%; display:flex; justify-content:center; align-items:flex-start;
+.cp-desk{position:relative; min-height:100%; overflow-x:clip; display:flex; justify-content:center; align-items:flex-start;
   padding:max(34px, calc(env(safe-area-inset-top, 0px) + 24px)) max(14px, env(safe-area-inset-right, 0px)) max(34px, calc(env(safe-area-inset-bottom, 0px) + 24px)) max(14px, env(safe-area-inset-left, 0px))}
 .cp-under{display:none}
 .cp-sheet{position:relative; width:min(580px,100%); min-width:0; display:flex; flex-direction:column; gap:20px; padding:30px 24px 24px 50px; color:var(--cp-ink)}
@@ -5388,6 +5388,16 @@ html[data-theme="light"] .we-on svg.fx-ink{--fog-unlit:#EDE2C2!important}
 .ld-head .season-mode button.on{background:rgba(var(--season-rgb),.88); color:#fbf3e0}
 #season-panel.sm-home .ld-yh.on::after{border-color:rgba(43,92,85,.75)}
 @media (max-width:620px){ .season-mode{top:10px; right:10px} .season-mode button{padding:5px 9px; font-size:10px} }
+/* the icon switch (same build as the Voyage Log's): small, quiet, the off icon greyed */
+.season-mode.sm-icons{gap:1px!important; padding:2px!important; border-radius:999px!important; background:rgba(139,105,55,.08)!important; border:0!important; box-shadow:inset 0 0 0 1px rgba(139,105,55,.22)!important; transform:none!important}
+.season-mode.sm-icons button{display:inline-grid!important; place-items:center; width:26px; height:22px; padding:0!important; border-radius:999px!important; background:none!important; box-shadow:none!important;
+  opacity:.45; filter:grayscale(.7); transition:opacity .2s, filter .2s, background .2s}
+.season-mode.sm-icons button.on{opacity:1; filter:none; background:rgba(43,92,85,.16)!important; box-shadow:inset 0 0 0 1px rgba(43,92,85,.4)!important}
+.season-mode.sm-icons button:not(.on):hover{opacity:.8; filter:none}
+.season-mode.sm-icons .sm-ic{font:13px/1 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif; display:inline-flex; align-items:center}
+.season-mode.sm-icons .sm-ic .tx-flag-svg{width:18px; height:auto}
+:root[data-theme="dark"] .season-mode.sm-icons{background:rgba(4,8,23,.6)!important; box-shadow:inset 0 0 0 1px var(--b-line)!important}
+:root[data-theme="dark"] .season-mode.sm-icons button.on{background:rgba(110,231,255,.14)!important; box-shadow:inset 0 0 0 1px rgba(110,231,255,.5), 0 0 10px -3px rgba(110,231,255,.45)!important}
 </style>
 <style>
 /* ============================================================================================
@@ -7439,7 +7449,19 @@ function openCountryProfile(flag, fromEl){
   let ov=document.getElementById('cpOverlay');
   if(!ov){ ov=document.createElement('div'); ov.id='cpOverlay'; ov.className='cp-overlay'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-labelledby','cp-title'); document.body.appendChild(ov);
     ov.addEventListener('click',e=>{ if(e.target===ov || e.target.classList.contains('cp-desk')) closeCountryProfile(); });
-    document.addEventListener('keydown',e=>{ if(e.key==='Escape' && ov.classList.contains('open')) closeCountryProfile(); }); }
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape' && ov.classList.contains('open')) closeCountryProfile(); });
+    /* pull down from the top to put the page away: once the sheet is scrolled to its top, a downward drag
+       moves the whole desk with the finger; let go past the line and it slides off, short of it and it springs back */
+    let y0=null, dy=0, pulling=false; const desk=()=>ov.querySelector('.cp-desk');
+    ov.addEventListener('touchstart',e=>{ if(e.touches.length!==1) return; y0=ov.scrollTop<=0?e.touches[0].clientY:null; dy=0; pulling=false; },{passive:true});
+    ov.addEventListener('touchmove',e=>{ if(y0==null) return; const d=e.touches[0].clientY-y0;
+      if(!pulling){ if(d>6&&ov.scrollTop<=0) pulling=true; else if(d<0){ y0=null; return; } else return; }
+      e.preventDefault(); dy=Math.max(0,d); const el=desk(); if(!el) return;
+      el.style.transition='none'; el.style.transform='translateY('+(dy*.75)+'px)'; ov.style.backgroundColor='rgba(var(--bg-rgb),'+Math.max(.15,.66-dy/500)+')'; },{passive:false});
+    ov.addEventListener('touchend',()=>{ if(!pulling){ y0=null; return; } const el=desk(); pulling=false; y0=null;
+      if(!el) return; el.style.transition='transform .28s cubic-bezier(.3,.7,.2,1)';
+      if(dy>110){ el.style.transform='translateY(100vh)'; setTimeout(()=>{ closeCountryProfile(); el.style.transform=''; el.style.transition=''; ov.style.backgroundColor=''; },260); }
+      else { el.style.transform=''; ov.style.backgroundColor=''; setTimeout(()=>{ el.style.transition=''; },300); } }); }
   ov.innerHTML=countryProfileHTML(P);
   ov.__from=fromEl||null;
   ov.querySelector('.cp-x').onclick=closeCountryProfile;
@@ -11365,7 +11387,11 @@ const seasonHome=()=>SEASON_MODE==='home';
 const seasonWhat=()=>seasonHome()?'in Texas':'abroad';
 function seasonModeSync(){ const p=document.getElementById('season-panel'); if(!p) return;
   p.classList.toggle('sm-home',seasonHome());
-  p.querySelectorAll('.season-mode button').forEach(b=>{ const on=b.dataset.sm===SEASON_MODE; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
+  p.querySelectorAll('.season-mode button').forEach(b=>{ const on=b.dataset.sm===SEASON_MODE; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+    /* icons, like the Voyage Log switch: a globe for abroad, the Texas flag for home */
+    if(!b.dataset.ic){ b.dataset.ic='1'; const home=b.dataset.sm==='home'; b.title=home?'Days at home in Texas':'Days abroad'; b.setAttribute('aria-label',b.title);
+      b.innerHTML='<span class="sm-ic">'+(home?(typeof texasFlagSVG==='function'?texasFlagSVG('tx-inline'):'\u{1F920}'):'\u{1F30D}')+'</span>'; } });
+  p.querySelector('.season-mode')?.classList.add('sm-icons'); }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#season-panel .season-mode button'); if(!b||b.dataset.sm===SEASON_MODE) return;
   SEASON_MODE=b.dataset.sm; try{ localStorage.setItem('atlasSeasonMode',SEASON_MODE); }catch(_){}
   SEASON_SEL=null; (window.updateSeasonality||updateSeasonality)(); });  // var: hoisted, so cache-reads before this line can't hit a TDZ
