@@ -4061,7 +4061,7 @@ html.cp-lock{overflow:hidden}
   color:rgba(var(--cp-red-rgb),.86); transform:rotate(14deg); mix-blend-mode:multiply; font-family:var(--fellsc); pointer-events:none}
 .cp-overlay.open .cp-postmark{animation:cpStrike .38s cubic-bezier(.3,1.6,.5,1) .3s backwards}
 @keyframes cpStrike{from{opacity:0; transform:rotate(26deg) scale(1.5)}}
-.pm-t{font-size:8.5px; letter-spacing:.16em} .pm-d{font-size:14px; letter-spacing:.06em; line-height:1} .pm-y{font-size:11px; letter-spacing:.2em}
+.pm-t{font-size:8.5px; letter-spacing:.16em} .pm-d{font-size:16px; letter-spacing:.06em; line-height:1} .pm-y{font-size:12px; letter-spacing:.2em; margin-top:3px}
 .cp-pm-home .pm-d{font-size:17px; letter-spacing:.14em}
 .cp-kick{font:400 13px/1 var(--fellsc); letter-spacing:.2em; color:var(--cp-ink-faint); text-transform:uppercase}
 .cp-name{margin:6px 0 0; font:400 clamp(30px,8vw,40px)/1 var(--fellsc); letter-spacing:.03em; color:var(--cp-ink); text-wrap:balance}
@@ -4198,7 +4198,7 @@ html[data-theme="dark"] .cp-jump:hover{background:rgba(110,231,255,.14); box-sha
   .cp-top > .cp-postmark{display:none}
   .cp-pmcell{display:flex!important; justify-content:center; align-items:center; padding:6px 2px}
   .cp-pmcell .cp-postmark{width:58px; height:58px; margin:0}
-  .cp-pmcell .cp-postmark .pm-d{font-size:11.5px} .cp-pmcell .cp-postmark .pm-t{font-size:7px} .cp-pmcell .cp-postmark .pm-y{font-size:9px}
+  .cp-pmcell .cp-postmark .pm-d{font-size:13px} .cp-pmcell .cp-postmark .pm-t{font-size:7px} .cp-pmcell .cp-postmark .pm-y{font-size:10px}
   .cp-pmcell .cp-postmark.cp-pm-home .pm-d{font-size:13px}
   .cp-stat span{font-size:12.5px}
   .cp-jumps{grid-template-columns:1fr}
@@ -7365,7 +7365,7 @@ function countryProfileHTML(P){
   if(!stamp) stamp='<span class="cp-flagonly">'+P.flag+'</span>';
   const fa=d8(P.first);
   const postmark = P.home ? '<div class="cp-postmark cp-pm-home" aria-hidden="true"><span class="pm-d">HOME</span></div>'
-    : fa ? '<div class="cp-postmark" aria-hidden="true"><span class="pm-t">ARRIVED</span><span class="pm-d">'+MON[fa.getMonth()].toUpperCase()+' '+fa.getDate()+'</span><span class="pm-y">'+fa.getFullYear()+'</span></div>' : '';
+    : fa ? '<div class="cp-postmark" aria-hidden="true"><span class="pm-d">'+MON[fa.getMonth()].toUpperCase()+' '+fa.getDate()+'</span><span class="pm-y">'+fa.getFullYear()+'</span></div>' : '';
   const nCities=P.cityNames.length;
   const stat=(n,l)=>'<div class="cp-stat"><b>'+n+'</b><span>'+l+'</span></div>';
   const stats = (P.home ? '' : '<div class="cp-stat cp-rank"><b><small>#</small>'+P.rank+'</b><span>of '+P.of+' countries</span></div>')
