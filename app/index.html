@@ -1357,8 +1357,12 @@ html[data-theme="dark"] #pie-legend::-webkit-scrollbar{width:4px} html[data-them
 /* the same stamp, stuck on a map frame's lower right corner or under the stacked bars */
 .cp-mini-row{display:flex; justify-content:flex-end; padding-right:4px; pointer-events:none} .cp-mini-row .cp-mini{pointer-events:auto}
 .cp-mini-row[hidden]{display:none}
-#cmaps-panel .cp-mini-row{position:relative; z-index:5; margin:-20px -6px 0 0; height:0; overflow:visible}
-#city-panel .cp-mini-row{margin-top:12px}
+/* Country Maps: hangs off the frame's lower right corner, with room under it before the caption */
+#cmaps-panel .cp-mini-row{position:relative; z-index:5; margin:-14px -20px 30px 0; height:0; overflow:visible}
+/* Time by City: pinned on the card's lower right corner, half off the edge, taking no height of its own */
+#city-panel{position:relative}
+#city-panel .cp-mini-row{position:absolute; right:-12px; bottom:-14px; z-index:5; padding:0}
+#city-panel .cp-mini{transform:rotate(7deg)} #city-panel .cp-mini:hover{transform:rotate(1deg) scale(1.08)}
 .cp-mini .fl{font:20px/1 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
 .cp-mini:hover{transform:rotate(-2deg) scale(1.08)}
 .cp-mini:focus-visible{border-color:var(--hot); border-style:solid}
@@ -4160,6 +4164,43 @@ html[data-theme="dark"] .cp-jump:hover{background:rgba(110,231,255,.14); box-sha
   .cp-row > .cp-lab{font-size:14px}
   .cp-stat b{font-size:30px}
 }
+
+/* the profile's cities: a small donut and its legend side by side, then one stacked bar per year */
+.cp-cities{display:grid; grid-template-columns:150px minmax(0,1fr); gap:20px; align-items:center}
+.cp-donut{width:150px; height:150px; display:block; filter:drop-shadow(0 4px 6px rgba(58,40,18,.25))}
+.cp-donut path{stroke:#F3E7C8; stroke-width:1.2}
+.cp-donut text{text-anchor:middle; fill:var(--cp-ink, #2E2114)} .cp-donut .n{font:400 36px/1 var(--fell, Georgia), serif} .cp-donut .u{font:12px var(--fellsc, Georgia), serif; letter-spacing:.14em; fill:var(--cp-ink-faint, rgba(58,42,24,.5))}
+.cp-leg{list-style:none; margin:0; padding:0; display:grid; gap:7px}
+.cp-leg li{display:flex; align-items:baseline; gap:8px; min-width:0; font:16px/1.2 var(--fell, Georgia), serif; color:var(--cp-ink, #2E2114)}
+.cp-leg i{flex:none; width:10px; height:10px; border-radius:50%; transform:translateY(-1px); box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.cp-leg .n{white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .cp-leg .dots{flex:1; border-bottom:1.5px dotted rgba(58,42,24,.3); min-width:12px; transform:translateY(-3px)}
+.cp-leg b{font:600 15px/1 var(--hand, cursive); color:#8C2E20} .cp-leg li.other{color:var(--cp-ink-faint, rgba(58,42,24,.5)); font-style:italic}
+.cp-ybars{display:grid; gap:7px; margin-top:16px}
+.cp-yb{display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:10px; align-items:center}
+.cp-yb .y{font:13px var(--fellsc, Georgia), serif; letter-spacing:.06em; color:var(--cp-ink-dim, rgba(58,42,24,.78))}
+.cp-yb .t{display:block; height:14px; border-radius:7px; background:rgba(139,105,55,.14); overflow:hidden}
+.cp-yb .f{display:flex; height:100%; border-radius:7px; overflow:hidden; gap:1px; background:rgba(243,231,200,.9)}
+.cp-yb .f i{display:block; min-width:2px}
+.cp-yb b{text-align:right; font:600 15px/1 var(--hand, cursive); color:#8C2E20}
+@media (max-width:600px){ .cp-cities{grid-template-columns:110px minmax(0,1fr); gap:14px} .cp-donut{width:110px; height:110px} .cp-leg li{font-size:14.5px} }
+html[data-theme="dark"] .cp-donut{filter:drop-shadow(0 0 10px rgba(110,231,255,.25))}
+html[data-theme="dark"] .cp-donut path{stroke:#0a1020}
+html[data-theme="dark"] .cp-donut .n{font:700 34px/1 var(--b-disp); fill:var(--b-cyan)} html[data-theme="dark"] .cp-donut .u{font:600 11px var(--b-ui); fill:rgba(180,220,240,.6)}
+html[data-theme="dark"] .cp-leg li{font:15px/1.2 var(--b-ui); color:#dbe6f5} html[data-theme="dark"] .cp-leg .dots{border-color:rgba(110,231,255,.2)}
+html[data-theme="dark"] .cp-leg b,html[data-theme="dark"] .cp-yb b{font:700 14px/1 var(--b-mono); color:var(--b-cyan)}
+html[data-theme="dark"] .cp-yb .y{font:600 12px var(--b-ui); color:rgba(180,220,240,.7)} html[data-theme="dark"] .cp-yb .t{background:rgba(110,231,255,.08)} html[data-theme="dark"] .cp-yb .f{background:#0a1020}
+
+/* the country map inside a profile: a framed still, tap to open the full map */
+.cp-map{all:unset; box-sizing:border-box; display:block; position:relative; width:100%; cursor:pointer; padding:6px; border-radius:3px;
+  background:#F3E7C8; box-shadow:inset 0 0 0 1px rgba(58,42,24,.4), inset 0 0 0 5px #F3E7C8, inset 0 0 0 6px rgba(58,42,24,.25), 0 4px 10px -6px rgba(58,40,18,.45)}
+.cp-map-svg{display:block; width:100%; height:auto; max-height:360px; border-radius:1px}
+.cp-map-go{position:absolute; right:14px; bottom:12px; padding:4px 8px; border-radius:3px; font:italic 13px/1 var(--fell, Georgia), serif; color:#3A2A18;
+  background:rgba(251,243,220,.9); box-shadow:0 1px 3px rgba(58,40,18,.3); opacity:0; transform:translateY(3px); transition:opacity .2s, transform .2s}
+.cp-map:hover .cp-map-go,.cp-map:focus-visible .cp-map-go{opacity:1; transform:none}
+.cp-map:focus-visible{outline:2px dashed #9C3B2A; outline-offset:3px}
+@media (hover:none){ .cp-map-go{opacity:1; transform:none} }
+html[data-theme="dark"] .cp-map{background:rgba(7,10,20,.6); box-shadow:inset 0 0 0 1px rgba(110,231,255,.45), 0 0 18px -6px rgba(110,231,255,.35)}
+html[data-theme="dark"] .cp-map-go{font:600 11px/1 var(--b-ui); letter-spacing:.12em; text-transform:uppercase; color:var(--b-cyan); background:rgba(7,10,20,.85); box-shadow:inset 0 0 0 1px rgba(110,231,255,.45)}
 
 /* ============ MODULE LAB · THIS TIME LAST YEAR (light mode) ============ */
 html[data-theme="light"] #tly-panel.tl-on{background:none!important; border:none!important; box-shadow:none!important; clip-path:none!important; padding:0!important; overflow:visible!important}
@@ -7149,6 +7190,8 @@ function renderStampGrid(){
   const sorters={
     days:(a,b)=>(daysOf(b)-daysOf(a)) || labelOf(a).localeCompare(labelOf(b)),
     alpha:(a,b)=>labelOf(a).localeCompare(labelOf(b)),
+    // most trips (the visit count on each stamp), ties broken by days
+    trips:(a,b)=>((X.visitCount[b.name]||1)-(X.visitCount[a.name]||1)) || (daysOf(b)-daysOf(a)) || labelOf(a).localeCompare(labelOf(b)),
     // Anything with no recorded arrival (e.g. a 0-day passthrough) sorts to the end rather
     // than floating to the top on an empty string.
     first:(a,b)=>{
@@ -7164,13 +7207,13 @@ function renderStampGrid(){
   let all;
   if(!usStamp){
     all = visited.slice().sort(sorters[STAMP_SORT]||sorters.days);
-  } else if(STAMP_SORT==='days'){
-    all = visited.slice().sort(sorters.days).concat([usStamp]);
+  } else if(STAMP_SORT==='days' || STAMP_SORT==='trips'){   // home has no trip count, so it sits last here too
+    all = visited.slice().sort(sorters[STAMP_SORT]).concat([usStamp]);
   } else {
     all = visited.concat([usStamp]).sort(sorters[STAMP_SORT]);
   }
   const head='<div class="stamp-sort">'
-    + [['days','Most days'],['alpha','A\u2013Z'],['first','Chronological']].map(o=>
+    + [['days','Most days'],['trips','Most trips'],['alpha','A\u2013Z'],['first','Chronological']].map(o=>
         '<button type="button" class="ss-btn'+(STAMP_SORT===o[0]?' on':'')+'" data-sort="'+o[0]+'">'+o[1]+'</button>'
       ).join('')
     + '</div>';
@@ -7272,14 +7315,31 @@ function countryProfileHTML(P){
   const ledger = cols.length ? '<div class="cp-scroll"><div class="cp-ledger" style="--n:'+cols.length+'">'
       + '<div class="cp-row cp-hr"><div class="cp-lab"></div>'+cols.map(i=>'<div class="cp-yr'+(P.days[i]?'':' quiet')+'">'+P.yrs[i]+'</div>').join('')+'</div>'
       + row(P.home?'Days home':'Days', P.days, {unit:'d', best:true, delta:true, bar:true})
-      + (P.home ? row('States', P.states, {delta:true}) : row('Visits', P.visits, {}))
-      + row('Cities', P.cities, {delta:true})
+      + (P.home ? row('States', P.states, {delta:true}) : (P.spans.length>1 ? row('Visits', P.visits, {}) : ''))   // a single visit is already the Visits list
+      + (nCities>1 ? row('Cities', P.cities, {delta:true}) : '')
       + (P.home ? '' : row('Rank', P.ranks, {rank:true}))
     + '</div></div>' : '<p class="cp-none">No days logged yet.</p>';
 
-  /* cities as luggage tags, heaviest first */
-  const tags = P.cityNames.slice(0,10).map(c=>'<span class="cp-tag"><span class="n">'+esc(c.name)+'</span><b>'+c.total+'d</b></span>').join('')
-    + (nCities>10 ? '<span class="cp-tag more">+'+(nCities-10)+' more</span>' : '');
+  /* cities: the Time by City donut and its stacked year bars, scoped to this country */
+  let tags='';
+  if(nCities){
+    const TOP=8, top=P.cityNames.slice(0,TOP), rest=P.cityNames.slice(TOP), col=i=>'var(--pie-'+(i%18)+')';
+    const parts=top.map((c,i)=>({name:c.name, d:c.total, days:c.days, col:col(i)}));
+    if(rest.length) parts.push({name:'+'+rest.length+' more', d:rest.reduce((a,c)=>a+c.total,0), days:P.yrs.map((y,i)=>rest.reduce((a,c)=>a+(c.days[i]||0),0)), col:'var(--ink-faint)', other:true});
+    const tot=parts.reduce((a,x)=>a+x.d,0)||1, R=86, r=54, C=100;
+    let a0=-Math.PI/2; const arcs=parts.map(x=>{ const a1=a0+2*Math.PI*x.d/tot; const big=(a1-a0)>Math.PI?1:0;
+      const pt=(rad,a)=>(C+rad*Math.cos(a)).toFixed(2)+' '+(C+rad*Math.sin(a)).toFixed(2);
+      const d = parts.length===1 ? `M${C-R} ${C}A${R} ${R} 0 1 1 ${C+R} ${C}A${R} ${R} 0 1 1 ${C-R} ${C}ZM${C-r} ${C}A${r} ${r} 0 1 0 ${C+r} ${C}A${r} ${r} 0 1 0 ${C-r} ${C}Z`
+        : `M${pt(R,a0)}A${R} ${R} 0 ${big} 1 ${pt(R,a1)}L${pt(r,a1)}A${r} ${r} 0 ${big} 0 ${pt(r,a0)}Z`;
+      a0=a1; return '<path d="'+d+'" fill="'+x.col+'" fill-rule="evenodd"><title>'+esc(x.name)+' · '+x.d+'d</title></path>'; }).join('');
+    const donut='<svg class="cp-donut" viewBox="0 0 200 200" aria-hidden="true">'+arcs+'<text x="100" y="100" class="n"'+(String(tot).length>3?' style="font-size:27px"':'')+'>'+tot+'</text><text x="100" y="124" class="u">DAYS</text></svg>';
+    const legend='<ul class="cp-leg">'+parts.map(x=>'<li'+(x.other?' class="other"':'')+'><i style="background:'+x.col+'"></i><span class="n">'+esc(x.name)+'</span><span class="dots"></span><b>'+x.d+'d</b></li>').join('')+'</ul>';
+    const yrsOn=P.span.filter(i=>P.days[i]>0), ymx=Math.max(1,...yrsOn.map(i=>P.days[i]));
+    const bars = yrsOn.length>1 || parts.length>1 ? '<div class="cp-ybars">'+yrsOn.map(i=>{ const segs=parts.filter(x=>(x.days[i]||0)>0);
+        return '<div class="cp-yb"><span class="y">'+P.yrs[i]+'</span><span class="t"><span class="f" style="width:'+(100*P.days[i]/ymx).toFixed(1)+'%">'
+          + segs.map(x=>'<i style="flex:'+x.days[i]+';background:'+x.col+'" title="'+esc(x.name)+' · '+x.days[i]+'d"></i>').join('')+'</span></span><b>'+P.days[i]+'d</b></div>'; }).join('')+'</div>' : '';
+    tags='<div class="cp-cities">'+donut+legend+'</div>'+bars;
+  }
 
   /* visits: the trip drill-down's leg rail, each stint with the gap before it */
   const CAP=10, shown=P.spans.slice(-CAP);
@@ -7295,8 +7355,8 @@ function countryProfileHTML(P){
   const tiles = L.guides.map(x=>tile(x,'guide')).concat(L.gallery.map(x=>tile(x,'photo'))).join('');
 
   const jump=(go,em,lab)=>'<button type="button" class="cp-jump" data-go="'+go+'"><span class="em">'+em+'</span><span>'+lab+'</span><span class="ar" aria-hidden="true">→</span></button>';
-  const jumps = (L.map?jump('map','\u{1F5FA}️','Country map'):'') + (L.pie?jump('pie','\u{1F3D9}️','Cities in '+esc(P.label)):'')
-    + (L.gallery.length?jump('gallery','\u{1F4F7}','Photo gallery'):'');
+  const jumps = (L.map?jump('map','\u{1F5FA}️','Country map'):'') + (L.pie?jump('pie','\u{1F3D9}️','Cities in '+esc(P.label)):'');   // photos are already linked above
+  let cmap=null; try{ cmap = window.atlasCountryMap && window.atlasCountryMap.svg ? window.atlasCountryMap.svg(P.flag) : null; }catch(e){ console.warn('profile map', e); }
   const sec=(t,body,cls)=> body ? '<section class="cp-sec '+(cls||'')+'"><h4 class="cp-h">'+t+'</h4>'+body+'</section>' : '';
 
   return '<div class="cp-desk"><div class="cp-under" aria-hidden="true"></div>'
@@ -7309,9 +7369,10 @@ function countryProfileHTML(P){
       + '</div>'+postmark+'</header>'
     + '<div class="cp-stats">'+stats+'</div>'
     + sec('Year by year', ledger, 'cp-years')
-    + sec('Cities', tags ? '<div class="cp-tags">'+tags+'</div>' : '')
     + sec('Visits'+(P.spans.length>CAP?' <span class="cp-more">latest '+CAP+' of '+P.spans.length+'</span>':''), legs ? '<div class="cp-legs">'+legs+'</div>' : '')
     + sec('Guides & photos', tiles ? '<div class="cp-tiles">'+tiles+'</div>' : '')
+    + (cmap ? sec('Map <span class="cp-more">'+esc(cmap.cap)+'</span>', '<button type="button" class="cp-map" data-go="map" title="Open the full country map">'+cmap.svg+'<span class="cp-map-go">Open country map →</span></button>', 'cp-mapsec') : '')
+    + sec('Cities', tags)
     + (jumps ? '<nav class="cp-jumps" aria-label="Open elsewhere in the atlas">'+jumps+'</nav>' : '')
     + '</article></div>';
 }
@@ -7335,7 +7396,7 @@ function openCountryProfile(flag, fromEl){
   ov.innerHTML=countryProfileHTML(P);
   ov.__from=fromEl||null;
   ov.querySelector('.cp-x').onclick=closeCountryProfile;
-  ov.querySelectorAll('.cp-jump').forEach(b=>b.onclick=()=>{ const go=b.dataset.go; closeCountryProfile(true); countryProfileGo(go, flag); });
+  ov.querySelectorAll('.cp-jump,.cp-map').forEach(b=>b.onclick=()=>{ const go=b.dataset.go; closeCountryProfile(true); countryProfileGo(go, flag); });
   /* a long ledger (the USA's six years) starts at its newest year on a phone */
   const sc=ov.querySelector('.cp-scroll'); ov.classList.add('open'); document.documentElement.classList.add('cp-lock');
   requestAnimationFrame(()=>{ if(sc) sc.scrollLeft=sc.scrollWidth; const x=ov.querySelector('.cp-x'); if(x) x.focus({preventScroll:true}); });
@@ -15305,6 +15366,29 @@ function buildTabs(){ $('cmTabs').innerHTML=NATIONS.map(N=>{ const was=S.fine; S
   $('cmTabs').querySelectorAll('.cm-tab').forEach(b=>b.onclick=()=>{ if(b.dataset.k===S.n) return; S.n=b.dataset.k; S.fine=false; S.focus=null; $('cmCard').hidden=true; untt(); buildTabs(); draw(true); }); }
 /* the country profile asks whether a nation has a map here, and opens its tab */
 window.atlasCountryMap={ has:f=>NATIONS.some(N=>N.flag===f),
+  /* a still copy of a nation's map for its country profile: all years, the broad units, coloured by days, with the city dots */
+  svg:f=>{ const N=NATIONS.find(N=>N.flag===f); if(!N) return null;
+    readPal(); const cs=getComputedStyle(panel), v=n=>cs.getPropertyValue(n).trim();
+    const was=S.fine; S.fine=false; const UU=units(N); S.fine=was;
+    const all=Object.values(UU).filter(u=>!u.x.terr), seen=all.filter(u=>u.visited).length;
+    const fc={type:'FeatureCollection',features:all.map(u=>u.x.f)}, WW=960;
+    const pj=N.proj(); pj.fitExtent([[20,20],[WW-20,4000]],fc); const g=d3.geoPath(pj), bb=g.bounds(fc);
+    const pad=20, x0=bb[0][0]-pad, y0=bb[0][1]-pad, w=bb[1][0]-bb[0][0]+pad*2, h=bb[1][1]-bb[0][1]+pad*2;
+    const mx=Math.max(1,...all.map(u=>u.total)), sc=scale(mx);
+    const subs=all.map(u=>`<path d="${g(u.x.f)||''}" fill="${u.visited?sc(u.total):v('--cm-land0')}" stroke="${v('--cm-subline')}" stroke-width="1"><title>${u.name}${u.visited?' · '+u.total+' days':''}</title></path>`).join('');
+    const lakes=(N.k==='ca'||N.k==='us')&&window.LAKES_GEO?`<path d="${g(window.LAKES_GEO)||''}" fill="${v('--cm-ocean')}" stroke="${v('--cm-subline')}" stroke-width=".8"/>`:'';
+    const outline=`<path d="${g(N.outline)||''}" fill="none" stroke="${v('--cm-landline')}" stroke-width="1.6"/>`;
+    const pts=Object.entries(N.city).filter(([n,m])=>m.ll&&m.c.total>0).map(([n,m])=>({n,p:pj([m.ll[1],m.ll[0]]),d:m.c.total})).filter(x=>x.p).sort((a,b)=>b.d-a.d);
+    const cmx=Math.max(1,...pts.map(x=>x.d)), fs=Math.max(16,Math.round(w/48)), placed=[], labs=[];
+    pts.forEach(x=>{ if(labs.length>=6) return; const lw=x.n.length*fs*.62+6; x.left = x.p[0]+10+lw > x0+w-4;   // near the right edge the label reads leftward
+      const box={x:x.left?x.p[0]-10-lw:x.p[0]+8,y:x.p[1]-fs,w:lw,h:fs+4};
+      if(placed.some(b=>!(box.x+box.w<b.x||b.x+b.w<box.x||box.y+box.h<b.y||b.y+b.h<box.y))) return; placed.push(box); labs.push(x); });
+    const dots=pts.map(x=>`<circle cx="${x.p[0].toFixed(1)}" cy="${x.p[1].toFixed(1)}" r="${(4+5*Math.sqrt(x.d/cmx)).toFixed(1)}" fill="${v('--cm-cityfill')}" stroke="${v('--cm-citystroke')}" stroke-width="2"/>`).join('');
+    const ink=v('--ink')||'#3A2A18';
+    const text=labs.map(x=>`<text x="${(x.left?x.p[0]-10:x.p[0]+10).toFixed(1)}" text-anchor="${x.left?'end':'start'}" y="${(x.p[1]+fs*.35).toFixed(1)}" font-size="${fs}" fill="${ink}" stroke="${v('--cm-stage')}" stroke-width="${(fs/4).toFixed(1)}" stroke-linejoin="round" paint-order="stroke" font-family="'Courier Prime','Courier New',monospace" font-weight="600">${x.n}</text>`).join('');
+    const unitWord=N.units.toLowerCase().replace(/ & /g,' and ');
+    return { svg:`<svg class="cp-map-svg" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of ${N.name}" style="background:${v('--cm-ocean')}">${subs}${lakes}${outline}${dots}${text}</svg>`,
+      cap:`${seen} of ${all.length} ${unitWord} visited` }; },
   open:f=>{ const N=NATIONS.find(N=>N.flag===f); if(!N) return false;
     if(S.n!==N.k){ S.n=N.k; S.fine=false; S.focus=null; $('cmCard').hidden=true; untt(); buildTabs(); draw(true); } return true; } };
 function buildDetail(){ const N=nation(), el=$('cmDetail'); el.hidden=!N.groups; if(!N.groups) return;
