@@ -3600,19 +3600,17 @@ html:is([data-motion="full"],[data-motion="calm"]) .panel.fx-wait{opacity:0 !imp
 html[data-theme="dark"] #voyage-panel{--bar:linear-gradient(180deg,#9bffd8,#3d7fb0); --bar-max:linear-gradient(180deg,#ffd27a,#f4b740); --track:rgba(110,231,255,.08); --teal:#6ee7ff; --display:'Orbitron',system-ui,sans-serif}
 
 /* Scope switch: Overseas, or with Canada and Mexico. Light: a two-tab ledger strip in the header's right corner. */
-#voyage-panel .vg-scope{position:absolute; top:20px; right:22px; z-index:2; display:flex; padding:2px; border-radius:999px;
-  background:rgba(139,105,55,.12); box-shadow:inset 0 0 0 1px rgba(139,105,55,.32)}
-#voyage-panel .vg-scope button{all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px;
-  font:600 10.5px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#8A754F; transition:background .2s, color .2s, box-shadow .2s}
-#voyage-panel .vg-scope .vs-ic{font:12px/1 var(--emoji)}
-#voyage-panel .vg-scope button[aria-pressed="true"]{background:#2B5C55; color:#F4EAD2; box-shadow:0 1px 2px rgba(58,42,24,.35)}
-#voyage-panel .vg-scope button:not([aria-pressed="true"]):hover{color:#3A2A18}
+#voyage-panel .vg-scope{position:absolute; top:20px; right:22px; z-index:2; display:flex; gap:1px; padding:2px; border-radius:999px;
+  background:rgba(139,105,55,.08); box-shadow:inset 0 0 0 1px rgba(139,105,55,.22)}
+#voyage-panel .vg-scope button{all:unset; cursor:pointer; display:inline-grid; place-items:center; width:26px; height:22px; border-radius:999px;
+  opacity:.45; filter:grayscale(.7); transition:background .2s, opacity .2s, filter .2s, box-shadow .2s}
+#voyage-panel .vg-scope .vs-ic{font:13px/1 var(--emoji)}
+#voyage-panel .vg-scope button[aria-pressed="true"]{opacity:1; filter:none; background:rgba(43,92,85,.16); box-shadow:inset 0 0 0 1px rgba(43,92,85,.4)}
+#voyage-panel .vg-scope button:not([aria-pressed="true"]):hover{opacity:.8; filter:none}
 #voyage-panel .vg-scope button:focus-visible{outline:2px solid var(--hot); outline-offset:1px}
 html[data-theme="dark"] #voyage-panel .vg-scope{position:static; justify-content:flex-end; width:max-content; margin:10px 0 -4px auto; background:rgba(4,8,23,.6); box-shadow:inset 0 0 0 1px var(--b-line)}
-html[data-theme="dark"] #voyage-panel .vg-scope button{font:700 11px/1 var(--b-ui); letter-spacing:.12em; color:rgba(180,220,240,.6)}
-html[data-theme="dark"] #voyage-panel .vg-scope button[aria-pressed="true"]{background:rgba(110,231,255,.16); color:var(--b-cyan); box-shadow:inset 0 0 0 1px rgba(110,231,255,.55), 0 0 12px -2px rgba(110,231,255,.45)}
-html[data-theme="dark"] #voyage-panel .vg-scope button:not([aria-pressed="true"]):hover{color:#dff9ff}
-@media (max-width:620px){ #voyage-panel .vg-scope{top:18px; right:14px} #voyage-panel .vg-scope button{padding:5px 9px; font-size:9.5px} }
+html[data-theme="dark"] #voyage-panel .vg-scope button[aria-pressed="true"]{background:rgba(110,231,255,.14); box-shadow:inset 0 0 0 1px rgba(110,231,255,.5), 0 0 10px -3px rgba(110,231,255,.45)}
+@media (max-width:620px){ #voyage-panel .vg-scope{top:18px; right:14px} }
 #voyage-panel .stage{position:relative; margin-top:14px; min-height:300px; transition:min-height .5s cubic-bezier(.3,.7,.2,1)}
 #voyage-panel .stage.open{min-height:var(--open-h,560px)}
 #voyage-panel .chart{position:relative; overflow-x:auto; overflow-y:visible; padding:10px 4px 6px; scrollbar-width:thin}
@@ -6029,7 +6027,7 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
 
     <div class="panel" id="voyage-panel" data-pg="2" data-m="7" data-d="7">
     <h2>Voyage Log</h2>
-    <div class="vg-scope" id="vgScope" role="group" aria-label="Which trips"><button type="button" data-na="0" aria-pressed="true"><span class="vs-ic">✈️</span>Overseas</button><button type="button" data-na="1" aria-pressed="false"><span class="vs-ic">🌎</span>+ N. America</button></div>
+    <div class="vg-scope" id="vgScope" role="group" aria-label="Which trips"><button type="button" data-na="0" aria-pressed="true" aria-label="Overseas trips only" title="Overseas"><span class="vs-ic">✈️</span></button><button type="button" data-na="1" aria-pressed="false" aria-label="Include Canada and Mexico" title="Include North America"><span class="vs-ic">🌎</span></button></div>
     <button type="button" class="logtab" id="vgLogTab" aria-label="Open the ship's log"><span class="lt-in"><span class="lt-ic">📜</span><span class="lt-t">Ship's Log</span><span class="lt-n" id="vgLogN"></span></span></button>
     <div class="stage" id="vgStage">
       <div class="chart" id="vgChart">
