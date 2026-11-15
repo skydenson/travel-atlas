@@ -1378,7 +1378,6 @@ button.vd-span:focus-visible{outline:2px solid var(--hot); outline-offset:1px}
 @media (prefers-reduced-motion: reduce){ .dna2-group > summary::before{transition:none} }
 /* ---------- Travel DNA + Chrono Spiral ---------- */
 .vizframe{margin-top:9px; overflow:hidden}
-.viz{display:block; width:100%; border-radius:2px}
 .leg{display:flex; flex-wrap:wrap; gap:4px 9px; margin-top:8px;
   font-family:'Courier Prime',monospace; font-size:10px; color:var(--ink-dim)}
 .leg span{display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
@@ -3330,12 +3329,6 @@ html[data-theme="dark"] #map2d-panel .ry-place-n{font-family:'Orbitron',sans-ser
 #map2d-panel .ry-title{font-weight:700; display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-family:'Cinzel',Georgia,serif; font-size:17px; letter-spacing:.08em; text-transform:uppercase}
 html[data-theme="dark"] #map2d-panel .ry-title{font-family:'Orbitron',sans-serif; font-size:13px; letter-spacing:.16em}
 #map2d-panel .ry-yearpill{font:inherit; font-size:.85em; letter-spacing:inherit; cursor:pointer; color:inherit; background:var(--rt-ac-soft); border:1px solid var(--rt-ac); border-radius:999px; padding:3px 13px; line-height:1.35}
-#map2d-panel .ry-yearpill:hover{background:var(--rt-ac); color:var(--rt-surface)}
-#map2d-panel .ry-yearlist{display:none; align-items:center; gap:5px; flex-wrap:wrap}
-#map2d-panel .ry-yearlist.open{display:flex}
-#map2d-panel .ry-yy{font:inherit; font-size:.72em; cursor:pointer; color:var(--ink-dim); background:transparent; border:1px solid var(--rt-line); border-radius:999px; padding:3px 8px; line-height:1.35}
-#map2d-panel .ry-yy:hover{border-color:var(--rt-ac); color:var(--ink)}
-#map2d-panel .ry-yy[aria-current="true"]{background:var(--rt-ac); border-color:var(--rt-ac); color:var(--rt-surface)}
 #map2d-panel .ry-sum{font:12px var(--rt-mono); color:var(--ink-dim); margin-top:4px}
 #map2d-panel .ry-headr{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end}
 #map2d-panel .ry-views{display:flex; border:1px solid var(--rt-line); border-radius:4px; overflow:hidden}
@@ -3343,11 +3336,10 @@ html[data-theme="dark"] #map2d-panel .ry-title{font-family:'Orbitron',sans-serif
 #map2d-panel .ry-view[aria-pressed="true"]{background:var(--rt-ac-soft); color:var(--rt-ac)}
 #map2d-panel .ry-exit{all:unset; cursor:pointer; font:700 11px var(--rt-mono); letter-spacing:.08em; color:var(--rt-ac); border:1px solid var(--rt-ac); border-radius:999px; padding:6px 11px; white-space:nowrap}
 #map2d-panel .ry-exit[hidden]{display:none}
-#map2d-panel :is(.ry-view,.ry-exit,.ry-yearpill,.ry-yy,.ry-playbtn,.ry-seg,.ry-step,.rt-chip):focus-visible{outline:2px solid var(--rt-focus); outline-offset:2px}
+#map2d-panel :is(.ry-view,.ry-exit,.ry-playbtn,.ry-seg,.ry-step,.rt-chip):focus-visible{outline:2px solid var(--rt-focus); outline-offset:2px}
 #map2d-panel .ry-progrow{display:flex; align-items:center; gap:12px; margin-top:12px}
 /* ---- the year selector (all years showing) ---- */
 #map2d-panel .ry-years{display:none}
-#map2d-panel .ry-yearlist{display:none!important}
 #map2d-panel .ry-yearpill{pointer-events:none; cursor:default}
 #map2d-panel .ry-panel.ry-all .ry-yearpill{display:none}
 #map2d-panel .ry-panel.ry-all .ry-progrow,#map2d-panel .ry-panel.ry-all .ry-ribbon{display:none}
@@ -3469,7 +3461,6 @@ html[data-theme="dark"] #cmaps-panel{
 #cmaps-panel .cm-sub:hover{stroke:var(--ink); stroke-width:1.4}
 #cmaps-panel .cm-inset rect{fill:none; stroke:var(--cm-subline); stroke-width:1; stroke-dasharray:3 3; vector-effect:non-scaling-stroke}
 #cmaps-panel .cm-inset text{font:600 10px/1 var(--mono,monospace); letter-spacing:.06em; text-anchor:middle; fill:var(--ink-dim); text-transform:uppercase; pointer-events:none}
-#cmaps-panel .cm-terrline{margin-top:6px}
 #cmaps-panel .cm-sub.dim{opacity:.55}
 #cmaps-panel .cm-sub.focus{fill:var(--cm-focus)!important; stroke:var(--cm-focus); opacity:1}
 html[data-theme="dark"] #cmaps-panel .cm-sub.focus{filter:drop-shadow(0 0 8px var(--cm-focus))}
@@ -4020,7 +4011,6 @@ html:is([data-motion="full"],[data-motion="calm"]) #season-panel.fx-in .ld-ink{a
 :root{
   --cp-paper:linear-gradient(175deg,#F6EDD5,#EADBB3); --cp-ink:#2E2114; --cp-ink-dim:rgba(58,42,24,.78); --cp-ink-faint:rgba(58,42,24,.5);
   --cp-red:#8C2E20; --cp-red-rgb:156,59,42; --cp-rule:rgba(62,104,112,.22); --cp-margin:rgba(170,62,48,.45); --cp-up:#3F7A45; --cp-dn:#B0402E;
-  --cp-tag:#F3E6C4; --cp-tag-edge:rgba(139,105,55,.45);
 }
 html.cp-lock{overflow:hidden}
 .cp-overlay{position:fixed; inset:0; z-index:200; display:none; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; touch-action:pan-y;   /* the tilted under-sheet pokes past the edges; it must not make the page swing sideways */
@@ -4097,12 +4087,6 @@ html.cp-lock{overflow:hidden}
 .cp-ink::after{content:""; position:absolute; inset:0; transform-origin:left; transform:scaleX(var(--h)); background:rgba(var(--cp-red-rgb),.55)}
 
 /* cities: luggage tags with a punched eyelet */
-.cp-tags{display:flex; flex-wrap:wrap; gap:8px 9px}
-.cp-tag{position:relative; display:inline-flex; align-items:baseline; gap:6px; padding:6px 11px 6px 22px; font:15px/1.1 var(--fell); color:var(--cp-ink);
-  background:radial-gradient(circle at 10px 50%, transparent 3px, var(--cp-tag-edge) 3.3px, transparent 4.2px), var(--cp-tag);
-  clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%); filter:drop-shadow(0 1px 1px rgba(58,40,18,.25))}
-.cp-tag b{font:700 16px/1 var(--hand); color:var(--cp-red)}
-.cp-tag.more{font-style:italic; color:var(--cp-ink-faint)}
 
 /* visits: the trip drill-down's rail */
 .cp-legs{display:flex; flex-direction:column}
@@ -4149,7 +4133,7 @@ html[data-theme="light"] .cp-tape{position:absolute; top:-12px; left:50%; width:
 /* ---- dark: a bridge dossier ---- */
 html[data-theme="dark"]{
   --cp-ink:#e6fbff; --cp-ink-dim:#9fb3d6; --cp-ink-faint:#58698c; --cp-red:#6ee7ff; --cp-red-rgb:110,231,255; --cp-rule:rgba(110,231,255,.12);
-  --cp-margin:rgba(110,231,255,.35); --cp-up:#7dffc8; --cp-dn:#ff6b81; --cp-tag:rgba(110,231,255,.07); --cp-tag-edge:rgba(110,231,255,.5)}
+  --cp-margin:rgba(110,231,255,.35); --cp-up:#7dffc8; --cp-dn:#ff6b81;}
 html[data-theme="dark"] .cp-overlay{background:rgba(3,6,14,.72)}
 html[data-theme="dark"] .cp-sheet{padding:30px 22px 22px; border-radius:16px; border:1px solid var(--b-line,rgba(110,231,255,.16));
   background:repeating-linear-gradient(0deg,rgba(110,231,255,.03) 0 1px,transparent 1px 3px),radial-gradient(120% 60% at 80% 0%,rgba(110,231,255,.10),transparent 60%),var(--b-glass-2,#070d1f);
@@ -4164,9 +4148,9 @@ html[data-theme="dark"] .cp-postmark{mix-blend-mode:normal; border-color:rgba(25
 html[data-theme="dark"] .cp-kick{font:600 11px/1 var(--b-mono); letter-spacing:.26em; color:var(--b-cyan,#6ee7ff)}
 html[data-theme="dark"] .cp-kick::before{content:"DOSSIER // "; color:var(--cp-ink-faint)}
 html[data-theme="dark"] .cp-name{font:800 clamp(24px,6.6vw,32px)/1.05 var(--b-disp); letter-spacing:.08em; text-transform:uppercase; text-shadow:0 0 8px rgba(110,231,255,.45),0 0 22px rgba(110,231,255,.2)}
-html[data-theme="dark"] :is(.cp-when,.cp-stat span,.cp-row > .cp-lab,.cp-tag,.cp-legs .trip-leg-n,.cp-legs .trip-leg-d,.cp-more,.cp-none,.cp-tile .kd){font-family:var(--b-ui); font-style:normal}
+html[data-theme="dark"] :is(.cp-when,.cp-stat span,.cp-row > .cp-lab,.cp-legs .trip-leg-n,.cp-legs .trip-leg-d,.cp-more,.cp-none,.cp-tile .kd){font-family:var(--b-ui); font-style:normal}
 html[data-theme="dark"] .cp-stats{border-top:1px solid rgba(110,231,255,.35)}
-html[data-theme="dark"] :is(.cp-stat b,.cp-v,.cp-nil,.cp-tag b,.cp-legs .trip-leg-c){font-family:var(--b-mono); font-weight:400}
+html[data-theme="dark"] :is(.cp-stat b,.cp-v,.cp-nil,.cp-legs .trip-leg-c){font-family:var(--b-mono); font-weight:400}
 html[data-theme="dark"] .cp-stat b{font-size:30px; text-shadow:0 0 10px rgba(110,231,255,.5)}
 html[data-theme="dark"] .cp-stat span{text-transform:uppercase; letter-spacing:.16em; font-size:11px; font-weight:600}
 html[data-theme="dark"] .cp-h{font:700 12px/1 var(--b-disp); letter-spacing:.24em; text-transform:uppercase; color:var(--cp-ink-dim)}
@@ -4176,7 +4160,6 @@ html[data-theme="dark"] .cp-yr{font:600 12px/1 var(--b-mono); letter-spacing:.14
 html[data-theme="dark"] .cp-v{font-size:19px}
 html[data-theme="dark"] .cp-cell.best::before{border-radius:6px; border-color:rgba(110,231,255,.7); box-shadow:0 0 10px rgba(110,231,255,.35); transform:none; width:60px; height:30px; margin:-15px 0 0 -30px}
 html[data-theme="dark"] .cp-ink{background:rgba(110,231,255,.1)} html[data-theme="dark"] .cp-ink::after{background:linear-gradient(90deg,#6ee7ff,#a78bfa)}
-html[data-theme="dark"] .cp-tag{clip-path:none; filter:none; border:1px solid rgba(110,231,255,.28); border-radius:3px; padding-left:11px; background:var(--cp-tag); font-size:14px}
 html[data-theme="dark"] .cp-tile{-webkit-mask:none; mask:none; filter:none; transform:none; background:rgba(110,231,255,.05); border:1px solid rgba(110,231,255,.25); border-radius:10px}
 html[data-theme="dark"] .cp-tile:hover{box-shadow:0 0 14px rgba(110,231,255,.3); transform:translateY(-2px)}
 html[data-theme="dark"] .cp-tile .nm{font:600 13px/1.1 var(--b-ui)} html[data-theme="dark"] .cp-tile.guide .kd{color:#7dffc8} html[data-theme="dark"] .cp-tile.photo .kd{color:#f4b740}
@@ -5598,12 +5581,12 @@ html[data-motion="full"] .br-grid .ring2,html[data-motion="calm"] .br-grid .ring
 :root[data-theme="dark"] #map2d-panel .ry-title,:root[data-theme="dark"] #map2d-panel .ry-seg-n,:root[data-theme="dark"] #map2d-panel .ry-place-n{font-family:var(--b-disp)!important; letter-spacing:.12em}
 :root[data-theme="dark"] #map2d-panel .ry-title{font-size:14px; color:var(--b-ice)}
 :root[data-theme="dark"] #map2d-panel .ry-place-n{font-size:15px; color:var(--b-cyan); text-shadow:0 0 10px rgba(var(--b-cyan-rgb),.5)}
-:root[data-theme="dark"] #map2d-panel .ry-yearpill,:root[data-theme="dark"] #map2d-panel .ry-yy[aria-current="true"]{color:#031422; background:linear-gradient(180deg,#bff4ff,var(--b-cyan)); border-color:transparent; border-radius:999px}
+:root[data-theme="dark"] #map2d-panel .ry-yearpill{color:#031422; background:linear-gradient(180deg,#bff4ff,var(--b-cyan)); border-color:transparent; border-radius:999px}
 /* the year in the Year Overview title is plain text in the title's own type, not a pill */
 #map2d-panel .ry-panel .ry-yearpill,:root[data-theme="dark"] #map2d-panel .ry-panel .ry-yearpill{background:none!important; border:0!important; box-shadow:none!important; border-radius:0!important; padding:0!important; margin:0!important; font:inherit!important; letter-spacing:inherit!important; color:inherit!important; text-shadow:inherit!important}
 /* the ribbon scrolls by drag, swipe, the arrows and the progress rail; the native bar (a dark slab on Windows) is hidden */
 #map2d-panel .ry-scroll{scrollbar-width:none} #map2d-panel .ry-scroll::-webkit-scrollbar{display:none}
-:root[data-theme="dark"] #map2d-panel .ry-yy,:root[data-theme="dark"] #map2d-panel .ry-view,:root[data-theme="dark"] #map2d-panel .ry-exit{border-radius:999px}
+:root[data-theme="dark"] #map2d-panel .ry-view,:root[data-theme="dark"] #map2d-panel .ry-exit{border-radius:999px}
 :root[data-theme="dark"] #map2d-panel .ry-playbtn{border-radius:50%; background:rgba(var(--b-cyan-rgb),.08); border:1px solid rgba(var(--b-cyan-rgb),.5); color:var(--b-cyan)}
 :root[data-theme="dark"] #map2d-panel .ry-playbtn[aria-pressed="true"]{background:rgba(var(--b-cyan-rgb),.25); box-shadow:0 0 14px rgba(var(--b-cyan-rgb),.5)}
 :root[data-theme="dark"] #map2d-panel .ry-prog-fill{background:linear-gradient(90deg,var(--b-deep),var(--b-cyan))!important; box-shadow:0 0 8px rgba(var(--b-cyan-rgb),.6)}
@@ -6041,7 +6024,7 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
         <div class="ry-panel" id="ryPanel">
           <div class="ry-head">
             <div>
-              <div class="ry-title"><button type="button" class="ry-yearpill" id="ryYearBtn" aria-expanded="false" aria-label="Change year"></button><span class="ry-yearlist" id="ryYearList" role="listbox" aria-label="Year"></span><span>Year Overview</span></div>
+              <div class="ry-title"><button type="button" class="ry-yearpill" id="ryYearBtn" aria-expanded="false" aria-label="Change year"></button><span>Year Overview</span></div>
               <div class="ry-sum" id="rySum"></div>
             </div>
             <div class="ry-headr"><div class="ry-views" role="group" aria-label="Map center"><button type="button" class="ry-view ry-ctr" data-c="pacific" aria-pressed="false">Pacific</button><button type="button" class="ry-view ry-ctr" data-c="atlantic" aria-pressed="true">Atlantic</button></div><button type="button" class="ry-exit" id="ryExit" hidden>All routes</button></div>
@@ -11433,8 +11416,6 @@ function seasonalityMatrix(){
      trip we fall back to the trip start. Only Germany hits that last branch — it has no recorded
      dates and 0 counted days.
    - States: USSTAYS carries explicit start/end dates, so those are exact. */
-const _sd=x=>new Date(x+'T00:00:00');
-const _sadd=(d,n)=>{const x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x;};
 
 /* Authoritative per-country day counts come from DATA/SNAPSHOT, not TRIPS.cs.
    cs is stale in five places: the Excel log routes Bollendorf to Luxembourg (so cs splits
@@ -12270,8 +12251,15 @@ function dna2Runs(a,b,which){ const C=dnaDisp(), S=DAYS_STATE, out=[];
 /* Which flag pins a stretch abroad gets: one per country (its longest run), the countries with the most days in that
    stretch first, so a layover that opens and closes a trip (Ethiopia around South Africa, Portugal around France)
    gives way to the place the trip was for. Returns the chosen runs, best first; callers drop the ones that collide. */
+/* the pick of a cruise of one-day ports, where days alone can't choose */
+const DNA2_PIN_FAVOR=['\u{1F1E8}\u{1F1F4}'];   // Colombia: the first landing in South America
 function dna2PinRuns(runs){ const groups=[]; runs.forEach(r=>{ const g=groups[groups.length-1]; if(g&&r.a===g.end+1) { g.runs.push(r); g.end=r.b; } else groups.push({runs:[r], end:r.b}); });
-  const out=[]; groups.forEach(g=>{ const tot={}, best={}; g.runs.forEach(r=>{ const d=r.b-r.a+1; tot[r.key]=(tot[r.key]||0)+d; if(!best[r.key]||d>best[r.key].b-best[r.key].a+1) best[r.key]=r; });
+  /* days per country over the whole stretch abroad, even the part in the next year (the UAE trip over New Year
+     outweighs its one-day Zurich layover in December) */
+  const C=dnaDisp(), ab=i=>C[i]!==undefined&&C[i]!==HOME_FLAG;
+  const out=[]; groups.forEach(g=>{ const tot={}, best={}; let i0=g.runs[0].a, i1=g.end; while(i0>0&&ab(i0-1)) i0--; while(i1+1<C.length&&ab(i1+1)) i1++;
+    for(let i=i0;i<=i1;i++) tot[C[i]]=(tot[C[i]]||0)+1; DNA2_PIN_FAVOR.forEach(f=>{ if(tot[f]) tot[f]+=.5; });
+    g.runs.forEach(r=>{ const d=r.b-r.a+1; if(!best[r.key]||d>best[r.key].b-best[r.key].a+1) best[r.key]=r; });
     Object.keys(best).sort((x,y)=>tot[y]-tot[x]).forEach((k,i)=>out.push({r:best[k], pri:tot[k], rank:i})); });
   return out.sort((p,q)=>p.rank-q.rank||q.pri-p.pri).map(x=>x.r); }
 function dna2Lum(c){ const m=/^#?([\da-f]{6})$/i.exec(String(c).trim()); if(!m) return .5; const n=parseInt(m[1],16); const f=v=>{v/=255; return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}; return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255); }
@@ -12394,6 +12382,11 @@ function dna2Paint(ctx,w,h,view){
     dial(r0*.72,Sz*.43,Sz*.462,m=>-Math.PI/2+2*Math.PI*m/12);
     if(sel) spans.forEach(sp=>{ SY.forEach(k=>{ const a=Math.max(sp.a,YS[k]), b=Math.min(sp.b,YS[k+1]-1); if(a<=b&&onDay.has(a)) trace(a,b,Pf,Rr,bh,g,ext,curOf(sp)); }); });
     SY.forEach((k,j)=>txt(String(YEARS[k]).slice(2),cx-7,cy-(r0+j*rw+rw*.5),{align:'right',font:'700 11px '+P.mono,color:P.ink,halo:true}));
+    /* two or three turns: the outer turn carries flag pins like a single year does, appearing as it is drawn in.
+       From four turns up the rings are too tight for them, so they're left off. */
+    if(!sel&&SY.length<=3){ const ko=SY[SY.length-1], a0=YS[ko], b0=Math.min(YS[ko+1], drawn.length?drawn[drawn.length-1]+1:a0), placed=[];
+      if(b0>a0) dna2PinRuns(dna2Runs(a0,b0,'c').filter(r=>r.tiny)).forEach(r=>{ const q=(r.a+r.b+1)/2, ph=Pf(q); if(placed.some(x=>Math.abs(x-ph)<.13)) return; placed.push(ph);
+        const rr=Rr(q)+bh+ext+Math.max(14,rw*.32); txt(r.key,cx+Math.cos(ph)*rr,cy+Math.sin(ph)*rr,{font:Math.round(Math.max(13,Math.min(15,rw*.3)))+'px '+P.emoji}); }); }
     const big=sel?spans.reduce((s2,p)=>{ let n2=0; SY.forEach(k=>{ const a=Math.max(p.a,YS[k]), b=Math.min(p.b,YS[k+1]-1); if(a<=b) n2+=b-a+1; }); return s2+n2; },0):idx.filter(i=>C[i]!==HOME_FLAG).length;
     if(sel) selMark(big,r0*.9); else { txt(String(big),cx,cy-6,{font:'700 '+Math.round(r0*.46)+'px '+P.display,color:P.ink}); txt('DAYS ABROAD',cx,cy+r0*.36,{font:'700 9px '+P.mono,color:P.faint}); }
     if(DNA2.hover!=null&&onDay.has(DNA2.hover)){ const i=DNA2.hover, ph=Pf(i+.5), r=Rr(i); ctx.strokeStyle=P.hot; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(cx+Math.cos(ph)*r,cy+Math.sin(ph)*r,bh+3,0,7); ctx.stroke(); }
@@ -15189,8 +15182,6 @@ function yoSummary(){ const rows=Y.rows, cs=new Set(), ss=new Set(), cities=new 
   if(typeof abroadOf==='function') ab=Math.round(abroadOf(YRS.indexOf(Y.year)));   // the same count of days abroad as every other panel
   $('rySum').textContent=`${cs.size} countr${cs.size===1?'y':'ies'} · ${ss.size} states · ${cities.size} cities · ${ab} days abroad`; }
 function yoBuild(){ Y.rows=D.rows[Y.year]||[]; Y.n=yoDaysIn(Y.year);
-  $('ryYearList').innerHTML=YRS.map(y=>`<button type="button" class="ry-yy" data-y="${y}" aria-current="${y===Y.year}">${y}</button>`).join('');
-  $('ryYearList').querySelectorAll('.ry-yy').forEach(b=>b.onclick=()=>{ $('ryYearList').classList.remove('open'); $('ryYearBtn').setAttribute('aria-expanded','false'); yoSetYear(+b.dataset.y,0); });
   syncHead();
   /* The playhead sits a quarter of the way in (half on wide screens is too much empty strip on a phone):
      a short lead-in before Jan 1, and a long lead-out so Dec 31 can still reach the playhead. */
@@ -15575,7 +15566,6 @@ readPal(); buildTabs(); (typeof pageWork==='function')?pageWork(['3'],function c
 (function(){
 'use strict';
 const root=document.documentElement;
-const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const level=()=>root.dataset.motion||'full';
 /* The device's reduced-motion setting picks the starting level (off); tapping ✨ is an explicit
    choice and wins over it, so someone who wants the motion can have it. */
