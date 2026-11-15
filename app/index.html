@@ -1350,13 +1350,19 @@ html[data-theme="dark"] #pie-legend::-webkit-scrollbar{width:4px} html[data-them
 .dna2-yl{font-weight:400; letter-spacing:.02em; text-transform:none; color:var(--ink-faint)}
 .dna2-where{margin-top:10px; position:relative}
 /* the country-profile stamp: a tiny perforated stamp of the flag, pinned to the right of the header */
-.dna2-cp{all:unset; box-sizing:border-box; position:absolute; top:-7px; right:2px; width:38px; height:38px; display:grid; place-items:center; cursor:pointer;
+.cp-mini{all:unset; box-sizing:border-box; position:relative; flex:none; width:38px; height:38px; display:grid; place-items:center; cursor:pointer;
   background:#FBF3DC; border:1.5px dashed rgba(90,66,30,.5); outline:3px solid #FBF3DC; border-radius:2px; transform:rotate(4deg);
   box-shadow:0 0 0 4px rgba(90,66,30,.18), 0 5px 9px -3px rgba(58,40,18,.5); transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
-.dna2-cp .fl{font:20px/1 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
-.dna2-cp:hover{transform:rotate(-2deg) scale(1.08)}
-.dna2-cp:focus-visible{border-color:var(--hot); border-style:solid}
-html[data-theme="dark"] .dna2-cp{background:rgba(7,10,20,.9); outline-color:rgba(7,10,20,.9); border-color:rgba(110,231,255,.6); box-shadow:0 0 0 4px rgba(110,231,255,.18), 0 0 14px -3px rgba(110,231,255,.55)}
+.dna2-cp{position:absolute; top:-7px; right:2px}
+/* the same stamp, stuck on a map frame's lower right corner or under the stacked bars */
+.cp-mini-row{display:flex; justify-content:flex-end; padding-right:4px; pointer-events:none} .cp-mini-row .cp-mini{pointer-events:auto}
+.cp-mini-row[hidden]{display:none}
+#cmaps-panel .cp-mini-row{position:relative; z-index:5; margin:-20px -6px 0 0; height:0; overflow:visible}
+#city-panel .cp-mini-row{margin-top:12px}
+.cp-mini .fl{font:20px/1 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
+.cp-mini:hover{transform:rotate(-2deg) scale(1.08)}
+.cp-mini:focus-visible{border-color:var(--hot); border-style:solid}
+html[data-theme="dark"] .cp-mini{background:rgba(7,10,20,.9); outline-color:rgba(7,10,20,.9); border-color:rgba(110,231,255,.6); box-shadow:0 0 0 4px rgba(110,231,255,.18), 0 0 14px -3px rgba(110,231,255,.55)}
 .dna2-where > summary{padding-right:48px}
 .dna2-where .viz-detail{border-top:0; margin-top:4px; padding-top:0}
 .dna2-wsum{font-weight:400; letter-spacing:.02em; text-transform:none; color:var(--ink)}
@@ -6034,6 +6040,7 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
     <div class="last-visited" id="city-last-visited" style="display:none"></div>
     <div class="sub sub-sep" id="city-stack-sub">By year · every visited city stacked · click above to trace</div>
     <div class="stack-wrap" id="city-stack"></div>
+    <div class="cp-mini-row" id="city-cp" hidden></div>
   </div>
 
     <div class="panel" id="season-panel" data-pg="2" data-m="6" data-d="7">
@@ -6153,6 +6160,7 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
           <div class="cm-legend"><div class="cm-legbar" id="cmLegBar"></div><div class="cm-leglab"><span>fewer days</span><span id="cmLegMax">more</span></div></div>
           <div class="cm-card" id="cmCard" hidden></div>
         </div>
+        <div class="cp-mini-row" id="cm-cp"></div>
       </div>
       <div class="cm-stamps" id="cmStamps">
         <div class="cm-book" data-k="us"><div class="stamp-grid" id="statestamps-grid"></div></div>
@@ -7306,6 +7314,17 @@ function countryProfileHTML(P){
     + sec('Guides & photos', tiles ? '<div class="cp-tiles">'+tiles+'</div>' : '')
     + (jumps ? '<nav class="cp-jumps" aria-label="Open elsewhere in the atlas">'+jumps+'</nav>' : '')
     + '</article></div>';
+}
+/* A small flag stamp that opens a country's profile. Lives in `host` (created once, then updated);
+   hidden when there's no country or no profile for it. Used by the DNA spiral, Time by City and Country Maps. */
+function cpMini(host, flag, name, extra){
+  if(!host) return null; let b=host.querySelector(':scope > .cp-mini');
+  const ok = !!flag && !!countryProfileData(flag);
+  if(!ok){ if(b) b.hidden=true; return b; }
+  if(!b){ b=document.createElement('button'); b.type='button'; b.className='cp-mini'+(extra?' '+extra:''); host.appendChild(b);
+    b.onclick=e=>{ e.preventDefault(); e.stopPropagation(); openCountryProfile(b.dataset.flag, b); }; }
+  b.dataset.flag=flag; b.innerHTML=`<span class="fl">${flag}</span>`;
+  b.title=`Open the ${name||'country'} profile`; b.setAttribute('aria-label',b.title); b.hidden=false; return b;
 }
 function openCountryProfile(flag, fromEl){
   const P=countryProfileData(flag); if(!P) return;
@@ -10643,7 +10662,11 @@ function selectCityNation(kind, key){
   renderCityNationFilter();
   updateCityPie();
   updateCityStack();
+  cityCpSync();
 }
+function cityCpSync(){ const row=document.getElementById('city-cp'); if(!row) return;
+  const f = CITY_NATION && CITY_NATION.kind==='country' ? CITY_NATION.key : null;
+  const b=cpMini(row, f, f?(FLAGNAME[f]||(f==='\u{1F1FA}\u{1F1F8}'?'United States':'')):''); row.hidden=!(b&&!b.hidden); }
 /* One stamp per country, built by the SAME function the passport wall uses, so
    the two are identical down to the tilt, the cancel mark and the arrival
    month. The numbers on the stamp are therefore the wall's numbers — country
@@ -12375,14 +12398,7 @@ function dna2Where(){
   const icon=sel.kind==='c'?sel.key:stateGlyph(sel.key,STATEMOJI[sel.key]);
   hd.innerHTML=`Where you were${SY.length<YEARS.length?' in '+dna2RangeLabel(SY):''} <span class="dna2-wsum"><span class="fl">${icon}</span> ${sel.name} · ${days}d · ${sp.length} stretch${sp.length===1?'':'es'}</span>`;
   /* a selected country gets a small stamp on the right that opens its country profile */
-  let cpb=wrap.querySelector('.dna2-cp');
-  const hasProfile = sel.kind==='c' && typeof countryProfileData==='function' && !!countryProfileData(sel.key);
-  if(hasProfile){
-    if(!cpb){ cpb=document.createElement('button'); cpb.type='button'; cpb.className='dna2-cp'; wrap.appendChild(cpb);
-      cpb.onclick=e=>{ e.preventDefault(); e.stopPropagation(); openCountryProfile(cpb.dataset.flag, cpb); }; }
-    cpb.dataset.flag=sel.key; cpb.innerHTML=`<span class="fl">${sel.key}</span>`;
-    cpb.title=`Open the ${sel.name} country profile`; cpb.setAttribute('aria-label',cpb.title); cpb.hidden=false;
-  } else if(cpb) cpb.hidden=true;
+  cpMini(wrap, sel.kind==='c'?sel.key:null, sel.name, 'dna2-cp');
   let h='';
   YEARS.forEach((y,yi)=>{ const ss=sp.filter(p=>dna2YearOf(p.a,YS)===yi); if(!ss.length) return;
     h+=`<div class="dna2-yh">${y}</div><div class="vd-rows">`+ss.map(p=>{ const a=dayDate(p.a), b=dayDate(p.b), lab=p.a===p.b?fmtShort(a):`${fmtShort(a)} – ${fmtShort(b)}`, on=DNA2.span&&DNA2.span.a===p.a;
@@ -12466,7 +12482,7 @@ function updateSeasonality(){
   }
 }
 
-function updateCityGroup(){ renderCityNationFilter(); updateCityPie(); updateCityStack(); }
+function updateCityGroup(){ renderCityNationFilter(); updateCityPie(); updateCityStack(); try{ cityCpSync(); }catch(e){} }
 /* page-aware scheduler for the heavier renders */
 var PAGE_OWED=new Map();   // fn -> pages it shows on
 function atlasPage(){ const m=document.body.className.match(/\bpg-(\d)\b/); return m?m[1]:'1'; }
@@ -15233,6 +15249,7 @@ const zoom=d3.zoom().scaleExtent([1,24]).translateExtent([[-120,-120],[W+120,H+1
 svg.call(zoom).on('dblclick.zoom',null).on('click',()=>setFocus(null));
 function fitRect(b,ms,maxK){ const [[x0,y0],[x1,y1]]=b; const k=Math.max(1,Math.min(maxK||12,.55/Math.max((x1-x0)/W,(y1-y0)/H))); svg.transition().duration(ms).ease(d3.easeCubicInOut).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2)); }
 function draw(anim){ const N=nation(); U=units(N);
+  try{ cpMini($('cm-cp'), N.flag, N.name); }catch(e){}
   const isUS=N.k==='us', main=(grouped(N)?N.grouped:N.raw).filter(x=>!x.terr);
   proj=N.proj(); proj.fitExtent([[20,N.padTop||20],[W-20,isUS?H-92:H-20]],{type:'FeatureCollection',features:main.map(x=>x.f)}); gp=d3.geoPath(proj);
   /* territories: one framed inset each, in a row under Alaska and Hawaii, every shape fitted to its own box */
