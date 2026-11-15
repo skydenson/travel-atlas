@@ -1857,6 +1857,9 @@ html[data-theme="dark"] #state-pie-legend::-webkit-scrollbar{width:4px} html[dat
   padding:10px 0 16px; scroll-padding:0 4px; margin-bottom:2px;
   scrollbar-width:none}
 .city-nation-filter::-webkit-scrollbar{display:none}
+/* phones, dark: the rail runs out to the card's edges and its stamps are a little larger, so it reads as a slider rather than three cropped tiles */
+@media (max-width:600px){ html[data-theme="dark"] #city-panel .city-nation-filter{margin-left:-14px; margin-right:-14px; padding-left:14px; padding-right:14px; scroll-padding:0 14px}
+  html[data-theme="dark"] #city-panel .city-nation-filter .stamp-item{flex:0 0 40%} }
 /* A stamp is ~95px across on a phone wall and ~215px on desktop; anything much
    under that collapses its own container-query internals and reads as a chip.
    These sit at the phone size on any viewport, which keeps a scannable number
@@ -16715,8 +16718,9 @@ function stardate(){
   const now=new Date(), ty=(typeof TLY_YEAR!=='undefined' && TLY_YEAR!=='all') ? TLY_YEAR : now.getFullYear()-1;
   const dim=new Date(ty, now.getMonth()+1, 0).getDate(), t=new Date(ty, now.getMonth(), Math.min(now.getDate(), dim));
   const doy=Math.round((t-new Date(ty,0,1))/864e5)+1;
-  const el=document.createElement('div'); el.className='br-sd'; el.setAttribute('aria-label','Stardate '+ty+' day '+doy);
-  el.innerHTML='<span class="cap">STARDATE</span><span class="digits">'+ty+'.'+String(doy).padStart(3,'0')+'</span>';
+  const p2=n=>String(n).padStart(2,'0'), ds=ty+'.'+p2(t.getMonth()+1)+'.'+p2(t.getDate());   // year.month.day
+  const el=document.createElement('div'); el.className='br-sd'; el.setAttribute('aria-label','Date '+ds);
+  el.innerHTML='<span class="cap">DATE</span><span class="digits">'+ds+'</span>';
   host.insertBefore(el, host.firstChild);
 }
 if(typeof updateLastYear==='function'){ const o=updateLastYear; window.updateLastYear=updateLastYear=function(){ const r=o.apply(this,arguments); try{ stardate(); }catch(e){ console.warn(e); } return r; }; }
