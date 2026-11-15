@@ -15568,10 +15568,12 @@ function draw(anim){ const N=nation(); U=units(N);
   if(anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ zg.style('opacity',0).style('transform-origin','480px 280px').style('transform','scale(.94)'); zg.transition('in').duration(520).ease(d3.easeCubicOut).style('opacity',1).style('transform','scale(1)')
     .on('end interrupt',()=>zg.style('transform',null).style('transform-origin',null).style('opacity',null)); }   // a CSS transform would override the zoom's transform attribute, so it is cleared once the fade is done
   paint(); drawCities(); hud(); buildDetail(); showBook(); }
-function paint(){ const mx=Math.max(1,...Object.values(U).map(val)), sc=scale(mx);
+/* the USA saturates at a full year: 365 days in a state is already the deepest ink */
+const capOf=(N,m)=>N&&N.k==='us'?Math.min(m,365):m;
+function paint(){ const raw=Math.max(1,...Object.values(U).map(val)), mx=capOf(nation(),raw), sc=scale(mx);
   d3.select('#cmSubs').selectAll('path.cm-sub').style('fill',u=>{ const v=val(u); return v>0?sc(v):null; })
     .classed('focus',u=>u.name===S.focus).classed('dim',u=>!!S.focus&&u.name!==S.focus);
-  $('cmLegBar').style.background=`linear-gradient(90deg,${[.22,.48,.74,1].map(t=>d3.interpolateRgbBasis(PAL.seq)(t)).join(',')})`; $('cmLegMax').textContent=mx+' d'; }
+  $('cmLegBar').style.background=`linear-gradient(90deg,${[.22,.48,.74,1].map(t=>d3.interpolateRgbBasis(PAL.seq)(t)).join(',')})`; $('cmLegMax').textContent=mx+(raw>mx?'+':'')+' d'; }
 function drawCities(){ const N=nation(), k=S.k, y=year();
   if(typeof proj!=='function') return;   // the book has not opened a country yet
   const pts=Object.entries(N.city).filter(([n,m])=>m.ll&&(y==='all'?m.c.total>0:(m.c.days[y]||0)>0)).map(([n,m])=>({n,p:proj([m.ll[1],m.ll[0]]),d:y==='all'?m.c.total:m.c.days[y]})).filter(x=>x.p);
@@ -15610,7 +15612,7 @@ window.atlasCountryMap={ has:f=>NATIONS.some(N=>N.flag===f),
     const fc=coreFC(all.map(u=>u.x.f)), WW=960;
     const pj=N.proj(); pj.fitExtent([[20,20],[WW-20,4000]],fc); const g=d3.geoPath(pj), bb=g.bounds(fc);
     const pad=20, x0=bb[0][0]-pad, y0=bb[0][1]-pad, w=bb[1][0]-bb[0][0]+pad*2, h=bb[1][1]-bb[0][1]+pad*2;
-    const mx=Math.max(1,...all.map(u=>u.total)), sc=scale(mx);
+    const mx=capOf(N,Math.max(1,...all.map(u=>u.total))), sc=scale(mx);
     const subs=all.map(u=>`<path d="${g(u.x.f)||''}" fill="${u.visited?sc(u.total):v('--cm-land0')}" stroke="${v('--cm-subline')}" stroke-width="1"><title>${u.name}${u.visited?' · '+u.total+' days':''}</title></path>`).join('');
     const lakes=(N.k==='ca'||N.k==='us')&&window.LAKES_GEO?`<path d="${g(window.LAKES_GEO)||''}" fill="${v('--cm-ocean')}" stroke="${v('--cm-subline')}" stroke-width=".8"/>`:'';
     const outline=`<path d="${g(N.outline)||''}" fill="none" stroke="${v('--cm-landline')}" stroke-width="1.6"/>`;
