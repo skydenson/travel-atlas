@@ -1685,7 +1685,19 @@ html[data-theme="dark"] .gc-t b{font-family:'Orbitron',sans-serif; font-size:26p
 .rtb-legend .row{display:flex; align-items:center; gap:6px; font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-dim)}
 .rtb-legend .sw{width:9px; height:9px; border-radius:3px; display:inline-block; flex:none}
 .rtb-legend .pct{color:var(--ink-faint)}
-.yoy-wrap{margin-top:8px; overflow-x:auto}
+.yoy-wrap{margin-top:8px; overflow-x:auto; scrollbar-width:none} .yoy-wrap::-webkit-scrollbar{display:none}
+.yoy-fp{margin-top:16px; border:1px solid var(--b-line, var(--panel-line)); border-radius:10px; background:rgba(4,8,23,.45); overflow:hidden}
+.yoy-fp-btn{all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; gap:10px; width:100%; padding:11px 14px; font:600 12px/1 var(--b-ui, monospace); letter-spacing:.16em; text-transform:uppercase; color:var(--b-dim, var(--ink-dim))}
+.yoy-fp-btn b{font:700 15px/1 var(--b-mono, monospace); color:var(--b-cyan, var(--hot)); letter-spacing:0}
+.yoy-fp-btn .yoy-caret{margin-left:auto; transition:transform .25s} .yoy-fp.open .yoy-fp-btn .yoy-caret{transform:rotate(90deg)}
+.yoy-fp-btn:focus-visible{outline:2px solid var(--b-cyan, var(--hot)); outline-offset:-2px}
+.yoy-fp-in{display:none; grid-template-columns:repeat(var(--n),minmax(0,1fr)); padding:4px 10px 14px; border-top:1px solid var(--b-line, var(--panel-line))}
+.yoy-fp.open .yoy-fp-in{display:grid}
+.yoy-fp-col{display:flex; flex-direction:column; align-items:center; gap:8px; padding:8px 2px 0; border-right:1px solid rgba(110,231,255,.12)} .yoy-fp-col:last-child{border-right:0}
+.yoy-fp-y{font:700 12px/1 var(--b-disp, monospace); letter-spacing:.1em; color:var(--b-ice, var(--ink)); padding-bottom:7px; border-bottom:1px solid rgba(110,231,255,.3); align-self:stretch; text-align:center}
+.yoy-fp-f{display:grid; grid-template-columns:repeat(3,auto); justify-content:center; gap:4px 3px}
+.yoy-fp-f .yoy-flag{font-size:18px; line-height:1.1}
+@media (max-width:600px){ .yoy-fp-in{padding:2px 4px 12px} .yoy-fp-f{grid-template-columns:repeat(2,auto)} .yoy-fp-f .yoy-flag{font-size:16px} .yoy-fp-y{font-size:10.5px; letter-spacing:.04em} }
 /* phones: labels wrap in a pinned column so the years start on screen and slide under it */
 @media (max-width:600px){
   .yoy-wrap{--yoy-lab:112px; overscroll-behavior-x:contain}
@@ -3692,7 +3704,7 @@ html[data-theme="dark"] #voyage-panel .vg-scope button[aria-pressed="true"]{back
 #voyage-panel .col .bar{width:100%; height:var(--h); border-radius:7px; background:var(--bar); transform-origin:bottom; transition:filter .2s}
 /* trips still ahead: paper gets a soft hatch over the ink, glass a cooler, dimmer violet fill */
 #voyage-panel .col.plan .bar{background:repeating-linear-gradient(135deg, rgba(244,234,210,.38) 0 3px, transparent 3px 7px), var(--bar)}
-html[data-theme="dark"] #voyage-panel .col.plan .bar{background:linear-gradient(180deg,#c9d6ec,#7f95b8 40%,#4a5f82)!important; opacity:.75; box-shadow:0 0 8px rgba(160,185,225,.22)!important}
+html[data-theme="dark"] #voyage-panel .col.plan .bar{background:linear-gradient(180deg,#4f6a92,#34496c 45%,#223452)!important; opacity:.9; box-shadow:none!important}
 #voyage-panel .col.max .bar{background:var(--bar-max)}
 #voyage-panel .col:hover .bar{filter:brightness(1.12)}
 #voyage-panel .col .f{font:18px/1 var(--emoji); margin-top:2px}
@@ -9106,12 +9118,16 @@ function updateYearCompare(){
   /* the flags of that year's countries, most days first. Folded by default: the arrow by the row title opens it */
   const flagsFor = i => DATA.countries.filter(c=>(c.days[i]||0)>0).sort((a,b)=>(b.days[i]||0)-(a.days[i]||0))
     .map(c=>'<span class="yoy-flag" title="'+c.name+'">'+c.flag+'</span>').join('');
-  const fOpen = !!window.YOY_FLAGS_OPEN;
   html += buildRow('New Countries Visited', YEARS.map((y,i)=>newCountriesFor(i)));
-  html += '<div class="yoy-trow yoy-flagrow'+(fOpen?' open':'')+'"><button type="button" class="yoy-tlabel yoy-ftoggle" aria-expanded="'+fOpen+'">Flags <span class="yoy-caret">▸</span></button>'+YEARS.map((y,i)=>'<div class="yoy-tval yoy-flags">'+(flagsFor(i)||'<span class="yoy-none">·</span>')+'</div>').join('')+'</div>';
   html += '</div>';
   wrap.innerHTML = html;
-  const ft=wrap.querySelector('.yoy-ftoggle'); if(ft) ft.onclick=()=>{ window.YOY_FLAGS_OPEN=!window.YOY_FLAGS_OPEN; const r=ft.parentElement; r.classList.toggle('open',window.YOY_FLAGS_OPEN); ft.setAttribute('aria-expanded',window.YOY_FLAGS_OPEN); };
+  /* the flags sit in their own panel under the table: one column per year that had any, folded by default */
+  let fp=document.getElementById('yoy-flagpanel'); if(!fp){ fp=document.createElement('div'); fp.id='yoy-flagpanel'; fp.className='yoy-fp'; wrap.after(fp); }
+  const FY=YEARS.map((y,i)=>i).filter(i=>DATA.countries.some(c=>(c.days[i]||0)>0)), fOpen=!!window.YOY_FLAGS_OPEN;
+  fp.classList.toggle('open',fOpen);
+  fp.innerHTML='<button type="button" class="yoy-fp-btn" aria-expanded="'+fOpen+'"><span>Flags collected</span><b>'+DATA.countries.filter(c=>(c.total||0)>0&&c.flag).length+'</b><span class="yoy-caret">▸</span></button>'
+    +'<div class="yoy-fp-in" style="--n:'+FY.length+'">'+FY.map(i=>'<div class="yoy-fp-col"><span class="yoy-fp-y">'+YEARS[i]+'</span><span class="yoy-fp-f">'+flagsFor(i)+'</span></div>').join('')+'</div>';
+  fp.querySelector('.yoy-fp-btn').onclick=()=>{ window.YOY_FLAGS_OPEN=!window.YOY_FLAGS_OPEN; fp.classList.toggle('open',window.YOY_FLAGS_OPEN); fp.querySelector('.yoy-fp-btn').setAttribute('aria-expanded',window.YOY_FLAGS_OPEN); };;
   // Skip the header row (index 0) so only the stat rows cascade in.
   staggerIn(wrap, '.yoy-trow', pieShouldSweep('yoy'), 'anim-rise');
 }
