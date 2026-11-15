@@ -8053,7 +8053,9 @@ const GALLERY_TREE = {
     {key:'asia',    name:'Asia',    emoji:'\ud83c\udf0f', region:'Asia',          folders:[
       {key:'uae', name:'UAE', emoji:'\ud83c\udde6\ud83c\uddea', bg:'\ud83c\udf03', sides:['\ud83c\udfdc\ufe0f','\ud83d\udc2b'], region:'Middle East', cities:[
         {name:'Dubai', emoji:'\ud83c\udf03', flag:'\ud83c\udde6\ud83c\uddea', sides:['\ud83d\udc2b','\ud83c\udfdc\ufe0f'], region:'Middle East',
-         url:'https://drive.google.com/drive/folders/1-3FhDvK0V3_R_e1ZpFazTD-InGzuWQXh'}
+         url:'https://drive.google.com/drive/folders/1-3FhDvK0V3_R_e1ZpFazTD-InGzuWQXh'},
+        {name:'UAE', keys:['Abu Dhabi','Ras Al Khaimah'], emoji:'🕌', flag:'🇦🇪', sides:['🏜️','🦅'], region:'Middle East',
+         url:'https://drive.google.com/drive/folders/1vC9uKjwhYpc1E9iOQfmKNmPmTFPjtTQv'}
       ]},
       {key:'australia', name:'Australia', emoji:'\ud83c\udde6\ud83c\uddfa', bg:'\ud83c\udfc4', sides:['\ud83e\udd98','\ud83d\udc28'], region:'Oceania', cities:[
         {name:'Sydney', emoji:'\u26f5', flag:'\ud83c\udde6\ud83c\uddfa', sides:['\ud83d\udc28','\ud83c\udfad'], region:'Oceania',
@@ -8133,6 +8135,8 @@ const GALLERY_TREE = {
        url:'https://drive.google.com/drive/folders/1PS9-BuLXZ-FiTCMFknPaSIIM2TsNdlrp'},
       {name:'Paris', emoji:'\ud83d\uddfc', flag:'\ud83c\uddeb\ud83c\uddf7', sides:['\ud83e\udd50','\ud83c\udfa8'], region:'Europe',
        url:'https://drive.google.com/drive/folders/1hB-S3s0QqvVjPVUD-RQSGSo-nzB7aEc0'},
+      {name:'Lisbon', emoji:'🚋', flag:'🇵🇹', sides:['🐟','🌅'], region:'Europe',
+       url:'https://drive.google.com/drive/folders/1_cNe13jpwigqlhPyFPKiqFfO1-BGfmmP'},
       {name:'Porto', emoji:'\u26f5', flag:'\ud83c\uddf5\ud83c\uddf9', sides:['\ud83d\udc13','\ud83c\udf0a'], region:'Europe',
        url:'https://drive.google.com/drive/folders/1MjoKES3rAVsQYlj7OPI6zqqCwN6yeqxc'},
       {name:'Switzerland', keys:['Bern','Zurich'], emoji:'\u26f7\ufe0f', flag:'\ud83c\udde8\ud83c\udded', sides:['\ud83e\uddc0','\u231a'], region:'Europe',
@@ -8162,7 +8166,16 @@ const GALLERY_TREE = {
       {name:'San Francisco', emoji:'\ud83c\udf09', flag:'\ud83c\uddfa\ud83c\uddf8', sides:['\ud83d\ude81','\ud83e\uddd1\u200d\ud83d\udcbb'], region:'North America',
        url:'https://drive.google.com/drive/folders/1JW_yvkVDux6Qf5NT56WL7AI9J_h_FTOp'},
       {name:'Toronto', emoji:'\ud83c\udf41', flag:'\ud83c\udde8\ud83c\udde6', sides:['\ud83e\uddab','\ud83c\udfd9\ufe0f'], region:'North America',
-       url:'https://drive.google.com/drive/folders/1ziWpruMlBGU9-WJ5Aesr3EwExYvoMOAI'}
+       url:'https://drive.google.com/drive/folders/1ziWpruMlBGU9-WJ5Aesr3EwExYvoMOAI'},
+      // Five ports in five countries, so it files by its own wave rather than a flag and stays out of the Country view.
+      {name:'Winter Cruise', keys:['Aruba','Cartagena','Colon','Puerto Limon','Grand Cayman'], emoji:'🛳️', flag:'🌊', sides:['🏝️','⚓'], region:'North America',
+       url:'https://drive.google.com/drive/folders/1yLYKnf5a4LcqpBrh2puDYtfz1Cs8SjXs'}
+    ]},
+    {key:'africa',  name:'Africa',  emoji:'🦒', region:'Africa',        cities:[
+      {name:'Addis Ababa', emoji:'🦁', flag:'🇪🇹', sides:['☕','⛪'], region:'Africa',
+       url:'https://drive.google.com/drive/folders/1RI1kKuvaijgOOnMjD7RqxZheppZjwde-'},
+      {name:'Cape Town', emoji:'⛰️', flag:'🇿🇦', sides:['🐧','🍷'], region:'Africa',
+       url:'https://drive.google.com/drive/folders/16xqvqbv2QDPBJCugRC4wU-Ux-4awVxpP'}
     ]}
   ]
 };
@@ -8229,7 +8242,8 @@ const GAL_COUNTRY = {
   AU:['Australia','Oceania'],
   GB:['United Kingdom','Europe'], FR:['France','Europe'],      CH:['Switzerland','Europe'],
   NL:['Netherlands','Europe'],    BE:['Belgium','Europe'],     DK:['Denmark','Europe'],
-  LU:['Luxembourg','Europe'],     PT:['Portugal','Europe'],    DE:['Germany','Europe']
+  LU:['Luxembourg','Europe'],     PT:['Portugal','Europe'],    DE:['Germany','Europe'],
+  ET:['Ethiopia','Africa'],       ZA:['South Africa','Africa']
 };
 // One folder per nation that actually has a gallery city. Flag-forward, exactly like the
 // country folders inside Asia: the flag is the centre glyph, so the back layer and flankers
