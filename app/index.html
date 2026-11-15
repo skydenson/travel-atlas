@@ -3343,6 +3343,35 @@ html[data-theme="dark"] #map2d-panel .ry-title{font-family:'Orbitron',sans-serif
 #map2d-panel .ry-exit[hidden]{display:none}
 #map2d-panel :is(.ry-view,.ry-exit,.ry-yearpill,.ry-yy,.ry-playbtn,.ry-seg,.ry-step,.rt-chip):focus-visible{outline:2px solid var(--rt-focus); outline-offset:2px}
 #map2d-panel .ry-progrow{display:flex; align-items:center; gap:12px; margin-top:12px}
+/* ---- the year selector (all years showing) ---- */
+#map2d-panel .ry-years{display:none}
+#map2d-panel .ry-panel.ry-all .ry-progrow,#map2d-panel .ry-panel.ry-all .ry-ribbon{display:none}
+#map2d-panel .ry-panel.ry-all .ry-years{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:14px}
+#map2d-panel .ry-yc{all:unset; box-sizing:border-box; position:relative; cursor:pointer; display:flex; flex-direction:column; gap:6px; min-width:0; padding:12px 13px 11px 16px;
+  background:linear-gradient(175deg,#FBF4E0,#EFE0B8); border-radius:3px 10px 10px 3px; box-shadow:0 2px 0 rgba(90,66,30,.12), 0 6px 12px -8px rgba(58,40,18,.55), inset 0 0 0 1px rgba(90,66,30,.22);
+  transition:transform .25s cubic-bezier(.3,1.4,.5,1), box-shadow .25s}
+#map2d-panel .ry-yc::before{content:""; position:absolute; left:6px; top:8px; bottom:8px; border-left:2px dotted rgba(90,66,30,.32)}   /* the stub's tear line */
+#map2d-panel .ry-yc:hover{transform:translateY(-3px) rotate(-.6deg); box-shadow:0 2px 0 rgba(90,66,30,.12), 0 12px 18px -10px rgba(58,40,18,.6), inset 0 0 0 1px rgba(156,59,42,.45)}
+#map2d-panel .ry-yc:focus-visible{outline:2px dashed #9C3B2A; outline-offset:3px}
+#map2d-panel .ry-yc-y{font:400 26px/1 var(--fellsc, 'Cinzel'), Georgia, serif; letter-spacing:.06em; color:#3A2A18}
+#map2d-panel .ry-yc-f{font:15px/1 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif; letter-spacing:2px; min-height:15px; white-space:nowrap; overflow:hidden}
+#map2d-panel .ry-yc-f small{font:600 11px/1 'Courier Prime',monospace; color:rgba(58,42,24,.6); letter-spacing:0; margin-left:2px}
+#map2d-panel .ry-yc-s{font:12px/1.2 'Courier Prime',monospace; color:rgba(58,42,24,.72)} #map2d-panel .ry-yc-s b{color:#8C2E20}
+#map2d-panel .ry-yc-strip{position:relative; display:block; height:7px; margin-top:2px; border-radius:4px; background:rgba(139,105,55,.16); overflow:hidden}
+#map2d-panel .ry-yc-strip i{position:absolute; top:0; bottom:0; display:block} #map2d-panel .ry-yc-strip i.a{background:#9C3B2A} #map2d-panel .ry-yc-strip i.h{background:rgba(43,92,85,.28)}
+#map2d-panel .ry-yc-strip .m{position:absolute; inset:0; display:flex} #map2d-panel .ry-yc-strip .m u{flex:1; text-decoration:none; font-size:0; border-left:1px solid rgba(251,243,220,.7)} #map2d-panel .ry-yc-strip .m u:first-child{border-left:0}
+#map2d-panel .ry-yc-go{align-self:flex-end; font:italic 13px/1 var(--fell, Georgia), serif; color:#9C3B2A; opacity:.65; transition:opacity .2s, transform .2s}
+#map2d-panel .ry-yc:hover .ry-yc-go{opacity:1; transform:translateX(2px)}
+@media (max-width:600px){ #map2d-panel .ry-panel.ry-all .ry-years{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 10px; gap:9px; scrollbar-width:none}
+  #map2d-panel .ry-panel.ry-all .ry-years::-webkit-scrollbar{display:none} #map2d-panel .ry-yc{flex:0 0 136px; scroll-snap-align:start} }
+:root[data-theme="dark"] #map2d-panel .ry-yc{background:rgba(7,10,20,.65); border-radius:10px; box-shadow:inset 0 0 0 1px rgba(var(--b-cyan-rgb),.28)}
+:root[data-theme="dark"] #map2d-panel .ry-yc::before{border-left:2px solid rgba(var(--b-cyan-rgb),.35); top:12px; bottom:12px}
+:root[data-theme="dark"] #map2d-panel .ry-yc:hover{transform:translateY(-3px); box-shadow:inset 0 0 0 1px rgba(var(--b-cyan-rgb),.7), 0 0 18px -4px rgba(var(--b-cyan-rgb),.5)}
+:root[data-theme="dark"] #map2d-panel .ry-yc-y{font:700 24px/1 var(--b-disp); letter-spacing:.08em; color:#e8f6ff}
+:root[data-theme="dark"] #map2d-panel .ry-yc-s{font:600 12px/1.2 var(--b-ui); color:rgba(180,220,240,.65)} :root[data-theme="dark"] #map2d-panel .ry-yc-s b{color:var(--b-cyan)}
+:root[data-theme="dark"] #map2d-panel .ry-yc-strip{background:rgba(var(--b-cyan-rgb),.08)} :root[data-theme="dark"] #map2d-panel .ry-yc-strip i.a{background:var(--b-cyan); box-shadow:0 0 6px rgba(var(--b-cyan-rgb),.6)} :root[data-theme="dark"] #map2d-panel .ry-yc-strip i.h{background:rgba(167,139,250,.35)}
+:root[data-theme="dark"] #map2d-panel .ry-yc-strip .m u{border-color:rgba(7,10,20,.8)}
+:root[data-theme="dark"] #map2d-panel .ry-yc-go{font:700 11px/1 var(--b-ui); letter-spacing:.14em; text-transform:uppercase; font-style:normal; color:var(--b-cyan)}
 #map2d-panel .ry-playbtn{flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:1px solid var(--rt-ac); background:var(--rt-ac-soft); color:var(--rt-ac); cursor:pointer; font-size:12px; padding:0}
 #map2d-panel .ry-playbtn[aria-pressed="true"]{background:var(--rt-ac); color:var(--rt-surface)}
 #map2d-panel .ry-prog{position:relative; flex:1 1 auto; height:26px; cursor:pointer; touch-action:none; user-select:none}
@@ -4008,6 +4037,7 @@ html.cp-lock{overflow:hidden}
 .cp-top{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:20px; align-items:center; padding-right:30px}
 .cp-stampbox{position:relative; width:118px; display:block!important; padding:0!important; margin:0!important; overflow:visible!important; background:none!important; border:0!important; box-shadow:none!important}
 .cp-stampbox .stamp-item{width:118px!important; margin:0!important; cursor:default; pointer-events:none}
+#stamp-grid :is(.stamp-count,.stamp-count-side){display:none!important}   /* the trip count lives in the Most trips sort and the profile */
 .cp-stampbox :is(.stamp-count,.stamp-count-side,.stamp-days,.stamp-badges,.stamp-arrived){display:none!important}   /* days and arrival live in the stats and postmark */
 .cp-stampbox .stamp-flag{font-size:min(68px, 58cqw)!important}
 /* no badge row in the profile, so the flag centres in the whole picture area and the name lifts off the bottom edge */
@@ -5990,6 +6020,7 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
             </div>
             <div class="ry-headr"><div class="ry-views" role="group" aria-label="Map center"><button type="button" class="ry-view ry-ctr" data-c="pacific" aria-pressed="false">Pacific</button><button type="button" class="ry-view ry-ctr" data-c="atlantic" aria-pressed="true">Atlantic</button></div><button type="button" class="ry-exit" id="ryExit" hidden>Show all routes</button></div>
           </div>
+          <div class="ry-years" id="ryYears" role="list" aria-label="Choose a year to replay"></div>
           <div class="ry-progrow">
             <button type="button" class="ry-playbtn" id="ryPlay" aria-label="Play the year" aria-pressed="false">▶︎</button>
             <div class="ry-prog" id="ryProg"><div class="ry-prog-rail"></div><div class="ry-prog-ticks"></div><div class="ry-prog-fill" id="ryFill"></div><span class="ry-prog-cap" id="ryCap"></span><button type="button" class="ry-prog-knob" id="ryKnob" role="slider" aria-label="Scrub the year" aria-valuemin="1" aria-valuemax="365" aria-valuenow="1"></button></div>
@@ -7355,7 +7386,7 @@ function countryProfileHTML(P){
   const tiles = L.guides.map(x=>tile(x,'guide')).concat(L.gallery.map(x=>tile(x,'photo'))).join('');
 
   const jump=(go,em,lab)=>'<button type="button" class="cp-jump" data-go="'+go+'"><span class="em">'+em+'</span><span>'+lab+'</span><span class="ar" aria-hidden="true">→</span></button>';
-  const jumps = (L.map?jump('map','\u{1F5FA}️','Country map'):'') + (L.pie?jump('pie','\u{1F3D9}️','Cities in '+esc(P.label)):'');   // photos are already linked above
+  const jumps = (L.pie?jump('pie','\u{1F3D9}️','Cities in '+esc(P.label)):'');   // the map opens from its own section; photos are linked above   // photos are already linked above
   let cmap=null; try{ cmap = window.atlasCountryMap && window.atlasCountryMap.svg ? window.atlasCountryMap.svg(P.flag) : null; }catch(e){ console.warn('profile map', e); }
   const sec=(t,body,cls)=> body ? '<section class="cp-sec '+(cls||'')+'"><h4 class="cp-h">'+t+'</h4>'+body+'</section>' : '';
 
@@ -15180,7 +15211,23 @@ $('ryPlay').onclick=()=>yoPlay(!Y.playing);
 function hud(){ syncHead(); }
 function syncHead(){ if(!Y.on&&S.year==='all'){ const L=legsNow(), R=aggregate(L), cities=new Set(); L.forEach(l=>{cities.add(l.a);cities.add(l.b);});
     $('ryYearBtn').textContent='ALL'; $('rySum').textContent=`${R.length} routes · ${L.length} legs · ${cities.size} places`; }
-  else { $('ryYearBtn').textContent=Y.year; yoSummary(); } }
+  else { $('ryYearBtn').textContent=Y.year; yoSummary(); }
+  yoYears(); }
+/* All years showing: the play bar and the ribbon give way to a year selector. Each year is a card with its
+   countries, legs and a strip of where the year went; picking one zooms in and sets the timeline on January. */
+function yoYears(){ const all=!Y.on&&S.year==='all', box=$('ryYears'); $('ryPanel').classList.toggle('ry-all',all); if(!all||!box) return;
+  const MON='JFMAMJJASOND';
+  box.innerHTML=YRS.map((y,i)=>{ const rows=D.rows[y]||[], n=yoDaysIn(y), cs=new Set();
+      const ss=new Set(); rows.forEach(r=>{ if(r.k==='country'&&r.flag!=='\u{1F30A}') cs.add(r.flag); if(r.k==='state') ss.add(r.name); });
+      const legs=LEGS.filter(l=>l.y===y).length, ab=typeof abroadOf==='function'?Math.round(abroadOf(i)):0;
+      const strip=rows.map(r=>`<i class="${r.k==='state'?'h':'a'}" style="left:${(100*r.a/n).toFixed(2)}%;width:${(100*r.days/n).toFixed(2)}%"></i>`).join('');
+      const flags=cs.size?[...cs].slice(0,5).join(''):'\u{1F1FA}\u{1F1F8}';   // a stateside year shows the home flag
+      return `<button type="button" class="ry-yc" role="listitem" data-y="${y}" aria-label="Replay ${y}: ${cs.size} countries, ${legs} legs">
+        <span class="ry-yc-y">${y}</span><span class="ry-yc-f" aria-hidden="true">${flags}${cs.size>5?'<small>+'+(cs.size-5)+'</small>':''}</span>
+        <span class="ry-yc-s">${cs.size?`<b>${cs.size}</b> countr${cs.size===1?'y':'ies'}`:`<b>${ss.size}</b> states`} · <b>${legs}</b> legs</span>
+        <span class="ry-yc-strip" aria-hidden="true">${strip}<span class="m">${[...MON].map(c=>`<u>${c}</u>`).join('')}</span></span>
+        <span class="ry-yc-go" aria-hidden="true">Replay ▸</span></button>`; }).join('');
+  box.querySelectorAll('.ry-yc').forEach(b=>b.onclick=()=>yoSetYear(+b.dataset.y,0)); }
 const TT=document.createElement('div'); TT.className='rt-tt'; TT.hidden=true; document.body.appendChild(TT);
 function tt(ev,html){ TT.innerHTML=html; TT.hidden=false; TT.style.left=(ev.clientX+14)+'px'; TT.style.top=(ev.clientY+14)+'px'; } function untt(){ TT.hidden=true; }
 
