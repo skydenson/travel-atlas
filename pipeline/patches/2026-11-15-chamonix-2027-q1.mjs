@@ -183,7 +183,7 @@ const page = new URL('app/index.html', root);
 let html = readFileSync(page, 'utf8');
 const swap = (a, b) => { ok(html.split(a).length === 2, `index.html: not found once: ${a.slice(0, 60)}`); html = html.replace(a, b); };
 swap('["2026-11-22","Grenoble","Geneva","train"],["2026-11-23","Geneva","Grenoble","train"]',
-  '["2026-11-22","Grenoble","Geneva","bus"],["2026-11-22","Geneva","Chamonix","bus"],["2026-11-23","Chamonix","Grenoble","train"]');
+  '["2026-11-22","Grenoble","Geneva","ground"],["2026-11-22","Geneva","Chamonix","ground"],["2026-11-23","Chamonix","Grenoble","train"]');
 swap('["2027-01-09","Dubai","New York","plane"]]',
   '["2027-01-09","Dubai","New York","plane"],["2027-01-20","New York","Houston","plane"],["2027-01-24","Houston","New York","plane"],'
   + '["2027-01-27","New York","San Diego","plane"],["2027-01-27","San Diego","Rosarito","ground"],["2027-01-31","Rosarito","San Diego","ground"],'
