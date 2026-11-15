@@ -4187,6 +4187,14 @@ html[data-theme="dark"] .cp-sheet .hc.bl{left:-3px; bottom:-3px; border-right:0;
 html[data-theme="dark"] .cp-sheet .hc.br{right:-3px; bottom:-3px; border-left:0; border-top:0; border-radius:0 0 6px 0}
 html[data-theme="dark"] .cp-x{color:var(--cp-ink-dim); border:1px solid rgba(110,231,255,.3)} html[data-theme="dark"] .cp-x:hover{background:rgba(110,231,255,.1); color:#fff}
 html[data-theme="dark"] .cp-postmark{mix-blend-mode:normal; border-color:rgba(255,106,43,.8); box-shadow:inset 0 0 0 5.5px rgba(255,106,43,.35),0 0 10px rgba(255,106,43,.35); color:#ffb38a; font-family:var(--b-mono); background:rgba(7,10,20,.55)}
+/* glass: no stamp at all, just the arrival date set like the other stats (date as the figure, year as the caption) */
+html[data-theme="dark"] .cp-postmark{border:0!important; box-shadow:none!important; background:none!important; transform:none!important; animation:none!important; width:auto!important; height:auto!important; border-radius:0!important; gap:6px!important}
+html[data-theme="dark"] .cp-postmark .pm-d{font:400 26px/1 var(--b-mono)!important; letter-spacing:.02em!important; color:var(--b-cyan)!important; text-shadow:0 0 10px rgba(110,231,255,.5); white-space:nowrap}
+html[data-theme="dark"] .cp-postmark .pm-y{font:600 11px/1 var(--b-ui)!important; letter-spacing:.16em!important; color:var(--b-dim)!important; margin-top:0!important}
+html[data-theme="dark"] .cp-pmcell .cp-postmark .pm-d{font-size:22px!important}
+/* and it always lives in the stats row on glass, so it never crowds the name */
+html[data-theme="dark"] .cp-top > .cp-postmark{display:none!important}
+html[data-theme="dark"] .cp-pmcell{display:flex!important; justify-content:center; align-items:center}
 html[data-theme="dark"] .cp-kick{font:600 11px/1 var(--b-mono); letter-spacing:.26em; color:var(--b-cyan,#6ee7ff)}
 html[data-theme="dark"] .cp-kick::before{content:"DOSSIER // "; color:var(--cp-ink-faint)}
 html[data-theme="dark"] .cp-name{font:800 clamp(24px,6.6vw,32px)/1.05 var(--b-disp); letter-spacing:.08em; text-transform:uppercase; text-shadow:0 0 8px rgba(110,231,255,.45),0 0 22px rgba(110,231,255,.2)}
@@ -4223,6 +4231,10 @@ html[data-theme="dark"] .cp-jump:hover{background:rgba(110,231,255,.14); box-sha
   .cp-top > .cp-postmark{display:none}
   .cp-pmcell{display:flex!important; justify-content:center; align-items:center; padding:6px 2px}
   .cp-pmcell .cp-postmark{width:58px; height:58px; margin:0}
+  /* the stat cell styles its spans as italic captions; the postmark's own lettering must not pick that up */
+  .cp-pmcell .cp-postmark span{font-family:inherit!important; font-style:normal!important; color:inherit!important; text-align:center; text-transform:none; line-height:1}
+  .cp-pmcell .cp-postmark .pm-y{letter-spacing:.18em!important}
+  .cp-pmcell .cp-postmark .pm-d{white-space:nowrap}
   .cp-pmcell .cp-postmark .pm-d{font-size:13px} .cp-pmcell .cp-postmark .pm-t{font-size:7px} .cp-pmcell .cp-postmark .pm-y{font-size:10px}
   .cp-pmcell .cp-postmark.cp-pm-home .pm-d{font-size:13px}
   .cp-stat span{font-size:12.5px}
