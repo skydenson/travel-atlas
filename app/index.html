@@ -1348,7 +1348,16 @@ html[data-theme="dark"] #pie-legend::-webkit-scrollbar{width:4px} html[data-them
 .dna2-group > summary:focus-visible{outline:2px solid var(--hot); outline-offset:3px; border-radius:3px}
 .dna2-group .leg{margin-top:6px}
 .dna2-yl{font-weight:400; letter-spacing:.02em; text-transform:none; color:var(--ink-faint)}
-.dna2-where{margin-top:10px}
+.dna2-where{margin-top:10px; position:relative}
+/* the country-profile stamp: a tiny perforated stamp of the flag, pinned to the right of the header */
+.dna2-cp{all:unset; box-sizing:border-box; position:absolute; top:-7px; right:2px; width:38px; height:38px; display:grid; place-items:center; cursor:pointer;
+  background:#FBF3DC; border:1.5px dashed rgba(90,66,30,.5); outline:3px solid #FBF3DC; border-radius:2px; transform:rotate(4deg);
+  box-shadow:0 0 0 4px rgba(90,66,30,.18), 0 5px 9px -3px rgba(58,40,18,.5); transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.dna2-cp .fl{font:20px/1 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
+.dna2-cp:hover{transform:rotate(-2deg) scale(1.08)}
+.dna2-cp:focus-visible{border-color:var(--hot); border-style:solid}
+html[data-theme="dark"] .dna2-cp{background:rgba(7,10,20,.9); outline-color:rgba(7,10,20,.9); border-color:rgba(110,231,255,.6); box-shadow:0 0 0 4px rgba(110,231,255,.18), 0 0 14px -3px rgba(110,231,255,.55)}
+.dna2-where > summary{padding-right:48px}
 .dna2-where .viz-detail{border-top:0; margin-top:4px; padding-top:0}
 .dna2-wsum{font-weight:400; letter-spacing:.02em; text-transform:none; color:var(--ink)}
 .dna2-wsum .fl{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
@@ -12362,6 +12371,15 @@ function dna2Where(){
   const all=dna2Spans(sel), sp=all.filter(p=>SY.includes(dna2YearOf(p.a,YS))), days=sp.reduce((s,p)=>s+(p.daytrip?0:p.b-p.a+1),0);
   const icon=sel.kind==='c'?sel.key:stateGlyph(sel.key,STATEMOJI[sel.key]);
   hd.innerHTML=`Where you were${SY.length<YEARS.length?' in '+dna2RangeLabel(SY):''} <span class="dna2-wsum"><span class="fl">${icon}</span> ${sel.name} · ${days}d · ${sp.length} stretch${sp.length===1?'':'es'}</span>`;
+  /* a selected country gets a small stamp on the right that opens its country profile */
+  let cpb=wrap.querySelector('.dna2-cp');
+  const hasProfile = sel.kind==='c' && typeof countryProfileData==='function' && !!countryProfileData(sel.key);
+  if(hasProfile){
+    if(!cpb){ cpb=document.createElement('button'); cpb.type='button'; cpb.className='dna2-cp'; wrap.appendChild(cpb);
+      cpb.onclick=e=>{ e.preventDefault(); e.stopPropagation(); openCountryProfile(cpb.dataset.flag, cpb); }; }
+    cpb.dataset.flag=sel.key; cpb.innerHTML=`<span class="fl">${sel.key}</span>`;
+    cpb.title=`Open the ${sel.name} country profile`; cpb.setAttribute('aria-label',cpb.title); cpb.hidden=false;
+  } else if(cpb) cpb.hidden=true;
   let h='';
   YEARS.forEach((y,yi)=>{ const ss=sp.filter(p=>dna2YearOf(p.a,YS)===yi); if(!ss.length) return;
     h+=`<div class="dna2-yh">${y}</div><div class="vd-rows">`+ss.map(p=>{ const a=dayDate(p.a), b=dayDate(p.b), lab=p.a===p.b?fmtShort(a):`${fmtShort(a)} – ${fmtShort(b)}`, on=DNA2.span&&DNA2.span.a===p.a;
