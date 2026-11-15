@@ -4000,6 +4000,9 @@ html.cp-lock{overflow:hidden}
 .cp-stampbox .stamp-item{width:118px!important; margin:0!important; cursor:default; pointer-events:none}
 .cp-stampbox :is(.stamp-count,.stamp-count-side,.stamp-days,.stamp-badges,.stamp-arrived){display:none!important}   /* days and arrival live in the stats and postmark */
 .cp-stampbox .stamp-flag{font-size:min(68px, 58cqw)!important}
+/* no badge row in the profile, so the flag centres in the whole picture area and the name lifts off the bottom edge */
+.cp-stampbox .stamp-stage{padding-top:8px!important}
+.cp-stampbox .stamp-foot{padding-bottom:12px!important}
 .cp-flagonly{display:grid; place-items:center; width:110px; height:130px; font:64px/1 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
 .cp-postmark{position:relative; align-self:center; z-index:1; width:86px; height:86px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
   border:2px solid rgba(var(--cp-red-rgb),.72); box-shadow:inset 0 0 0 4px transparent, inset 0 0 0 5.5px rgba(var(--cp-red-rgb),.5);
