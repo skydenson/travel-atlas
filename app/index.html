@@ -12337,10 +12337,10 @@ function dna2Paint(ctx,w,h,view){
       const order=dna2PinRuns(dna2Runs(a,lim,'c').filter(r=>r.tiny)), placed=[];
       const oi=p=>order.findIndex(r=>r.a===p.r.a&&r.key===p.r.key);
       /* a trip's main country takes its spot first; a second country of the same stretch that would overlap
-         steps aside (up to a few flag widths) and sits beside it */
+         is left off: a flag only ever sits right above its own country */
       const free=x=>!placed.some(q=>Math.abs(q-x)<15);
       above.filter(p=>oi(p)>=0).sort((p,q)=>oi(p)-oi(q)).forEach(p=>{ let fx=null;
-        for(const d of [0,-16,16,-32,32,-48,48]){ const x=p.x+d; if(x>L+6&&x<L+iw-6&&free(x)){ fx=x; break; } } if(fx==null) return; placed.push(fx);
+        for(const d of [0]){ const x=p.x+d; if(x>L+6&&x<L+iw-6&&free(x)){ fx=x; break; } } if(fx==null) return; placed.push(fx);
         ctx.globalAlpha=p.on?1:.3; txt(p.t,fx,yc-9,{font:'12px '+P.emoji}); if(fx===p.x){ ctx.strokeStyle=P.faint; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(fx,yc-3); ctx.lineTo(fx,yc); ctx.stroke(); } ctx.globalAlpha=1; });   // a flag that stepped aside just sits beside its neighbour, no leader
       if(sel) spans.forEach(sp=>{ if(!sp.daytrip||sp.a<a||sp.a>=b) return; const x=X(sp.a+.5); ctx.fillStyle=P.hot; ctx.beginPath(); ctx.moveTo(x,yc-2); ctx.lineTo(x-5,yc-10); ctx.lineTo(x+5,yc-10); ctx.closePath(); ctx.fill(); });
       if(TODAY<a&&b>a){ ctx.fillStyle=hatch(); ctx.fillRect(X(a),yc,X(b)-X(a),sh); ctx.fillRect(X(a),ys,X(b)-X(a),sh); }   // a whole year still ahead is all planned
@@ -12407,7 +12407,7 @@ function dna2Paint(ctx,w,h,view){
     dial(rc-bh-8,Sz*.43,Sz*.462,m=>Pf(Math.round((new Date(YEARS[k],m,1)-DNA_D0)/864e5)));
     if(sel) spans.forEach(sp=>{ if(sp.b<a||sp.a>=b) return; trace(Math.max(sp.a,a),Math.min(sp.b,b-1),Pf,()=>rc,bh,g,ext,curOf(sp)); });
     else { const placed=[]; dna2PinRuns(dna2Runs(a,lim,'c').filter(r=>r.tiny)).forEach(r=>{ const p0=Pf((r.a+r.b+1)/2); let ph=null;
-        for(const d of [0,-.13,.13,-.26,.26]){ if(!placed.some(x=>Math.abs(x-(p0+d))<.13)){ ph=p0+d; break; } } if(ph==null) return; placed.push(ph); txt(r.key,cx+Math.cos(ph)*(rc+bh+24),cy+Math.sin(ph)*(rc+bh+24),{font:'15px '+P.emoji}); }); }
+        for(const d of [0]){ if(!placed.some(x=>Math.abs(x-(p0+d))<.13)){ ph=p0+d; break; } } if(ph==null) return; placed.push(ph); txt(r.key,cx+Math.cos(ph)*(rc+bh+24),cy+Math.sin(ph)*(rc+bh+24),{font:'15px '+P.emoji}); }); }
     const cnt=sel?spans.filter(p=>p.b>=a&&p.a<b).reduce((s,p)=>s+Math.min(p.b,b-1)-Math.max(p.a,a)+1,0):C.slice(a,b).filter(f=>f!==HOME_FLAG).length;
     if(sel){ selMark(cnt,rc*.62); txt(String(DNA2.year),cx,cy+rc*.5,{font:'700 11px '+P.mono,color:P.faint}); }
     else { txt(String(DNA2.year),cx,cy-rc*.16,{font:'700 '+Math.round(rc*.24)+'px '+P.display,color:P.ink});
