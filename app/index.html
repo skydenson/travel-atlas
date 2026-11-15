@@ -6082,6 +6082,13 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
       <details class="dna2-group"><summary>Countries <b id="dna2-nc"></b></summary><div class="leg" id="dnaLeg"></div></details>
       <details class="dna2-group"><summary>States <b id="dna2-ns"></b></summary><div class="leg" id="dnaLegState"></div></details>
     </div>
+    <script>
+    /* desktop: Countries and States are one dropdown laid out in two columns, so opening either opens both;
+       on a phone they stay two separate dropdowns */
+    (function(){ const g=[...document.querySelectorAll('.dna2-places > .dna2-group')]; if(g.length!==2) return;
+      const wide=()=>matchMedia('(min-width:601px)').matches; let sync=false;
+      g.forEach((d,i)=>d.addEventListener('toggle',()=>{ if(sync||!wide()) return; const o=g[1-i]; if(o.open!==d.open){ sync=true; o.open=d.open; sync=false; } })); })();
+    </script>
     <details class="dna2-group dna2-where" id="dna2-where" open hidden><summary id="dna2-whereh">Where you were</summary><div class="viz-detail" id="dna-detail"></div></details>
     <div class="yo-bar"><button type="button" class="btn yo-btn" id="yo-btn">Year overview</button></div>
   </div>
