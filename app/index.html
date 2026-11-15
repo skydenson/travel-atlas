@@ -15050,6 +15050,14 @@ const SUBF=[].concat(topojson.feature(D.us,D.us.objects.states).features, topojs
       stays.forEach(st=>{ if(st.e<t0||st.s>t1) return; if(ab? st.fl!==C[i] : (st.fl!==HOMEF || !(D.region[st.city]&&D.region[st.city][1]===St[i]))) return; if(!cities.includes(st.city)) cities.push(st.city); });
       rows.push({k:ab?'country':'state', name:ab?(D.flagname[C[i]]||C[i]):St[i], flag:ab?C[i]:(typeof stateGlyph==='function'?stateGlyph(St[i],D.statemoji[St[i]]):(D.statemoji[St[i]]||'')), s:iso(i), e:iso(j), a:i-a, b:j-a, days:j-i+1, cities});
       i=j+1; }
+    /* a country passed through on the way (Belgium on the way to Luxembourg) has no day of its own in the day record,
+       so it would never show; give it its day on the ribbon, taken from the start of the stretch it sits in */
+    const inYear=new Set(rows.filter(r=>r.k==='country').map(r=>r.flag));
+    stays.forEach(st=>{ if(st.fl===HOMEF||inYear.has(st.fl)||st.fl==='\u{1F30A}') return; const d=Math.round((st.s-D0)/DAY)-a; if(d<0||d>=b-a) return;
+      const k=rows.findIndex(r=>r.k==='country'&&!r.carved&&r.a===d&&r.b>r.a); if(k<0) return; const r=rows[k]; r.carved=true;   // one passed-through country per stretch
+      const one={k:'country', name:D.flagname[st.fl]||st.fl, flag:st.fl, s:iso(a+d), e:iso(a+d), a:d, b:d, days:1, cities:[st.city], daytrip:true};
+      r.a=d+1; r.s=iso(a+d+1); r.days=r.b-r.a+1; r.cities=r.cities.filter(c=>c!==st.city);
+      rows.splice(k,0,one); inYear.add(st.fl); });
     D.rows[y]=rows; }); })();
 
 const LEGS=D.legs.map(([d,a,b,m],i)=>({i,d,t:isoDay(d),y:+d.slice(0,4),a,b,m,pa:D.coord[a],pb:D.coord[b]})).filter(l=>l.pa&&l.pb);
