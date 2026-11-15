@@ -4996,6 +4996,24 @@ html[data-theme="light"] .tc-hint::after{content:" ↓"; font-family:var(--fell)
 html[data-theme="light"] .tc-panel:not(.open) .tc-head:hover .tc-roll{transform:translateY(-1px)}
 html[data-theme="light"] .tc-panel:not(.open) .tc-head:hover .tc-knot{transform:rotate(-8deg) scale(1.05)}
 
+/* ---- rolled up, organised on one centre line: the seal sits mid-roll, the tag hangs from it on a string,
+   and the unroll cue sits right under the tag, so the eye goes roll, seal, label, action ---- */
+html[data-theme="light"] .tc-panel:not(.open) .tc-head{display:flex; flex-direction:column; align-items:center; padding-bottom:10px}
+html[data-theme="light"] .tc-panel:not(.open) .tc-roll{align-self:stretch}
+html[data-theme="light"] .tc-panel:not(.open) .tc-tie{left:50%; margin-left:-13px}
+html[data-theme="light"] .tc-panel:not(.open) .tc-plate{margin:36px auto 0; max-width:calc(100% - 40px); padding:22px 26px 13px; text-align:center;
+  border-radius:4px; transform:rotate(-1.5deg); transform-origin:50% 0; clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%,0 14px)}
+/* clip-path drops box-shadow, so the tag's lift comes from a wrapper-free drop shadow on the button instead */
+html[data-theme="light"] .tc-panel:not(.open) .tc-head .tc-plate{box-shadow:inset 0 0 0 1px rgba(90,66,30,.25)}
+html[data-theme="light"] .tc-panel:not(.open) .tc-head{filter:drop-shadow(0 6px 6px rgba(58,40,18,.22))}
+html[data-theme="light"] .tc-panel:not(.open) .tc-plate::before{left:50%; top:9px; margin:0 0 0 -4px}
+/* the string: from the knot down to the tag's eyelet */
+html[data-theme="light"] .tc-panel:not(.open) .tc-head .tc-tie::after{content:""; position:absolute; left:50%; top:52px; width:1.5px; height:56px; margin-left:-.75px; z-index:-1;
+  background:linear-gradient(180deg,rgba(90,66,30,.75),rgba(90,66,30,.55)); transform:rotate(-1.5deg); transform-origin:top}
+html[data-theme="light"] .tc-panel:not(.open) .tc-sum{margin-top:6px}
+html[data-theme="light"] .tc-panel:not(.open) .tc-hint{position:static; margin-top:12px; transform:none; font-size:17px; opacity:.85; transition:transform .25s, opacity .25s}
+html[data-theme="light"] .tc-panel:not(.open) .tc-head:hover .tc-hint{opacity:1; transform:translateY(2px)}
+@media (max-width:600px){ html[data-theme="light"] .tc-panel:not(.open) .tc-plate{padding:20px 18px 12px} html[data-theme="light"] .tc-panel:not(.open) .tc-title{font-size:21px} html[data-theme="light"] .tc-panel:not(.open) .tc-title em{font-size:19px} }
 /* ---- unrolled: the paper hangs between the two rods ---- */
 html[data-theme="light"] .tc-panel.open .tc-roll,html[data-theme="light"] .tc-panel.open .tc-tie,html[data-theme="light"] .tc-panel.open .tc-hint{display:none}
 html[data-theme="light"] .tc-panel.open .tc-rod{display:block}
