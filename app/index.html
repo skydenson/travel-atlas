@@ -7351,9 +7351,8 @@ function countryProfileHTML(P){
   const nCities=P.cityNames.length;
   const stat=(n,l)=>'<div class="cp-stat"><b>'+n+'</b><span>'+l+'</span></div>';
   const stats = (P.home ? '' : '<div class="cp-stat cp-rank"><b><small>#</small>'+P.rank+'</b><span>of '+P.of+' countries</span></div>')
-    + stat(P.total, P.home?'days home':'days')
-    + (P.home ? stat(DATA.states.filter(x=>(x.total||0)>0).length,'states') : stat(P.spans.length, P.spans.length===1?'visit':'visits'))
-    + stat(nCities, nCities===1?'city':'cities');
+    /* days and cities are read off the Year by year ledger and the Cities section below, so the row keeps only what they don't show */
+    + (P.home ? stat(DATA.states.filter(x=>(x.total||0)>0).length,'states') : stat(P.spans.length, P.spans.length===1?'visit':'visits'));
 
   /* the ledger: Year over Year's page, one column per year from the first visit to the last */
   const cols=P.span, best=Math.max(0,...cols.map(i=>P.days[i])), peak=Math.max(1,best);
