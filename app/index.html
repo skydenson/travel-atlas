@@ -11351,7 +11351,8 @@ function spanLabel(sp){
   const a=dayDate(sp.a), b=dayDate(sp.b);
   const sameY=a.getFullYear()===b.getFullYear();
   return sp.d===1 ? `${fmtShort(a)} ${a.getFullYear()}`
-    : `${fmtShort(a)} \u2013 ${fmtShort(b)} ${b.getFullYear()}` + (sameY?'':` (from ${a.getFullYear()})`);
+    : sameY ? `${fmtShort(a)} \u2013 ${fmtShort(b)} ${b.getFullYear()}`
+    : `${fmtShort(a)} ${a.getFullYear()} \u2013 ${fmtShort(b)} ${b.getFullYear()}`;
 }
 /* Both panels read the same selection, so clicking a country in either one explains it in both. */
 function renderVizDetail(){
