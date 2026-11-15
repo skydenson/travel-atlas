@@ -12352,7 +12352,10 @@ function dna2Paint(ctx,w,h,view){
   const cx=w/2, cy=h/2, Sz=Math.min(w,h), band=.86;
   const seg=(i,p0,p1,r,bh,g,ext)=>{ const ab=C[i]!==HOME_FLAG;
     ctx.fillStyle=ab?P.home:(STATECOL[DAYS_STATE[i]]||P.faint); ctx.beginPath(); ctx.arc(cx,cy,r-g,p0,p1); ctx.arc(cx,cy,r-bh,p1,p0,true); ctx.fill();
-    ctx.fillStyle=ab?(COL[C[i]]||P.hot):P.home; ctx.beginPath(); ctx.arc(cx,cy,ab?r+bh+ext:r+bh,p0,p1); ctx.arc(cx,cy,r+g,p1,p0,true); ctx.fill(); };
+    ctx.fillStyle=ab?(COL[C[i]]||P.hot):P.home; ctx.beginPath(); ctx.arc(cx,cy,ab?r+bh+ext:r+bh,p0,p1); ctx.arc(cx,cy,r+g,p1,p0,true); ctx.fill();
+    /* planned days get the ribbon's hatching on both strands */
+    if(i>TODAY){ ctx.fillStyle=hatch(); ctx.beginPath(); ctx.arc(cx,cy,r-g,p0,p1); ctx.arc(cx,cy,r-bh,p1,p0,true); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx,cy,ab?r+bh+ext:r+bh,p0,p1); ctx.arc(cx,cy,r+g,p1,p0,true); ctx.fill(); } };
   const veil=()=>{ ctx.globalAlpha=P.dark?.84:.8; ctx.fillStyle=P.paper; ctx.fillRect(0,0,w,h); ctx.globalAlpha=1; };
   const dial=(rIn,rOut,rLab,angleOf,labOf)=>{ const fs=Math.round(Math.max(11,Math.min(19,Sz*.03)));
     for(let m=0;m<12;m++){ const ph=angleOf(m), ph2=angleOf(m+1);
