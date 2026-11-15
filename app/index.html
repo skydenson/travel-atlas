@@ -1736,6 +1736,8 @@ html[data-theme="dark"] .bal-lbl{font-family:'Orbitron',sans-serif}
 .collapse-ic{font-family:'Courier Prime',monospace; color:var(--ink-faint); transition:transform .25s}
 .collapse-panel[open] .collapse-ic{transform:rotate(180deg)}
 .collapse-body{padding:0 18px 18px}
+/* a closed dropdown's contents take no space; without this some browsers still count them toward the scroll height, leaving empty paper under the last module */
+details.collapse-panel:not([open]) > .collapse-body{display:none}
 
 /* per-year stacked bars (country / state / city) */
 #spie-wrap{display:flex; align-items:center; gap:16px}
@@ -4804,6 +4806,11 @@ html[data-sh][data-theme="light"] .region-sep.sh-on .sh-ic{display:inline; font-
 html[data-theme] body.pg-1 .left-col [data-pg]:not([data-pg="1"]):is(#_,*),
 html[data-theme] body.pg-2 .left-col [data-pg]:not([data-pg="2"]):is(#_,*),
 html[data-theme] body.pg-3 .left-col [data-pg]:not([data-pg="3"]):is(#_,*){margin-top:0!important; margin-bottom:0!important; padding-top:0!important; padding-bottom:0!important; border-top-width:0!important; border-bottom-width:0!important}
+/* Some module skins set overflow:visible on their panel; a hidden page's panel must still clip, or its contents
+   (laid out at full size so charts can measure) hang below the last visible module as empty scroll room. */
+html[data-theme] body.pg-1 .left-col [data-pg]:not([data-pg="1"]):is(#_#_#_,*),
+html[data-theme] body.pg-2 .left-col [data-pg]:not([data-pg="2"]):is(#_#_#_,*),
+html[data-theme] body.pg-3 .left-col [data-pg]:not([data-pg="3"]):is(#_#_#_,*){overflow:clip!important; height:0!important; min-height:0!important}
 /* the first chapter heading on each page sits closer under the toolbar */
 html[data-theme="light"] body.pg-1 #overview-section,html[data-theme="light"] body.pg-2 #stats-section,html[data-theme="light"] body.pg-3 #stampbook-section{margin-top:14px!important}
 
