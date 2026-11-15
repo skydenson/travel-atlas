@@ -7524,6 +7524,11 @@ function openCountryProfile(flag, fromEl){
   ov.querySelectorAll('.cp-jump,.cp-map').forEach(b=>b.onclick=()=>{ const go=b.dataset.go; closeCountryProfile(true); countryProfileGo(go, flag); });
   /* a long ledger (the USA's six years) starts at its newest year on a phone */
   const sc=ov.querySelector('.cp-scroll'); ov.classList.add('open'); document.documentElement.classList.add('cp-lock');
+  /* the stamp's name, as large as the label band allows: start big, step down until it fits on one line */
+  requestAnimationFrame(()=>{ const n=ov.querySelector('.cp-stampbox .stamp-name'); if(!n) return; const box=n.parentElement;
+    n.style.whiteSpace='nowrap'; n.style.overflow='visible'; n.style.textOverflow='clip';
+    const dk=document.documentElement.dataset.theme==='dark', room=box.clientWidth-(dk?12:26); let fs=dk?15:13;
+    n.style.fontSize=fs+'px'; while(fs>7&&n.scrollWidth>room){ fs-=.5; n.style.fontSize=fs+'px'; } });
   requestAnimationFrame(()=>{ if(sc) sc.scrollLeft=sc.scrollWidth; const x=ov.querySelector('.cp-x'); if(x) x.focus({preventScroll:true}); });
 }
 function closeCountryProfile(keepLit){
