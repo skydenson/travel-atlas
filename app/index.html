@@ -1597,6 +1597,8 @@ body.pg-3 .left-col [data-pg]:not([data-pg="3"]){
   box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 0 0 3px rgba(var(--bg-rgb),.45), 0 14px 32px -14px rgba(58,42,24,.55)}
 html[data-theme="dark"] .gcard{box-shadow:0 0 0 1px rgba(110,231,255,.22), 0 0 24px -6px rgba(110,231,255,.35), 0 14px 32px -14px rgba(0,0,0,.8)}
 .gc-h{display:flex; align-items:center; gap:8px; padding-bottom:8px; border-bottom:1px solid var(--panel-line)}
+/* globe.gl wraps hover labels in its own dark 3px-rounded box; the card brings its own surface, so drop that wrapper's fill. */
+#globe .float-tooltip-kap{background:none!important; padding:0!important; border-radius:0!important; box-shadow:none!important}
 .gcard.gcard-mini{min-width:0; padding:7px 12px 7px 10px} .gcard-mini .gc-h{padding-bottom:0; border-bottom:0} .gcard-mini .gc-fl{font-size:18px}
 .gc-fl{font-size:22px; line-height:1; font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
 .gc-n{font-family:'Cinzel',Georgia,serif; font-weight:700; font-size:13px; letter-spacing:.12em; text-transform:uppercase}
@@ -14833,10 +14835,7 @@ function drawCities(){ const g=d3.select('#rtCities'), lb=d3.select('#rtLabels')
   const nb=new Set(); if(S.focus) legsNow().forEach(l=>{ if(l.a===S.focus) nb.add(l.b); if(l.b===S.focus) nb.add(l.a); });
   g.selectAll('circle').data(names,d=>d).join('circle').attr('class',d=>'rt-city'+(d===S.focus?' on':'')).attr('cx',d=>P(D.coord[d])[0]).attr('cy',d=>P(D.coord[d])[1]).attr('r',d=>(2.2+4.5*Math.sqrt(v[d]/mx))/k)
     .style('opacity',d=>!S.focus||d===S.focus||nb.has(d)?1:.25).on('click',(ev,d)=>{ ev.stopPropagation(); setFocus(S.focus===d?null:d); })
-    /* With a city pinned, hovering another shows only its flag and name; the rest waits for a tap. */
-    .on('mousemove',(ev,d)=>tt(ev, S.focus&&d!==S.focus
-      ? `<div class="gcard gcard-mini"><div class="gc-h"><span class="gc-fl">${D.flag[d]||''}</span><span class="gc-n">${d}</span></div></div>`
-      : `<div class="gcard" style="min-width:0"><div class="gc-h"><span class="gc-fl">${D.flag[d]||''}</span><span class="gc-n">${d}</span></div><div class="gc-t"><b>${v[d]}</b><span>arrivals</span></div></div>`)).on('mouseleave',untt);
+    .on('mousemove',(ev,d)=>tt(ev,`<div class="gcard" style="min-width:0"><div class="gc-h"><span class="gc-fl">${D.flag[d]||''}</span><span class="gc-n">${d}</span></div><div class="gc-t"><b>${v[d]}</b><span>arrivals</span></div></div>`)).on('mouseleave',untt);
   const t=d3.zoomTransform(svg.node()), placed=[], out=[], lim=Math.round(12+k*5);
   names.sort((a,b)=>(b===S.focus)-(a===S.focus)||v[b]-v[a]).forEach(n=>{ if(out.length>=lim) return; const p=P(D.coord[n]); const sx=t.applyX(p[0]), sy=t.applyY(p[1]); if(sx<0||sx>W||sy<0||sy>H) return;
     const box={x:sx+5,y:sy-8,w:n.length*6.6+6,h:14}; if(placed.some(b=>!(box.x+box.w<b.x||b.x+b.w<box.x||box.y+box.h<b.y||b.y+b.h<box.y))) return; placed.push(box); out.push({n,p}); });
