@@ -5097,27 +5097,17 @@ html[data-theme="light"] .tc-hint::after{content:" ↓"; font-family:var(--fell)
 html[data-theme="light"] .tc-panel:not(.open) .tc-head:hover .tc-roll{transform:translateY(-1px)}
 html[data-theme="light"] .tc-panel:not(.open) .tc-head:hover .tc-knot{transform:rotate(-8deg) scale(1.05)}
 
-/* ---- rolled up: a paper label band wrapped around the middle of the roll, the ribbon tied over its right edge,
-   and the unroll cue centred under it. Everything sits on one axis inside the roll's own height. ---- */
-html[data-theme="light"] .tc-panel:not(.open) .tc-head{height:112px; --bw:min(340px, calc(100% - 150px))}
-html[data-theme="light"] .tc-panel:not(.open) .tc-head::before,html[data-theme="light"] .tc-panel:not(.open) .tc-head::after{top:49px}
-html[data-theme="light"] .tc-panel:not(.open) .tc-plate{position:absolute; z-index:1; top:16px; left:50%; width:var(--bw); max-width:none; height:66px; margin:0; padding:0 18px;
-  box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; transform:translateX(-50%); border-radius:0;
-  background:linear-gradient(180deg,#B89A62 0%,#E9D8AE 10%,#FBF4E0 34%,#FFF9EA 46%,#F1E3BE 68%,#CDB07A 90%,#9C7A45 100%);
-  box-shadow:inset 1px 0 0 rgba(90,66,30,.3),inset -1px 0 0 rgba(90,66,30,.3)}
-html[data-theme="light"] .tc-panel:not(.open) .tc-plate::before{display:none}
-html[data-theme="light"] .tc-panel:not(.open) .tc-title{font-size:19px}
-html[data-theme="light"] .tc-panel:not(.open) .tc-title em{font-size:18px}
-html[data-theme="light"] .tc-panel:not(.open) .tc-sum{margin-top:3px; font-size:14px}
-html[data-theme="light"] .tc-panel:not(.open) .tc-sum b{font-size:16px}
-html[data-theme="light"] .tc-panel:not(.open) .tc-tie{z-index:2; top:13px; left:calc(50% + var(--bw) / 2 - 13px)}
-html[data-theme="light"] .tc-panel:not(.open) .tc-hint{left:50%; right:auto; bottom:auto; top:88px; font-size:16px; transform:translateX(-50%); transition:transform .25s}
-html[data-theme="light"] .tc-panel:not(.open) .tc-head:hover .tc-hint{transform:translate(-50%,2px)}
-@media (max-width:600px){
-  html[data-theme="light"] .tc-panel:not(.open) .tc-head{--bw:calc(100% - 120px)}
-  html[data-theme="light"] .tc-panel:not(.open) .tc-plate{padding:0 10px}
-  html[data-theme="light"] .tc-panel:not(.open) .tc-title{font-size:16px} html[data-theme="light"] .tc-panel:not(.open) .tc-title em{font-size:15px}
-  html[data-theme="light"] .tc-panel:not(.open) .tc-sum{font-size:12.5px} html[data-theme="light"] .tc-panel:not(.open) .tc-sum b{font-size:14px} }
+/* ---- rolled up: the original roll and seal, the paper tag hanging centred below it, the unroll cue under the tag ---- */
+html[data-theme="light"] .tc-panel:not(.open) .tc-head{display:flex; flex-direction:column; align-items:center; padding-bottom:6px}
+html[data-theme="light"] .tc-panel:not(.open) .tc-roll{align-self:stretch}
+html[data-theme="light"] .tc-panel:not(.open) .tc-plate{margin:16px auto 0; max-width:calc(100% - 40px); padding:9px 18px 10px 26px; text-align:left; transform:rotate(-1.5deg); transform-origin:50% 0}
+html[data-theme="light"] .tc-panel:not(.open) .tc-title{font-size:20px}
+html[data-theme="light"] .tc-panel:not(.open) .tc-title em{font-size:19px}
+html[data-theme="light"] .tc-panel:not(.open) .tc-sum{margin-top:3px; font-size:15px}
+html[data-theme="light"] .tc-panel:not(.open) .tc-sum b{font-size:18px}
+html[data-theme="light"] .tc-panel:not(.open) .tc-hint{position:static; margin-top:8px; transform:none; font-size:16px; transition:transform .25s}
+html[data-theme="light"] .tc-panel:not(.open) .tc-head:hover .tc-hint{transform:translateY(2px)}
+@media (max-width:600px){ html[data-theme="light"] .tc-panel:not(.open) .tc-title{font-size:17px} html[data-theme="light"] .tc-panel:not(.open) .tc-title em{font-size:16px} }
 /* ---- unrolled: the paper hangs between the two rods ---- */
 html[data-theme="light"] .tc-panel.open .tc-roll,html[data-theme="light"] .tc-panel.open .tc-tie,html[data-theme="light"] .tc-panel.open .tc-hint{display:none}
 html[data-theme="light"] .tc-panel.open .tc-rod{display:block}
