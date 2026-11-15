@@ -7525,10 +7525,13 @@ function openCountryProfile(flag, fromEl){
   /* a long ledger (the USA's six years) starts at its newest year on a phone */
   const sc=ov.querySelector('.cp-scroll'); ov.classList.add('open'); document.documentElement.classList.add('cp-lock');
   /* the stamp's name, as large as the label band allows: start big, step down until it fits on one line */
-  requestAnimationFrame(()=>{ const n=ov.querySelector('.cp-stampbox .stamp-name'); if(!n) return; const box=n.parentElement;
-    n.style.whiteSpace='nowrap'; n.style.overflow='visible'; n.style.textOverflow='clip';
-    const dk=document.documentElement.dataset.theme==='dark', room=box.clientWidth-(dk?12:26); let fs=dk?15:13;
-    n.style.fontSize=fs+'px'; while(fs>7&&n.scrollWidth>room){ fs-=.5; n.style.fontSize=fs+'px'; } });
+  /* fitted again once the web fonts land: a fallback face measures narrower, which let long names spill past the band */
+  const fit=()=>{ const n=ov.querySelector('.cp-stampbox .stamp-name'); if(!n) return; const box=n.parentElement;
+    n.style.whiteSpace='nowrap'; n.style.overflow='visible'; n.style.textOverflow='clip'; n.style.display='inline-block'; n.style.maxWidth='none'; n.style.width='auto';
+    const dk=document.documentElement.dataset.theme==='dark', band=dk?box:(box.closest('.stamp-item')||box), room=band.clientWidth*(dk?.86:.78);
+    let fs=dk?15:13; n.style.fontSize=fs+'px'; const w=()=>n.getBoundingClientRect().width;   // inline-block: its box is exactly the text
+    while(fs>6.5&&w()>room){ fs-=.5; n.style.fontSize=fs+'px'; } };
+  requestAnimationFrame(fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>requestAnimationFrame(fit)); setTimeout(fit,600);
   requestAnimationFrame(()=>{ if(sc) sc.scrollLeft=sc.scrollWidth; const x=ov.querySelector('.cp-x'); if(x) x.focus({preventScroll:true}); });
 }
 function closeCountryProfile(keepLit){
@@ -16761,7 +16764,7 @@ function grid(sel){
   const hou=proj([-95.37,29.76]); if(!hou) return;
   const over=document.createElementNS(NS,'g'); over.setAttribute('class','br-grid'); over.setAttribute('aria-hidden','true');
   over.innerHTML='<circle class="ring2" cx="'+hou[0]+'" cy="'+hou[1]+'" r="6"/><circle class="ring" cx="'+hou[0]+'" cy="'+hou[1]+'" r="3.2"/>'
-    +'<text class="lab" x="'+(hou[0]+9)+'" y="'+(hou[1]+16)+'">HOME</text>';
+    ;   // the beacon marks home on its own; no label
   svg.appendChild(over);
 }
 const grids=()=>{ grid('#fog-map'); grid('#fog-map-2'); };
