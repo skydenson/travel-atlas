@@ -6523,7 +6523,7 @@ const flagOf = c => c.flag || '';
 
 // the US ("home"): days derived from state totals so it stays correct after re-upload
 function computeHome(d){
-  const days=[0,1,2,3,4].map(i=> d3.sum(d.states, s=> s.days[i]));
+  const days=(d.years||YEARS).map((y,i)=> d3.sum(d.states, s=> s.days[i]||0));   // every year in the data, not a fixed five
   return {name:'United States', poly:'United States of America', flag:'🇺🇸', home:true,
     region:'North America', lat:39.5, lng:-98.5, days, total: days.reduce((a,b)=>a+b,0)};
 }
