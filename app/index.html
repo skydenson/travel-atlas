@@ -4294,6 +4294,9 @@ html[data-theme="dark"] .cp-yb .y{font:600 12px var(--b-ui); color:rgba(180,220,
 .cp-arm-img{display:block; width:64px; height:76px; object-fit:contain; filter:drop-shadow(0 2px 3px rgba(40,28,14,.35))}
 .cp-flag-img{display:block; width:72px; height:48px; object-fit:cover; border-radius:2px; box-shadow:0 0 0 1px rgba(40,28,14,.25), 0 2px 4px rgba(40,28,14,.3)}
 .cp-flags{gap:16px 14px}
+img.stamp-motif.mo-bg.us-flag-motif{width:min(78px, 64cqw); height:auto; aspect-ratio:3/2; object-fit:cover; opacity:.34; border-radius:2px}
+html[data-theme="dark"] img.stamp-motif.mo-bg.us-flag-motif{opacity:.42}
+.us-flag-inline{display:inline-block; width:1.5em; height:1em; object-fit:cover; vertical-align:-.12em; margin-right:.4em; border-radius:1px; box-shadow:0 0 0 1px rgba(0,0,0,.18)}
 @media (max-width:600px){
   .cp-flags{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px 8px}
   .cp-flags .cp-arm{width:auto; min-width:0; gap:4px}
@@ -8141,6 +8144,8 @@ function renderStateStampGrid(){
        rather than reading as a diagram. Same slot, same low opacity. */
     const motif = s._terr
       ? (s._terr.flagCity ? territoryGlyph(s._terr,'stamp-motif mo-bg') : '<span class="stamp-motif mo-bg">'+s._terr.emoji+'</span>')
+      : US_STATE_FLAG_IMG[s.name]
+      ? usFlagImg(s.name,'stamp-motif mo-bg us-flag-motif')
       : hasStateFlag(s.name)
       ? stateFlagSVG(s.name,'stamp-motif mo-bg')
       : '<span class="stamp-motif mo-bg">'+(STATE_EMOJI[s.name]||'\ud83d\udccd')+'</span>';
@@ -10404,7 +10409,7 @@ function updateUSMap(){ if(!document.getElementById('us-svg')) return;
     .on('mouseover',(ev,f)=>{
       const s=byName[f.properties.name]; if(!s) return;
       const rows = YEARS.map((y,i)=> s.days[i] ? `<div class="yr"><span>${y}</span><b>${s.days[i]} d</b></div>` : '').join('');
-      showMapTT(ev, `<div class="tt"><div class="h state-tt-h">${f.properties.name}</div><div class="big">${s.total} days total</div>${rows}</div>`);
+      showMapTT(ev, `<div class="tt"><div class="h state-tt-h">${usFlagImg(f.properties.name,'us-flag-inline')}${f.properties.name}</div><div class="big">${s.total} days total</div>${rows}</div>`);
     })
     .on('mouseout', hideMapTT)
     .select('title').text(f=>{ const s=byName[f.properties.name]; return s? `${f.properties.name}: ${s.total} days`:f.properties.name; });
@@ -13251,7 +13256,7 @@ registerGeoZoomLayer({
     const byName={}; DATA.states.forEach(s=> byName[s.name]=s);
     const s=byName[f.properties.name]; if(!s) return '';
     const rows = YEARS.map((y,i)=> s.days[i] ? `<div class="yr"><span>${y}</span><b>${s.days[i]} d</b></div>` : '').join('');
-    return `<div class="tt"><div class="h state-tt-h">${f.properties.name}</div><div class="big">${s.total} days total</div>${rows}</div>`;
+    return `<div class="tt"><div class="h state-tt-h">${usFlagImg(f.properties.name,'us-flag-inline')}${f.properties.name}</div><div class="big">${s.total} days total</div>${rows}</div>`;
   }
 });
 
@@ -15687,7 +15692,7 @@ function drawCities(){ const N=nation(), k=S.k, y=year();
 function hud(){ const N=nation(), all=Object.values(U), y=year(), on=u=>y==='all'?u.visited:((u.days[y]||0)>0||u.trip===y), list=all.filter(u=>!u.x.terr), tl=all.filter(u=>u.x.terr), seen=list.filter(on), days=list.reduce((a,u)=>a+val(u),0);
   $('cmHud').innerHTML=`<div class="t"><span class="fl">${N.flag}</span>${N.name}</div><div class="s">${y==='all'?'All years':YRS[y]} · ${days} days</div>
     <div class="n"><div><b>${seen.length}</b>Explored</div><div><b>${list.length-seen.length}</b>To visit</div></div>`; }
-function head(u){ const N=nation(); const fl=u.x.terr?territoryGlyph(u.x.terr,'tx-inline'):N.k==='us'?glyph(u.name):N.k==='gb'?gbFlag(u.name,'tx-inline'):N.k==='ch'?CH_ARMS(u.name,'ch-arms-inline'):(N.k==='ca'&&u.name==='Quebec'&&typeof cityFlagSVG==='function')?cityFlagSVG('Quebec','tx-inline'):N.flag; return `<div class="gc-h"><span class="gc-fl">${fl}</span><span class="gc-n">${u.name}</span></div>`; }
+function head(u){ const N=nation(); const fl=u.x.terr?territoryGlyph(u.x.terr,'tx-inline'):N.k==='us'?(usFlagImg(u.name,'us-flag-inline')||glyph(u.name)):N.k==='gb'?gbFlag(u.name,'tx-inline'):N.k==='ch'?CH_ARMS(u.name,'ch-arms-inline'):(N.k==='ca'&&u.name==='Quebec'&&typeof cityFlagSVG==='function')?cityFlagSVG('Quebec','tx-inline'):N.flag; return `<div class="gc-h"><span class="gc-fl">${fl}</span><span class="gc-n">${u.name}</span></div>`; }
 function hoverCard(u){ const v=val(u), y=year();
   return `<div class="gcard" style="min-width:0">${head(u)}${u.visited&&!val(u)&&tripOn(u)?'<div class="gc-none">Day trip</div>':u.visited?`<div class="gc-t"><b>${v}</b><span>${y==='all'?'days':'days in '+YRS[y]}</span></div>`:'<div class="gc-none">Not visited yet</div>'}</div>`; }
 function yearRows(u){ const mx=Math.max(1,...u.days), y=year(); return `<div class="gc-ys">${YRS.map((yy,i)=>u.days[i]?`<div class="gc-y${y===i?' cur':''}"><span>${yy}</span><i><u style="width:${Math.max(4,Math.round(u.days[i]/mx*100))}%"></u></i><b>${u.days[i]} d</b></div>`:'').join('')}</div>`; }
