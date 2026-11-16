@@ -10245,7 +10245,7 @@ function updateWhereNext(){
       const pct=ct.total>0?Math.round(100*ct.visited/ct.total):0;
       const wrap=document.createElement('details'); wrap.className='quest-cont-group';
       wrap.innerHTML='<summary class="quest-cont-label">'+
-        '<div class="qh"><span class="quest-cn">'+((typeof CONTINENT_ICON!=='undefined'&&CONTINENT_ICON[currentCont])||'\u{1F30D}')+' '+currentCont+'</span>'+
+        '<div class="qh"><span class="quest-cn">'+((typeof CONTINENT_ICON!=='undefined'&&CONTINENT_ICON[currentCont])||'\u{1F30D}')+' '+String(currentCont).replace(/^North /,'N. ').replace(/^South /,'S. ')+'</span>'+
         '<span class="quest-rv">'+ct.visited+'/'+ct.total+' visited \u00b7 '+ct.open+' open</span></div>'+
         '<div class="quest-bar"><span class="quest-fill" style="width:'+pct+'%;background:var(--cyan)"></span></div>'+
         '</summary>';
