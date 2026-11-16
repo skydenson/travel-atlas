@@ -7967,7 +7967,7 @@ function renderProvinceStampGrid(key){
   const fmt=iso=>{ const d=new Date(iso+'T00:00:00'); return isNaN(d)?'':MONTHS3[d.getMonth()]+'-'+d.getFullYear(); };
   /* ALL-CAPS source names (Indonesia's topology) become Title Case; the short
      form is only used where the stamp has to fit it. */
-  const label=n=>provinceDisplayName(n).replace(/\b([A-Z])([A-Z]+)\b/g,(m,a,b)=>a+b.toLowerCase());
+  const label=n=>provinceDisplayName(n, cfg.cc).replace(/\b([A-Z])([A-Z]+)\b/g,(m,a,b)=>a+b.toLowerCase());
   const shortLabel=n=>PROV_LABEL[n] || provLabelJP(label(n));
 
   host.innerHTML =
@@ -10483,11 +10483,13 @@ const CITY_PROVINCE = {
 // (Soekarno–Hatta) actually sits in Banten, not DKI Jakarta, so a Jakarta trip visits Banten too.
 const MANUAL_VISITED_PROVINCES = { id: new Set(["PROBANTEN","JAWA BARAT"]) };
 // The source topology labels Banten as "PROBANTEN" (a truncated "Propinsi Banten") — display-only fix.
-const PROVINCE_DISPLAY_NAME = { "PROBANTEN":"Banten",
-  "Distrito Federal":"Mexico City", "México":"State of Mexico", "Michoacán de Ocampo":"Michoacán",
-  "Veracruz de Ignacio de la Llave":"Veracruz", "Coahuila de Zaragoza":"Coahuila",
-  "Sankt Gallen":"St. Gallen", "Genève":"Geneva" };
-const provinceDisplayName = n => PROVINCE_DISPLAY_NAME[n] || n;
+const PROVINCE_DISPLAY_NAME = { "PROBANTEN":"Banten" };
+/* Friendlier names, kept per country: Brazil has a "Distrito Federal" too, and it is not Mexico City. */
+const PROVINCE_NAME_BY = {
+  mx:{ "Distrito Federal":"Mexico City", "México":"State of Mexico", "Michoacán de Ocampo":"Michoacán",
+       "Veracruz de Ignacio de la Llave":"Veracruz", "Coahuila de Zaragoza":"Coahuila" },
+  ch:{ "Sankt Gallen":"St. Gallen", "Genève":"Geneva" } };
+const provinceDisplayName = (n, cc) => (cc && PROVINCE_NAME_BY[cc] && PROVINCE_NAME_BY[cc][n]) || PROVINCE_DISPLAY_NAME[n] || n;
 
 // Every logged place inside one country, read off the same table the Routes Map draws its
 // endpoints from, so a city can never appear on the route map and be missing from the dots.
@@ -10630,7 +10632,7 @@ function provinceColorFn(key, nameProp){
 function provinceTitleFn(key, nameProp){
   return f=>{
     const list=PROVINCE_DATA[key]||[]; const byName={}; list.forEach(p=>byName[p.name]=p);
-    const raw=f.properties[nameProp], disp=provinceDisplayName(raw), p=byName[raw];
+    const raw=f.properties[nameProp], disp=provinceDisplayName(raw, key), p=byName[raw];
     if(!p) return disp;
     if(p.manual) return disp+' \u2014 visited';
     return `${disp}: ${p.total} days`;
@@ -10639,7 +10641,7 @@ function provinceTitleFn(key, nameProp){
 function provinceTooltipFn(key, nameProp){
   return f=>{
     const list=PROVINCE_DATA[key]||[]; const byName={}; list.forEach(p=>byName[p.name]=p);
-    const raw=f.properties[nameProp], disp=provinceDisplayName(raw), p=byName[raw];
+    const raw=f.properties[nameProp], disp=provinceDisplayName(raw, key), p=byName[raw];
     if(p && p.manual){
       return `<div class="tt"><div class="h state-tt-h">${disp}</div><div class="big">Visited</div></div>`;
     }
@@ -15227,7 +15229,7 @@ const NAME_FIX={'New York City':'New York','Saigon':'Ho Chi Minh City'};   // st
 const EXTRA_XY={Cavite:[14.48,120.9],Dlingo:[-7.93,110.49],'Forest City':[1.33,103.6],Philadelphia:[39.95,-75.17],'Washington D.C.':[38.91,-77.04],Yokohama:[35.44,139.64],Lisbon:[38.72,-9.14],Grenoble:[45.19,5.72]};
 const EXTRA_FLAG={Cavite:'\u{1F1F5}\u{1F1ED}',Dlingo:'\u{1F1EE}\u{1F1E9}'};
 const D={ world:WORLD, us:tag(US,'US',p=>p.name,'states'), ca:tag(CA_GEO,'CA',p=>p.name), au:tag(AU_GEO,'AU',p=>p.name),
-  id:tag(ID_GEO,'ID',p=>title(p.Propinsi||'')), jp:tag(JP_GEO,'JP',p=>(p.nam||'').replace(/ (Ken|Fu|To|Do)$/,'')), my:tag(MY_GEO,'MY',p=>p.name), mx:tag(MX_GEO,'MX',p=>provinceDisplayName(p.name)),
+  id:tag(ID_GEO,'ID',p=>title(p.Propinsi||'')), jp:tag(JP_GEO,'JP',p=>(p.nam||'').replace(/ (Ken|Fu|To|Do)$/,'')), my:tag(MY_GEO,'MY',p=>p.name), mx:tag(MX_GEO,'MX',p=>provinceDisplayName(p.name,'mx')),
   coord:{}, flag:Object.assign({},CITY_FLAG,EXTRA_FLAG), countries:SNAPSHOT.countries, flagname:FLAGNAME, statemoji:STATEMOJI };
 MAPDATA.cities.forEach(c=>D.coord[c.name]=[c.lat,c.lng]); Object.keys(EXTRA_XY).forEach(k=>{ if(!D.coord[k]) D.coord[k]=EXTRA_XY[k]; });
 D.legs=[].concat(...Object.keys(YO_LEGS).sort().map(y=>YO_LEGS[y]));
@@ -15600,8 +15602,8 @@ const NATIONS=[
   {k:'id', name:'Indonesia', flag:'\u{1F1EE}\u{1F1E9}', units:'Island groups', fine:'Provinces', topo:ID_GEO, prop:'Propinsi', nice:n=>ID_NICE[n]||title(n), groups:()=>ID_ISLAND_GROUPS, proj:()=>d3.geoMercator()},
   {k:'my', name:'Malaysia', flag:'\u{1F1F2}\u{1F1FE}', units:'States & territories', topo:MY_GEO, prop:'name', nice:n=>n, proj:()=>closeGap(107,106.2), padTop:120},
   {k:'ae', name:'UAE', flag:'\u{1F1E6}\u{1F1EA}', units:'Emirates', topo:AE_GEO, prop:'name', nice:n=>n, proj:()=>d3.geoMercator()},
-  {k:'mx', name:'Mexico', flag:'\u{1F1F2}\u{1F1FD}', units:'States', topo:MX_GEO, prop:'name', nice:provinceDisplayName, proj:()=>d3.geoConicConformal().rotate([102,0]).parallels([17.5,29.5]), padTop:150},
-  {k:'ch', name:'Switzerland', flag:'\u{1F1E8}\u{1F1ED}', units:'Cantons', topo:CH_GEO, prop:'name', nice:provinceDisplayName, proj:()=>d3.geoMercator()},
+  {k:'mx', name:'Mexico', flag:'\u{1F1F2}\u{1F1FD}', units:'States', topo:MX_GEO, prop:'name', nice:n=>provinceDisplayName(n,'mx'), proj:()=>d3.geoConicConformal().rotate([102,0]).parallels([17.5,29.5]), padTop:150},
+  {k:'ch', name:'Switzerland', flag:'\u{1F1E8}\u{1F1ED}', units:'Cantons', topo:CH_GEO, prop:'name', nice:n=>provinceDisplayName(n,'ch'), proj:()=>d3.geoMercator()},
   {k:'br', name:'Brazil', flag:'\u{1F1E7}\u{1F1F7}', units:'States', topo:BR_GEO, prop:'name', nice:n=>n, proj:()=>d3.geoMercator()},
   {k:'ru', name:'Russia', flag:'\u{1F1F7}\u{1F1FA}', units:'Regions', topo:RU_GEO, prop:'name', nice:n=>n, proj:()=>d3.geoConicEqualArea().rotate([-100,0]).parallels([50,70])},
   {k:'in', name:'India', flag:'\u{1F1EE}\u{1F1F3}', units:'States & territories', topo:IN_GEO, prop:'name', nice:n=>n, proj:()=>d3.geoMercator()},
