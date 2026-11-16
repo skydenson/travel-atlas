@@ -3351,6 +3351,9 @@ html[data-theme="dark"] #map2d-panel{
 #map2d-panel .zoom-btns{top:14px; bottom:auto}
 #map2d-panel .rt-ccard{position:absolute; left:14px; bottom:14px; z-index:3}
 @media (max-width:560px){ #map2d-panel .rt-ccard{position:static; padding:10px} #map2d-panel .rt-ccard .gcard{max-width:none} }
+.gc-sub-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+.gc-sub-n b{color:var(--accent, #8f3a2c); letter-spacing:.06em}
+:root[data-theme="dark"] .gc-sub-n b{color:var(--b-cyan, #6ee7ff)}
 .gc-sub{font:700 10px/1 'Courier Prime',monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); margin:11px 0 6px}
 .gc-links{display:flex; flex-direction:column; gap:4px; font:12px 'Courier Prime',monospace}
 .gc-links div{display:flex; justify-content:space-between; gap:10px} .gc-links b{color:var(--ink)} .gc-links span{color:var(--ink-dim)}
@@ -15358,7 +15361,7 @@ function setFocus(city){ S.focus=city; const box=$('rtCard');
   const top=Object.entries(links).sort((a,b)=>b[1].n-a[1].n).slice(0,5);
   box.innerHTML=`<div class="gcard"><div class="gc-h"><span class="gc-fl">${D.flag[city]||''}</span><span class="gc-n">${city}</span></div><div class="gc-t"><b>${tot}</b><span>days total</span></div>
     <div class="gc-ys">${YRS.map((y,i)=>days[i]?`<div class="gc-y"><span>${y}</span><i><u style="width:${Math.max(4,Math.round(days[i]/mx*100))}%"></u></i><b>${days[i]} d</b></div>`:'').join('')}</div>
-    ${top.length?`<div class="gc-sub">Top connections${S.year==='all'?'':' in '+YRS[S.year]}</div><div class="gc-links">${top.map(([o,x])=>`<div><span>${MODE_I[x.m]} ${o}</span><b>${x.n}×</b></div>`).join('')}</div>`:''}</div>`;
+    ${top.length?`<div class="gc-sub gc-sub-row"><span>Top connections${S.year==='all'?'':' in '+YRS[S.year]}</span><span class="gc-sub-n"><b>${Object.values(links).reduce((a,x)=>a+x.n,0)}</b> total</span></div><div class="gc-links">${top.map(([o,x])=>`<div><span>${MODE_I[x.m]} ${o}</span><b>${x.n}×</b></div>`).join('')}</div>`:''}</div>`;
   box.hidden=false; drawRoutes(); drawCities(); fitPoints([P(D.coord[city])].concat(top.map(([o])=>P(D.coord[o]))),900,7); }
 
 /* ================= Year Overview =================
