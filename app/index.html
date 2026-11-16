@@ -15505,7 +15505,7 @@ function yoYears(){ const all=!Y.on&&S.year==='all', box=$('ryYears'); $('ryPane
       const flags=cs.size?[...cs].slice(0,5).join(''):'\u{1F1FA}\u{1F1F8}';   // a stateside year shows the home flag
       return `<button type="button" class="ry-yc" role="listitem" data-y="${y}" aria-label="Replay ${y}: ${cs.size} countries, ${legs} legs">
         <span class="ry-yc-y">${y}</span><span class="ry-yc-f" aria-hidden="true">${flags}${cs.size>5?'<small>+'+(cs.size-5)+'</small>':''}</span>
-        <span class="ry-yc-s">${cs.size?`<b>${cs.size}</b> countr${cs.size===1?'y':'ies'}`:`<b>${ss.size}</b> states`} · <b>${legs}</b> legs</span>
+        <span class="ry-yc-s">${cs.size?`<b>${cs.size}</b> countr${cs.size===1?'y':'ies'}`:`<b>${ss.size}</b> state${ss.size===1?'':'s'}`}<br><b>${legs}</b> leg${legs===1?'':'s'}</span>
         <span class="ry-yc-strip" aria-hidden="true">${strip}<span class="m">${[...MON].map(c=>`<u>${c}</u>`).join('')}</span></span>
         <span class="ry-yc-go" aria-hidden="true">Replay ▸</span></button>`; }).join('');
   box.querySelectorAll('.ry-yc').forEach(b=>b.onclick=()=>yoSetYear(+b.dataset.y,0)); }
