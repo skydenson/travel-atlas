@@ -4294,6 +4294,13 @@ html[data-theme="dark"] .cp-yb .y{font:600 12px var(--b-ui); color:rgba(180,220,
 .cp-arm-img{display:block; width:64px; height:76px; object-fit:contain; filter:drop-shadow(0 2px 3px rgba(40,28,14,.35))}
 .cp-flag-img{display:block; width:72px; height:48px; object-fit:cover; border-radius:2px; box-shadow:0 0 0 1px rgba(40,28,14,.25), 0 2px 4px rgba(40,28,14,.3)}
 .cp-flags{gap:16px 14px}
+@media (max-width:600px){
+  .cp-flags{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px 8px}
+  .cp-flags .cp-arm{width:auto; min-width:0; gap:4px}
+  .cp-flags .cp-flag-img{width:100%; height:auto; aspect-ratio:3/2}
+  .cp-flags .cp-arm figcaption{font-size:10px; line-height:1.1; overflow-wrap:anywhere}
+  .cp-flags .cp-arm figcaption span{font-size:9.5px}
+}
 html[data-theme="dark"] .cp-flag-img{box-shadow:0 0 0 1px rgba(110,231,255,.35), 0 0 8px rgba(110,231,255,.2)}
 .cp-arm figcaption{font:600 13px/1.15 var(--fell, Georgia), serif; color:var(--ink,#3A2A18); text-align:center}
 .cp-arm figcaption span{display:block; font:italic 12px/1.2 var(--fell, Georgia), serif; opacity:.7; margin-top:2px}
