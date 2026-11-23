@@ -2359,9 +2359,9 @@ html[data-theme="dark"] .stamp-name{font-family:'Orbitron',sans-serif; letter-sp
   margin-bottom:12px; text-align:center}
 .guide-wall{display:grid; grid-template-columns:repeat(3,1fr); gap:16px 12px}
 /* City Guides only: 3 columns mobile (unchanged), 4 on desktop — one narrower than Passport Stamps' 5, matching this panel's smaller two-line footer (city name + "Map guide"). */
-@media (min-width:720px){
-  .guide-wall{grid-template-columns:repeat(4,1fr)}
-}
+/* 3 x 3 at every width: nine guides show, the rest scroll inside the wall */
+.guide-wall{overflow-y:auto; overflow-x:hidden; padding:8px 8px 12px; margin:0 auto; max-width:620px; scrollbar-width:thin; overscroll-behavior:contain}
+.guide-wall.more:not(.end){-webkit-mask-image:linear-gradient(#000 calc(100% - 14px), transparent); mask-image:linear-gradient(#000 calc(100% - 14px), transparent)}   /* fades out while there is more below */
 .guide-sort{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:-6px 0 14px}
 /* The emoji is capped at 52px on the passport wall, which suits a flag glyph. On desktop a guide
    tile is roughly twice as wide as on a phone, so that cap left the emoji marooned in the middle
@@ -8415,7 +8415,16 @@ function renderGuideGrid(){
       el.classList.add('lit');
     });
   });
+  fitGuideWall();
 }
+/* cap the wall at three rows, measured off the ninth stamp so it follows the stamp size at any width */
+function fitGuideWall(){ const w=document.querySelector('#guide-grid .guide-wall'); if(!w) return; w.style.maxHeight='';
+  const items=w.querySelectorAll('.stamp-item'); if(items.length<=9||!w.offsetWidth) return;
+  const top=w.getBoundingClientRect().top, b=items[8].getBoundingClientRect().bottom, nxt=items[9].getBoundingClientRect().top;
+  w.style.maxHeight=Math.round(b-top+Math.min(26,(nxt-b)/2+10))+'px'; w.classList.add('more');
+  if(!w._sc){ w._sc=1; w.addEventListener('scroll',()=>w.classList.toggle('end', w.scrollTop+w.clientHeight>=w.scrollHeight-4),{passive:true}); } }
+window.addEventListener('resize',()=>{ clearTimeout(fitGuideWall._t); fitGuideWall._t=setTimeout(fitGuideWall,150); });
+try{ new ResizeObserver(()=>{ clearTimeout(fitGuideWall._r); fitGuideWall._r=setTimeout(fitGuideWall,60); }).observe(document.getElementById('guide-grid')); }catch(e){}   // also refits when the page first shows
 /* ============ PHOTO GALLERY: Drive folders, filed as stamps ============ */
 // Each city carries four glyphs, matching the passport-stamp anatomy:
 //   emoji  -> the centre mark, full opacity
