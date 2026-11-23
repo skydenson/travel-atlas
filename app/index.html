@@ -8316,7 +8316,9 @@ let GUIDE_SORT='first';   // 'days' | 'alpha' | 'first' — chronological is the
 // by the year it happens to reappear rather than the year it was actually first reached.
 const CITY_GUIDES=[
   {name:'Melbourne',     emoji:'\ud83d\udc28', flag:'\ud83c\udde6\ud83c\uddfa', region:'Oceania',
-   seq:8, dayKey:'Melbourne',     mapKey:'Melbourne',     url:'https://maps.app.goo.gl/AYey3iRzdZ896CMTA?g_st=ac'},
+   seq:9, dayKey:'Melbourne',     mapKey:'Melbourne',     url:'https://maps.app.goo.gl/AYey3iRzdZ896CMTA?g_st=ac'},
+  {name:'Marseille',     emoji:'\u2693', flag:'\ud83c\uddeb\ud83c\uddf7', region:'Europe',
+   seq:10, dayKey:'Marseille',    mapKey:'Marseille',     url:'https://maps.app.goo.gl/CXZkmvPmQoUppMef7?g_st=iw'},
   {name:'Houston',       emoji:'\ud83d\ude80', flag:'\ud83c\uddfa\ud83c\uddf8', region:'North America',
    seq:1, dayKey:'Houston',       mapKey:'Houston',       url:'https://maps.app.goo.gl/pWyXirjH7VDWQ2aF8?g_st=ac'},
   {name:'Tokyo',         emoji:'\ud83d\uddfc', flag:'\ud83c\uddef\ud83c\uddf5', region:'Asia',
@@ -8329,6 +8331,8 @@ const CITY_GUIDES=[
    seq:7, dayKey:'San Francisco', mapKey:'San Francisco', url:'https://maps.app.goo.gl/Jav4PPLnYfzJ4FiJ9?g_st=ac'},
   {name:'Montreal',      emoji:'\u269c\ufe0f', flag:'\ud83c\udde8\ud83c\udde6', region:'North America',
    seq:2, dayKey:'Montreal',      mapKey:'Montreal',      url:'https://maps.app.goo.gl/Po66Ec78FanNZCmc8?g_st=ac'},
+  {name:'Amsterdam',     emoji:'\ud83d\udeb2', flag:'\ud83c\uddf3\ud83c\uddf1', region:'Europe',
+   seq:8, dayKey:'Amsterdam',     mapKey:'Amsterdam',     url:'https://maps.app.goo.gl/ytDrNGdGdeXmVE9Y7?g_st=ac'},
   {name:'Las Vegas',     emoji:'\ud83c\udfb0', flag:'\ud83c\uddfa\ud83c\uddf8', region:'North America',
    seq:3, dayKey:'Las Vegas',     mapKey:'Las Vegas',     url:'https://maps.app.goo.gl/tyTHt6GBKRLpstqy6?g_st=ac'}
 ];
@@ -8382,10 +8386,10 @@ function renderGuideGrid(){
       + ' target="_blank" rel="noopener noreferrer"'
       + ' style="transform:rotate('+tilt(g.name).toFixed(2)+'deg); --sc:var('+rv+')"'
       + ' title="'+title+'">'
-      + '<span class="stamp-badges">'
+      + (days>0||trips>0 ? '<span class="stamp-badges">'   /* a list for a city not yet reached carries no counts */
         + '<span class="stamp-days">'+days+'d</span>'
         + '<span class="stamp-count '+tier(trips)+'">'+trips+'</span>'
-      + '</span>'
+      + '</span>' : '')
       + '<span class="stamp-stage">'
         + (()=>{ /* the wash is the flag the city flies: its own or its province's, Texas for Texas cities, else the country's */
             const k=g.dayKey||g.name, fk=(typeof cityFlagKey==='function')?cityFlagKey(k):null;
