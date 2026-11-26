@@ -1,7 +1,7 @@
 {
  "source": {
   "file": "Travel_Log.xlsx",
-  "modified": null
+  "modified": "2026-11-26T09:11:33.000Z"
  },
  "years": [
   2022,
@@ -161,10 +161,10 @@
     0,
     0,
     2,
-    9,
+    8,
     0
    ],
-   "total": 11
+   "total": 10
   },
   {
    "name": "Switzerland",
@@ -424,9 +424,9 @@
     8,
     0,
     86,
-    60
+    57
    ],
-   "total": 168
+   "total": 165
   },
   {
    "name": "California",
@@ -501,6 +501,18 @@
    "total": 8
   },
   {
+   "name": "Pennsylvania",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    3
+   ],
+   "total": 5
+  },
+  {
    "name": "Illinois",
    "days": [
     0,
@@ -511,18 +523,6 @@
     0
    ],
    "total": 4
-  },
-  {
-   "name": "Pennsylvania",
-   "days": [
-    0,
-    0,
-    0,
-    0,
-    2,
-    0
-   ],
-   "total": 2
   },
   {
    "name": "Maryland",
@@ -639,9 +639,9 @@
     8,
     0,
     85,
-    60
+    57
    ],
-   "total": 167
+   "total": 164
   },
   {
    "name": "Melbourne",
@@ -959,21 +959,6 @@
    "total": 6
   },
   {
-   "name": "Grenoble",
-   "nation": "France",
-   "flag": "",
-   "region": "Europe",
-   "days": [
-    0,
-    0,
-    0,
-    0,
-    6,
-    0
-   ],
-   "total": 6
-  },
-  {
    "name": "San Francisco",
    "nation": "California",
    "flag": "",
@@ -1015,6 +1000,21 @@
     3,
     0,
     0
+   ],
+   "total": 5
+  },
+  {
+   "name": "Philadelphia",
+   "nation": "Pennsylvania",
+   "flag": "",
+   "region": "North America",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    3
    ],
    "total": 5
   },
@@ -1209,6 +1209,21 @@
     0,
     2,
     1,
+    0
+   ],
+   "total": 3
+  },
+  {
+   "name": "Grenoble",
+   "nation": "France",
+   "flag": "",
+   "region": "Europe",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    3,
     0
    ],
    "total": 3
@@ -1409,21 +1424,6 @@
    "total": 2
   },
   {
-   "name": "Philadelphia",
-   "nation": "Pennsylvania",
-   "flag": "",
-   "region": "North America",
-   "days": [
-    0,
-    0,
-    0,
-    0,
-    2,
-    0
-   ],
-   "total": 2
-  },
-  {
    "name": "Reno",
    "nation": "Nevada",
    "flag": "",
@@ -1494,6 +1494,21 @@
     0,
     0,
     0,
+    0
+   ],
+   "total": 1
+  },
+  {
+   "name": "Annecy",
+   "nation": "France",
+   "flag": "",
+   "region": "Europe",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    1,
     0
    ],
    "total": 1
@@ -1709,6 +1724,21 @@
    "total": 1
   },
   {
+   "name": "Lyon",
+   "nation": "France",
+   "flag": "",
+   "region": "Europe",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "total": 1
+  },
+  {
    "name": "Newark",
    "nation": "New Jersey",
    "flag": "",
@@ -1882,6 +1912,6 @@
   7,
   0
  ],
- "totalDaysAbroad": 309,
+ "totalDaysAbroad": 308,
  "totalUSDays": 1607
 }

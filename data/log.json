@@ -3006,7 +3006,7 @@
    "section": "EUROPE"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-11-20",
    "mode": "plane",
    "dep": "Lisbon",
    "via": null,
@@ -3019,29 +3019,16 @@
    "section": "EUROPE"
   },
   {
-   "date": "2026-11-20",
+   "date": "2026-11-21",
    "mode": "train",
    "dep": "Paris",
-   "via": null,
-   "arr": "Grenoble",
-   "flag": "🇫🇷",
+   "via": "Grenoble",
+   "arr": "Geneva",
+   "flag": "🇨🇭",
    "notes": "Reunite w/ Cem",
    "provider": null,
    "sheet": 2026,
    "row": 60,
-   "section": "EUROPE"
-  },
-  {
-   "date": "2026-11-22",
-   "mode": "bus",
-   "dep": "Grenoble",
-   "via": null,
-   "arr": "Geneva",
-   "flag": "🇨🇭",
-   "notes": null,
-   "provider": null,
-   "sheet": 2026,
-   "row": 61,
    "section": "EUROPE"
   },
   {
@@ -3054,13 +3041,26 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 62,
+   "row": 61,
    "section": "EUROPE"
   },
   {
    "date": "2026-11-23",
-   "mode": "train",
+   "mode": "bus",
    "dep": "Chamonix",
+   "via": null,
+   "arr": "Annecy",
+   "flag": "🇫🇷",
+   "notes": null,
+   "provider": null,
+   "sheet": 2026,
+   "row": 62,
+   "section": "EUROPE"
+  },
+  {
+   "date": "2026-11-24",
+   "mode": "bus",
+   "dep": "Annecy",
    "via": null,
    "arr": "Grenoble",
    "flag": "🇫🇷",
@@ -3068,6 +3068,32 @@
    "provider": null,
    "sheet": 2026,
    "row": 63,
+   "section": "EUROPE"
+  },
+  {
+   "date": "2026-11-26",
+   "mode": "bus",
+   "dep": "Grenoble",
+   "via": null,
+   "arr": "Lyon",
+   "flag": "🇫🇷",
+   "notes": null,
+   "provider": null,
+   "sheet": 2026,
+   "row": 64,
+   "section": "EUROPE"
+  },
+  {
+   "date": "2026-11-27",
+   "mode": "bus",
+   "dep": "Lyon",
+   "via": null,
+   "arr": "Grenoble",
+   "flag": "🇫🇷",
+   "notes": null,
+   "provider": null,
+   "sheet": 2026,
+   "row": 65,
    "section": "EUROPE"
   },
   {
@@ -3080,7 +3106,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 65,
+   "row": 66,
    "section": "EUROPE"
   },
   {
@@ -3093,7 +3119,7 @@
    "notes": null,
    "provider": "Air Portugal TP453",
    "sheet": 2026,
-   "row": 66,
+   "row": 67,
    "section": "EUROPE"
   },
   {
@@ -3106,7 +3132,7 @@
    "notes": null,
    "provider": "Air Portugal TP211",
    "sheet": 2026,
-   "row": 68,
+   "row": 70,
    "section": "AMERICA"
   },
   {
@@ -3119,7 +3145,7 @@
    "notes": null,
    "provider": "Southwest",
    "sheet": 2026,
-   "row": 69,
+   "row": 71,
    "section": "AMERICA"
   },
   {
@@ -3132,7 +3158,7 @@
    "notes": null,
    "provider": "Southwest",
    "sheet": 2026,
-   "row": 70,
+   "row": 72,
    "section": "AMERICA"
   },
   {
@@ -3145,7 +3171,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 71,
+   "row": 73,
    "section": "AMERICA"
   },
   {
@@ -3158,7 +3184,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 72,
+   "row": 74,
    "section": "AMERICA"
   },
   {
@@ -3171,7 +3197,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 73,
+   "row": 75,
    "section": "AMERICA"
   },
   {
@@ -3184,7 +3210,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 74,
+   "row": 76,
    "section": "AMERICA"
   },
   {
@@ -3197,7 +3223,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 75,
+   "row": 77,
    "section": "AMERICA"
   },
   {
@@ -3210,7 +3236,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 76,
+   "row": 78,
    "section": "AMERICA"
   },
   {
@@ -3223,7 +3249,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 77,
+   "row": 79,
    "section": "AMERICA"
   },
   {
@@ -3236,7 +3262,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 78,
+   "row": 80,
    "section": "AMERICA"
   },
   {
@@ -3249,7 +3275,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 79,
+   "row": 81,
    "section": "AMERICA"
   },
   {
@@ -3262,7 +3288,7 @@
    "notes": null,
    "provider": "Princess Cruise",
    "sheet": 2026,
-   "row": 80,
+   "row": 82,
    "section": "AMERICA"
   },
   {
@@ -3275,7 +3301,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 82,
+   "row": 84,
    "section": "EUROPE / MIDDLE EAST"
   },
   {
@@ -3288,12 +3314,12 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 83,
+   "row": 85,
    "section": "EUROPE / MIDDLE EAST"
   },
   {
    "date": "2027-01-03",
-   "mode": null,
+   "mode": "car",
    "dep": "Dubai",
    "via": null,
    "arr": "Abu Dhabi",
@@ -3306,7 +3332,7 @@
   },
   {
    "date": "2027-01-06",
-   "mode": null,
+   "mode": "car",
    "dep": "Abu Dhabi",
    "via": null,
    "arr": "Ras Al Khaimah",
@@ -3319,7 +3345,7 @@
   },
   {
    "date": "2027-01-07",
-   "mode": null,
+   "mode": "car",
    "dep": "Ras Al Khaimah",
    "via": null,
    "arr": "Dubai",
@@ -3422,6 +3448,32 @@
    "section": "AMERICA"
   },
   {
+   "date": "2027-02-11",
+   "mode": "train",
+   "dep": "New York City",
+   "via": null,
+   "arr": "Philadelphia",
+   "flag": "🇺🇸",
+   "notes": "Wharton - Weitzman Future of Cities Forum 2027",
+   "provider": null,
+   "sheet": 2027,
+   "row": 16,
+   "section": "AMERICA"
+  },
+  {
+   "date": "2027-02-14",
+   "mode": "train",
+   "dep": "Philadelphia",
+   "via": null,
+   "arr": "New York City",
+   "flag": "🇺🇸",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 17,
+   "section": "AMERICA"
+  },
+  {
    "date": "2027-03-10",
    "mode": "plane",
    "dep": "New York City",
@@ -3431,7 +3483,7 @@
    "notes": "Solo trip",
    "provider": null,
    "sheet": 2027,
-   "row": 18,
+   "row": 23,
    "section": "AFRICA"
   },
   {
@@ -3444,7 +3496,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2027,
-   "row": 19,
+   "row": 24,
    "section": "AFRICA"
   },
   {
@@ -3457,7 +3509,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2027,
-   "row": 20,
+   "row": 25,
    "section": "AFRICA"
   },
   {
@@ -3470,7 +3522,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2027,
-   "row": 22,
+   "row": 27,
    "section": "AMERICA"
   }
  ],
@@ -3517,12 +3569,12 @@
   },
   {
    "year": 2026,
-   "row": 67,
+   "row": 69,
    "name": "AMERICA"
   },
   {
    "year": 2026,
-   "row": 81,
+   "row": 83,
    "name": "EUROPE / MIDDLE EAST"
   },
   {
@@ -3532,12 +3584,12 @@
   },
   {
    "year": 2027,
-   "row": 17,
+   "row": 22,
    "name": "AFRICA"
   },
   {
    "year": 2027,
-   "row": 21,
+   "row": 26,
    "name": "AMERICA"
   }
  ]
