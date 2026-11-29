@@ -3328,6 +3328,32 @@ html[data-theme="dark"] #map2d-panel{
 #cmLakes path{fill:var(--cm-ocean); stroke:var(--cm-subline); stroke-width:.6; vector-effect:non-scaling-stroke; pointer-events:none}
 #map2d-panel .rt-mapwrap{position:relative}
 #rtMap{display:block; width:100%; height:auto; aspect-ratio:960/500; touch-action:none; cursor:grab}
+/* expand: the map takes the top two thirds of the screen, the year timeline the bottom third */
+#map2d-panel .rt-expand{position:absolute; right:calc(10px + env(safe-area-inset-right,0px)); bottom:10px; z-index:6; width:34px; height:34px; display:grid; place-items:center; padding:0; cursor:pointer;
+  border-radius:8px; border:1px solid var(--rt-line); background:var(--rt-surface); color:var(--rt-ac); box-shadow:0 2px 6px rgba(40,28,14,.25)}
+#map2d-panel .rt-expand svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+#map2d-panel .rt-expand .ex-close, #map2d-panel.rt-full .rt-expand .ex-open{display:none}
+#map2d-panel.rt-full .rt-expand .ex-close{display:inline}
+#map2d-panel.rt-full{position:fixed; inset:0; z-index:2000; margin:0; border-radius:0; display:flex; flex-direction:column; background:var(--rt-surface);
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#map2d-panel.rt-full .rt-stage{margin:0; border:0; border-radius:0; flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
+#map2d-panel.rt-full .rt-mapwrap{flex:0 0 66.6%; min-height:0}
+#map2d-panel.rt-full #rtMap{height:100%; aspect-ratio:auto}
+#map2d-panel.rt-full .ry-panel{flex:1 1 0; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding-top:10px; padding-bottom:12px}
+#map2d-panel.rt-full .rt-ctrl{display:none}
+#map2d-panel.rt-full .ry-title{font-size:.86em}
+#map2d-panel.rt-full .ry-sum{font-size:.82em}
+/* Pacific / Atlantic tucked into a small corner switch */
+#map2d-panel.rt-full .ry-headr{position:absolute; right:10px; top:6px; transform:scale(.72); transform-origin:100% 0; opacity:.85}
+#map2d-panel.rt-full .ry-head{position:relative}
+body.rt-full-open{overflow:hidden}
+#map2d-panel.rt-full{z-index:10050}
+body.rt-full-open .pagenav, body.rt-full-open #pagenav, body.rt-full-open .page-nav{visibility:hidden}   /* the full map covers the tab bar */
+#map2d-panel .rt-tap{cursor:pointer}
+/* a city's card takes over the bottom third while the map is expanded */
+#map2d-panel.rt-full .rt-ccard:not([hidden]){position:fixed; left:0; right:0; bottom:0; top:auto; height:33.4%; z-index:7; margin:0; padding:12px max(14px, env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(14px, env(safe-area-inset-left,0px));
+  overflow-y:auto; overscroll-behavior:contain; background:var(--rt-surface); border-top:1px solid var(--rt-line); box-shadow:0 -6px 18px rgba(40,28,14,.18)}
+#map2d-panel.rt-full .rt-ccard .gcard{max-width:none; width:100%; margin:0 auto}
 #rtMap:active{cursor:grabbing}
 /* Phones keep the map's own shape: a taller box only added bands of empty sea above and below the world. */
 #map2d-panel .rt-land{fill:var(--rt-land0); stroke:var(--rt-landline); stroke-width:.6; vector-effect:non-scaling-stroke; transition:fill .35s}
@@ -6115,6 +6141,7 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
           <div class="ry-place" id="ryPlace" hidden><span class="ry-place-n" id="ryPlaceN"></span><span class="ry-place-c" id="ryPlaceC"></span></div>
           <div class="zoom-btns"><button type="button" class="zbtn" id="rtZin" aria-label="Zoom in">+</button><button type="button" class="zbtn" id="rtZfit" aria-label="Fit">⊙</button><button type="button" class="zbtn" id="rtZout" aria-label="Zoom out">−</button></div>
           <div class="rt-ccard" id="rtCard" hidden></div>
+          <button type="button" class="rt-expand" id="rtExpand" aria-label="Expand map" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ex-open" d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/><path class="ex-close" d="M8 3v5H3M17 8h-5V3M12 17v-5h5M3 12h5v5"/></svg></button>
         </div>
         <div class="ry-panel" id="ryPanel">
           <div class="ry-head">
@@ -15339,8 +15366,16 @@ let proj, gp, ROT=null;
 function makeProj(){ if(ROT===null) ROT=S.center==='pacific'?-160:20; proj=d3.geoNaturalEarth1().rotate([ROT,0]); proj.fitExtent([[6,6],[W-6,H-6]],{type:'Sphere'}); gp=d3.geoPath(proj); }
 const P=ll=>proj([ll[1],ll[0]]);
 const landSel=()=>d3.select('#rtLand').selectAll('path.rt-land'), subSel=()=>d3.select('#rtSubs').selectAll('path.rt-sub');
-function drawBase(){ d3.select('#rtLand').selectAll('path.rt-land').data(world).join('path').attr('class','rt-land').attr('d',gp);
-  d3.select('#rtSubs').selectAll('path.rt-sub').data(SUBF).join('path').attr('class','rt-sub').attr('d',gp); drawLakes(); _beenKey=null; }
+/* a tap on a country you've been to opens its profile (a drag never counts: d3-zoom swallows that click) */
+const flagOfPoly=()=>{ const m={}; Object.entries(polyOfFlag).forEach(([f,p])=>{ if(p) m[p]=f; }); return m; };
+const flagOfCC=Object.fromEntries(Object.entries(CCF).map(([f,c])=>[c,f]));
+function openFlag(ev,f){ if(!f||typeof openCountryProfile!=='function') return; ev.stopPropagation(); openCountryProfile(f); }
+function drawBase(){ const fop=flagOfPoly();
+  d3.select('#rtLand').selectAll('path.rt-land').data(world).join('path').attr('class','rt-land').attr('d',gp)
+    .classed('rt-tap',d=>!!fop[d.properties&&d.properties.name]).on('click',(ev,d)=>openFlag(ev,fop[d.properties&&d.properties.name]));
+  d3.select('#rtSubs').selectAll('path.rt-sub').data(SUBF).join('path').attr('class','rt-sub').attr('d',gp)
+    .classed('rt-tap',d=>!!flagOfCC[d.properties&&d.properties.cc]).on('click',(ev,d)=>openFlag(ev,flagOfCC[d.properties&&d.properties.cc]));
+  drawLakes(); _beenKey=null; }
 function drawLakes(){ d3.select('#rtCaClip').selectAll('path').data(SUBF.filter(f=>f.properties.cc==='CA')).join('path').attr('d',gp);
   d3.select('#rtLakes').selectAll('path').data([LAKES_GEO]).join('path').attr('class','rt-lake').attr('d',gp); }
 
@@ -15394,6 +15429,16 @@ function fitPoints(pts,ms=900,maxK=8){ if(!pts.length) return; const xs=pts.map(
 $('rtZin').onclick=()=>svg.transition().duration(350).call(zoom.scaleBy,1.8);
 $('rtZout').onclick=()=>svg.transition().duration(350).call(zoom.scaleBy,1/1.8);
 $('rtZfit').onclick=()=>fitHome();
+/* expand to two thirds of the screen; the svg slices to fill, so the zoom extent follows the visible area */
+(function(){ const panel=$('map2d-panel'), btn=$('rtExpand');
+  const set=on=>{ panel.classList.toggle('rt-full',on); document.body.classList.toggle('rt-full-open',on); btn.setAttribute('aria-pressed',on); btn.setAttribute('aria-label',on?'Close full map':'Expand map');
+    svg.attr('preserveAspectRatio', on?'xMidYMid slice':null);
+    const vis=()=>{ const r=svg.node().getBoundingClientRect(); if(!on||!r.width) return [[0,0],[960,500]]; const s=Math.max(r.width/960,r.height/500), w=r.width/s, h=r.height/s; return [[(960-w)/2,(500-h)/2],[(960+w)/2,(500+h)/2]]; };
+    requestAnimationFrame(()=>{ zoom.extent(vis()); fitHome(0); }); };   // the visible area, so a sliced map can still be panned edge to edge
+  btn.addEventListener('click',()=>set(!panel.classList.contains('rt-full')));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&panel.classList.contains('rt-full')) set(false); });
+  window.addEventListener('resize',()=>{ if(panel.classList.contains('rt-full')) set(true); });
+})();
 
 /* ---------- city focus ---------- */
 function setFocus(city){ S.focus=city; const box=$('rtCard');
