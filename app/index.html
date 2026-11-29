@@ -3358,7 +3358,7 @@ body.rt-full-open .pagenav, body.rt-full-open #pagenav, body.rt-full-open .page-
 /* Phones keep the map's own shape: a taller box only added bands of empty sea above and below the world. */
 #map2d-panel .rt-land{fill:var(--rt-land0); stroke:var(--rt-landline); stroke-width:.6; vector-effect:non-scaling-stroke; transition:fill .35s}
 #map2d-panel .ry-on .rt-land{fill:var(--rt-land); stroke:var(--rt-land-line)}
-#map2d-panel .rt-sub{fill:transparent; stroke:var(--rt-subline); stroke-width:.55; vector-effect:non-scaling-stroke; transition:opacity .3s, fill .35s}
+#map2d-panel .rt-sub{fill:transparent; stroke:var(--rt-subline); stroke-width:.55; vector-effect:non-scaling-stroke; transition:fill .35s}   /* opacity follows the zoom itself, no lag */
 #map2d-panel .rt-stage:not(.ry-on) .rt-sub.been{fill:color-mix(in srgb, var(--rt-ac) 16%, transparent)}
 #map2d-panel .rt-stage:not(.ry-on) .rt-sub.unbeen{fill:var(--rt-sub-unbeen)}
 #map2d-panel .ry-on .rt-sub{stroke:var(--rt-land-line)}
@@ -15370,7 +15370,15 @@ const landSel=()=>d3.select('#rtLand').selectAll('path.rt-land'), subSel=()=>d3.
 /* a tap on a country you've been to opens its profile (a drag never counts: d3-zoom swallows that click) */
 const flagOfPoly=()=>{ const m={}; Object.entries(polyOfFlag).forEach(([f,p])=>{ if(p) m[p]=f; }); return m; };
 const flagOfCC=Object.fromEntries(Object.entries(CCF).map(([f,c])=>[c,f]));
+/* a finger is wide: a tap that lands near a city dot means the city, not the country under it */
+function nearCity(ev){ const x=ev.clientX, y=ev.clientY; if(x==null) return null; let best=null, bd=24*24;
+  document.querySelectorAll('#rtCities circle').forEach(c=>{ const r=c.getBoundingClientRect(); if(!r.width) return; const dx=r.x+r.width/2-x, dy=r.y+r.height/2-y, d=dx*dx+dy*dy; if(d<bd){ bd=d; best=c; } });
+  return best; }
 function openFlag(ev,f){ if(!f||typeof openCountryProfile!=='function') return; ev.stopPropagation(); openCountryProfile(f); }
+/* caught before anything else on the map: land, sea or a route, a tap near a dot goes to that city */
+document.getElementById('rtMap').addEventListener('click',ev=>{ if(ev._city||ev.target.closest('#rtCities')) return;
+  const c=nearCity(ev); if(!c) return; ev.stopPropagation(); ev.preventDefault();
+  const e2=new MouseEvent('click',{bubbles:true,clientX:ev.clientX,clientY:ev.clientY}); e2._city=1; c.dispatchEvent(e2); }, true);
 function drawBase(){ const fop=flagOfPoly();
   d3.select('#rtLand').selectAll('path.rt-land').data(world).join('path').attr('class','rt-land').attr('d',gp)
     .classed('rt-tap',d=>!!fop[d.properties&&d.properties.name]).on('click',(ev,d)=>openFlag(ev,fop[d.properties&&d.properties.name]));
@@ -15417,8 +15425,8 @@ const SUBBED=new Set(['CA','AU','ID','JP','MY','MX']);   // countries shaded by 
 function beenSet(){ const ys=S.year==='all'?YRS:[YRS[S.year]], set=new Set();
   ys.forEach(y=>(D.rows[y]||[]).forEach(x=>{ if(x.k==='state') set.add('US|'+x.name); else if(SUBBED.has(CCF[x.flag])) x.cities.forEach(c=>{ const g=regionOf(c); if(g&&g[0]===CCF[x.flag]) set.add(g.join('|')); }); }));
   return set; }
-const SUB_K=4;   // states and provinces only once you're well zoomed in
-function drawSub(){ subSel().style('opacity',Y.on||S.k>=SUB_K?1:0);
+const SUB_K0=3, SUB_K=4.5;   // states fade in across this zoom range, so there is no sudden flip from one country colour to many states
+function drawSub(){ const t=Math.max(0,Math.min(1,(S.k-SUB_K0)/(SUB_K-SUB_K0))); subSel().style('opacity',Y.on?1:t).style('pointer-events',Y.on||t>.5?null:'none');
   const key=String(S.year); if(key!==_beenKey){ _beenKey=key; const b=beenSet(); subSel().classed('been',f=>b.has(f.properties.cc+'|'+f.properties.sub)).classed('unbeen',f=>!b.has(f.properties.cc+'|'+f.properties.sub)); } }
 
 /* ---------- zoom ---------- */
