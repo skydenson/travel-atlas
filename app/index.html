@@ -3340,6 +3340,7 @@ html[data-theme="dark"] #map2d-panel{
 #map2d-panel.rt-full .rt-mapwrap{flex:0 0 66.6%; min-height:0}
 #map2d-panel.rt-full #rtMap{height:100%; aspect-ratio:auto}
 #map2d-panel.rt-full .ry-panel{flex:1 1 0; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding-top:10px; padding-bottom:12px}
+#map2d-panel .ry-panel > *{flex-shrink:0}   /* a short panel scrolls; it never squashes the year cards (their bar and Replay line stay whole) */
 #map2d-panel.rt-full .rt-ctrl{display:none}
 #map2d-panel.rt-full .ry-title{font-size:.86em}
 #map2d-panel.rt-full .ry-sum{font-size:.82em}
