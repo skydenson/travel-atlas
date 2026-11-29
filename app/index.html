@@ -3344,7 +3344,8 @@ html[data-theme="dark"] #map2d-panel{
 #map2d-panel.rt-full .ry-title{font-size:.86em}
 #map2d-panel.rt-full .ry-sum{font-size:.82em}
 /* Pacific / Atlantic tucked into a small corner switch */
-#map2d-panel.rt-full .ry-headr{position:absolute; right:10px; top:6px; transform:scale(.72); transform-origin:100% 0; opacity:.85}
+#map2d-panel.rt-full .ry-head{display:flex; flex-direction:column; align-items:stretch; gap:6px}
+#map2d-panel.rt-full .ry-headr{position:static; justify-content:flex-start; flex-wrap:nowrap; zoom:.78; opacity:.9}   /* a small row of its own under the summary, never over it */
 #map2d-panel.rt-full .ry-head{position:relative}
 body.rt-full-open{overflow:hidden}
 #map2d-panel.rt-full{z-index:10050}
@@ -15433,7 +15434,9 @@ function drawSub(){ const t=Math.max(0,Math.min(1,(S.k-SUB_K0)/(SUB_K-SUB_K0)));
 const svg=d3.select('#rtMap'), zg=d3.select('#rtZg');
 const zoom=d3.zoom().scaleExtent([1,60]).translateExtent([[-80,-80],[W+80,H+80]]).on('zoom',ev=>{ zg.attr('transform',ev.transform); S.k=ev.transform.k; drawCities(); drawSub(); yoScalePin(); });
 svg.call(zoom).on('dblclick.zoom',null).on('click',()=>{ if(S.focus) setFocus(null); });
-function fitRect(x0,y0,x1,y1,ms,maxK){ const k=Math.max(1,Math.min(maxK||40,.9/Math.max((x1-x0)/W,(y1-y0)/H))); svg.transition().duration(ms).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2)); }
+/* the part of the 960x500 map actually on screen (the expanded map is cropped to fill, so it shows less width) */
+function visWH(){ const r=svg.node().getBoundingClientRect(); if(!r.width||svg.attr('preserveAspectRatio')!=='xMidYMid slice') return [W,H]; const sc=Math.max(r.width/W,r.height/H); return [r.width/sc, r.height/sc]; }
+function fitRect(x0,y0,x1,y1,ms,maxK){ const [vw,vh]=visWH(); const k=Math.max(1,Math.min(maxK||40,.9/Math.max((x1-x0)/vw,(y1-y0)/vh))); svg.transition().duration(ms).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2)); }
 function fitHome(ms=900){ svg.transition().duration(ms).call(zoom.transform,d3.zoomIdentity); }
 function fitPoints(pts,ms=900,maxK=8){ if(!pts.length) return; const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); fitRect(Math.min(...xs)-20,Math.min(...ys)-20,Math.max(...xs)+20,Math.max(...ys)+20,ms,maxK); }
 $('rtZin').onclick=()=>svg.transition().duration(350).call(zoom.scaleBy,1.8);
@@ -15460,7 +15463,10 @@ function setFocus(city){ S.focus=city; const box=$('rtCard');
   box.innerHTML=`<div class="gcard"><div class="gc-h"><span class="gc-fl">${D.flag[city]||''}</span><span class="gc-n">${city}</span></div><div class="gc-t"><b>${tot}</b><span>days total</span></div>
     <div class="gc-ys">${YRS.map((y,i)=>days[i]?`<div class="gc-y"><span>${y}</span><i><u style="width:${Math.max(4,Math.round(days[i]/mx*100))}%"></u></i><b>${days[i]} d</b></div>`:'').join('')}</div>
     ${top.length?`<div class="gc-sub gc-sub-row"><span>Top connections${S.year==='all'?'':' in '+YRS[S.year]}</span><span class="gc-sub-n"><b>${Object.values(links).reduce((a,x)=>a+x.n,0)}</b> total</span></div><div class="gc-links">${top.map(([o,x])=>`<div><span>${MODE_I[x.m]} ${o}</span><b>${x.n}×</b></div>`).join('')}</div>`:''}</div>`;
-  box.hidden=false; drawRoutes(); drawCities(); fitPoints([P(D.coord[city])].concat(top.map(([o])=>P(D.coord[o]))),900,7); }
+  box.hidden=false; drawRoutes(); drawCities();
+  /* the city sits dead centre; the frame grows evenly round it to take in its top connections */
+  const c=P(D.coord[city]); let dx=0, dy=0; top.forEach(([o])=>{ const q=P(D.coord[o]); dx=Math.max(dx,Math.abs(q[0]-c[0])); dy=Math.max(dy,Math.abs(q[1]-c[1])); });
+  fitRect(c[0]-dx-20,c[1]-dy-20,c[0]+dx+20,c[1]+dy+20,900,7); }
 
 /* ================= Year Overview =================
    Year pill, summary, progress rail with a knob, a ribbon of stays under a fixed playhead,
