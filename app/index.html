@@ -3337,7 +3337,7 @@ html[data-theme="dark"] #map2d-panel{
 #map2d-panel.rt-full{position:fixed; inset:0; z-index:2000; margin:0; border-radius:0; display:flex; flex-direction:column; background:var(--rt-surface);
   padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #map2d-panel.rt-full .rt-stage{margin:0; border:0; border-radius:0; flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
-#map2d-panel.rt-full .rt-mapwrap{flex:0 0 66.6%; min-height:0}
+#map2d-panel.rt-full .rt-mapwrap{flex:0 0 60%; min-height:0}
 #map2d-panel.rt-full #rtMap{height:100%; aspect-ratio:auto}
 #map2d-panel.rt-full .ry-panel{flex:1 1 0; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding-top:10px; padding-bottom:12px}
 #map2d-panel .ry-panel > *{flex-shrink:0}   /* a short panel scrolls; it never squashes the year cards (their bar and Replay line stay whole) */
@@ -3359,7 +3359,7 @@ body.rt-full-open{overflow:hidden}
 body.rt-full-open .pagenav, body.rt-full-open #pagenav, body.rt-full-open .page-nav{visibility:hidden}   /* the full map covers the tab bar */
 #map2d-panel .rt-tap{cursor:pointer}
 /* a city's card takes over the bottom third while the map is expanded */
-#map2d-panel.rt-full .rt-ccard:not([hidden]){position:fixed; left:0; right:0; bottom:0; top:auto; height:33.4%; z-index:7; margin:0; padding:12px max(14px, env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(14px, env(safe-area-inset-left,0px));
+#map2d-panel.rt-full .rt-ccard:not([hidden]){position:fixed; left:0; right:0; bottom:0; top:auto; height:40%; z-index:7; margin:0; padding:12px max(14px, env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(14px, env(safe-area-inset-left,0px));
   overflow-y:auto; overscroll-behavior:contain; background:var(--rt-surface); border-top:1px solid var(--rt-line); box-shadow:0 -6px 18px rgba(40,28,14,.18)}
 #map2d-panel.rt-full .rt-ccard .gcard{max-width:none; width:100%; margin:0 auto}
 #rtMap:active{cursor:grabbing}
