@@ -3342,8 +3342,14 @@ html[data-theme="dark"] #map2d-panel{
 #map2d-panel.rt-full .ry-panel{flex:1 1 0; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding-top:10px; padding-bottom:12px}
 #map2d-panel .ry-panel > *{flex-shrink:0}   /* a short panel scrolls; it never squashes the year cards (their bar and Replay line stay whole) */
 #map2d-panel.rt-full .rt-ctrl{display:none}
-#map2d-panel.rt-full .ry-title{font-size:.86em}
-#map2d-panel.rt-full .ry-sum{font-size:.82em}
+/* expanded and in a year: one back button (top right of the header) instead of All routes and the collapse button */
+#map2d-panel .ry-back{display:none}
+#map2d-panel.rt-full .ry-panel:not(.ry-all) .ry-back{display:grid; place-items:center; position:absolute; right:0; top:0; width:34px; height:34px; padding:0; cursor:pointer;
+  border-radius:50%; border:1px solid var(--rt-ac); background:var(--rt-surface); color:var(--rt-ac)}
+#map2d-panel .ry-back svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+#map2d-panel.rt-full .ry-panel:not(.ry-all) .ry-exit{display:none}
+#map2d-panel.rt-full .ry-panel:not(.ry-all) .ry-head > div:first-child{padding-right:44px}
+#map2d-panel.rt-full:has(.ry-panel:not(.ry-all)) .rt-expand{display:none}
 /* Pacific / Atlantic tucked into a small corner switch */
 #map2d-panel.rt-full .ry-head{display:flex; flex-direction:column; align-items:stretch; gap:6px}
 #map2d-panel.rt-full .ry-headr{position:static; justify-content:flex-start; flex-wrap:nowrap; zoom:.78; opacity:.9}   /* a small row of its own under the summary, never over it */
@@ -6153,6 +6159,7 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
               <div class="ry-sum" id="rySum"></div>
             </div>
             <div class="ry-headr"><div class="ry-views" role="group" aria-label="Map center"><button type="button" class="ry-view ry-ctr" data-c="pacific" aria-pressed="false">Pacific</button><button type="button" class="ry-view ry-ctr" data-c="atlantic" aria-pressed="true">Atlantic</button></div><button type="button" class="ry-exit" id="ryExit" hidden>All routes</button></div>
+            <button type="button" class="ry-back" id="ryBack" aria-label="Back to all routes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
           </div>
           <div class="ry-years" id="ryYears" role="list" aria-label="Choose a year to replay"></div>
           <div class="ry-progrow">
@@ -15450,6 +15457,7 @@ $('rtZfit').onclick=()=>fitHome();
     const vis=()=>{ const r=svg.node().getBoundingClientRect(); if(!on||!r.width) return [[0,0],[960,500]]; const s=Math.max(r.width/960,r.height/500), w=r.width/s, h=r.height/s; return [[(960-w)/2,(500-h)/2],[(960+w)/2,(500+h)/2]]; };
     requestAnimationFrame(()=>{ zoom.extent(vis()); fitHome(0); }); };   // the visible area, so a sliced map can still be panned edge to edge
   btn.addEventListener('click',()=>set(!panel.classList.contains('rt-full')));
+  $('ryBack').addEventListener('click',()=>$('ryExit').click());   // same as All routes
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&panel.classList.contains('rt-full')) set(false); });
   window.addEventListener('resize',()=>{ if(panel.classList.contains('rt-full')) set(true); });
 })();
