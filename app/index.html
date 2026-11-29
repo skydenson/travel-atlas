@@ -3375,7 +3375,7 @@ body.rt-full-open .pagenav, body.rt-full-open #pagenav, body.rt-full-open .page-
 #map2d-panel .rt-pinlabel{font:700 9px var(--rt-mono); fill:var(--ink); paint-order:stroke; stroke:var(--rt-sunk); stroke-width:2.5px; stroke-linejoin:round}
 #rtSub{font-size:12px; color:var(--ink-faint); margin-top:4px; font-family:var(--rt-mono)}
 #map2d-panel .zoom-btns{top:14px; bottom:auto}
-#map2d-panel .rt-ccard{position:absolute; left:14px; bottom:14px; z-index:3}
+#map2d-panel .rt-ccard{position:absolute; left:14px; bottom:14px; z-index:3; max-height:calc(100% - 28px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; touch-action:pan-y}   /* a long city card scrolls inside itself */
 @media (max-width:560px){ #map2d-panel .rt-ccard{position:static; padding:10px} #map2d-panel .rt-ccard .gcard{max-width:none} }
 .gc-sub-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
 .gc-sub-n b{color:var(--accent, #8f3a2c); letter-spacing:.06em}
@@ -15416,7 +15416,8 @@ const SUBBED=new Set(['CA','AU','ID','JP','MY','MX']);   // countries shaded by 
 function beenSet(){ const ys=S.year==='all'?YRS:[YRS[S.year]], set=new Set();
   ys.forEach(y=>(D.rows[y]||[]).forEach(x=>{ if(x.k==='state') set.add('US|'+x.name); else if(SUBBED.has(CCF[x.flag])) x.cities.forEach(c=>{ const g=regionOf(c); if(g&&g[0]===CCF[x.flag]) set.add(g.join('|')); }); }));
   return set; }
-function drawSub(){ subSel().style('opacity',Y.on||S.k>=2.2?1:0);
+const SUB_K=4;   // states and provinces only once you're well zoomed in
+function drawSub(){ subSel().style('opacity',Y.on||S.k>=SUB_K?1:0);
   const key=String(S.year); if(key!==_beenKey){ _beenKey=key; const b=beenSet(); subSel().classed('been',f=>b.has(f.properties.cc+'|'+f.properties.sub)).classed('unbeen',f=>!b.has(f.properties.cc+'|'+f.properties.sub)); } }
 
 /* ---------- zoom ---------- */
