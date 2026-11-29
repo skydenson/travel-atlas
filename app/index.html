@@ -3383,7 +3383,8 @@ body.rt-full-open .pagenav, body.rt-full-open #pagenav, body.rt-full-open .page-
 .gc-sub{font:700 10px/1 'Courier Prime',monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); margin:11px 0 6px}
 .gc-links{display:flex; flex-direction:column; gap:4px; font:12px 'Courier Prime',monospace}
 .gc-links div{display:flex; justify-content:space-between; gap:10px} .gc-links b{color:var(--ink)} .gc-links span{color:var(--ink-dim)}
-.rt-tt{position:fixed; pointer-events:none; z-index:9999}
+.rt-tt{position:fixed; pointer-events:none; z-index:10100}
+@media (hover:none){ .rt-tt{pointer-events:auto} }   /* on touch a tap on the preview lands on it, not on the country beneath */
 
 /* ---- Year Overview (same parts and palette as the old pop-up) ---- */
 #map2d-panel .ry-scope{position:absolute; left:10px; top:10px; font:9px var(--rt-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--ink-dim); background:var(--rt-sunk); border:1px solid var(--rt-line); border-radius:2px; padding:3px 8px; pointer-events:none; z-index:3}
@@ -15608,6 +15609,8 @@ function yoYears(){ const all=!Y.on&&S.year==='all', box=$('ryYears'); $('ryPane
         <span class="ry-yc-go" aria-hidden="true">Replay ▸</span></button>`; }).join('');
   box.querySelectorAll('.ry-yc').forEach(b=>b.onclick=()=>yoSetYear(+b.dataset.y,0)); }
 const TT=document.createElement('div'); TT.className='rt-tt'; TT.hidden=true; document.body.appendChild(TT);
+/* the preview can be tapped on a phone: the tap stops here (it never reaches the country below) and just closes it */
+TT.addEventListener('click',ev=>{ ev.stopPropagation(); ev.preventDefault(); TT.hidden=true; });
 function tt(ev,html){ TT.innerHTML=html; TT.hidden=false; TT.style.left=(ev.clientX+14)+'px'; TT.style.top=(ev.clientY+14)+'px'; } function untt(){ TT.hidden=true; }
 
 /* ---------- modes ---------- */
