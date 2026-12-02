@@ -3666,9 +3666,9 @@ svg.fx-trace path.fx-p{stroke-dasharray:1; animation:fxLine .9s steps(14) backwa
 @keyframes fxBloom{0%{opacity:0; transform:scale(.4)} 35%{opacity:1} 100%{transform:scale(1)}}
 @keyframes fxHolo{0%{opacity:0; transform:rotate(var(--tilt,0deg)) perspective(500px) rotateX(68deg) translateY(24px); filter:brightness(2.2) saturate(0)}
   50%{opacity:.7} 70%{filter:brightness(1.4) saturate(1)} 100%{opacity:1; transform:rotate(var(--tilt,0deg)); filter:none}}
-html[data-theme="light"]:is([data-motion="full"],[data-motion="calm"]) .anim-stamp{animation:fxStrike .62s cubic-bezier(.3,.6,.3,1) backwards; animation-delay:calc(var(--i,0) * 70ms)}
-html[data-theme="light"]:is([data-motion="full"],[data-motion="calm"]) .anim-stamp .stamp-cancel{animation:fxBloom .5s ease-out backwards; animation-delay:calc(var(--i,0) * 70ms + .5s)}
-html[data-theme="dark"]:is([data-motion="full"],[data-motion="calm"]) .anim-stamp{animation:fxHolo .7s cubic-bezier(.2,.8,.2,1) backwards, fxFlicker .5s steps(1) backwards; animation-delay:calc(var(--i,0) * 55ms), calc(var(--i,0) * 55ms + .55s)}
+html[data-theme="light"]:is([data-motion="full"],[data-motion="calm"]) .anim-stamp{animation:fxStrike .44s cubic-bezier(.3,.6,.3,1) backwards; animation-delay:calc(var(--i,0) * 55ms)}
+html[data-theme="light"]:is([data-motion="full"],[data-motion="calm"]) .anim-stamp .stamp-cancel{animation:fxBloom .36s ease-out backwards; animation-delay:calc(var(--i,0) * 55ms + .34s)}
+html[data-theme="dark"]:is([data-motion="full"],[data-motion="calm"]) .anim-stamp{animation:fxHolo .46s cubic-bezier(.2,.8,.2,1) backwards, fxFlicker .34s steps(1) backwards; animation-delay:calc(var(--i,0) * 45ms), calc(var(--i,0) * 45ms + .36s)}
 
 /* ---- odometer figures (paper) ---- */
 .fx-od{display:inline-flex; vertical-align:baseline}
@@ -6779,9 +6779,11 @@ function staggerIn(host, sel, animate, cls, cap){
   if(!host) return;
   const els = host.querySelectorAll(sel);
   if(!animate || prefersReducedMotion()){ els.forEach(e=>e.classList.remove(cls)); return; }
-  const lim = cap||24;
-  els.forEach((e,i)=>{ e.style.setProperty('--i', Math.min(i, lim)); e.classList.add(cls); });
+  els.forEach((e,i)=>{ e.style.setProperty('--i', staggerStep(i, els.length)); e.classList.add(cls); });
 }
+/* A cascade is squeezed into about six steps however many items it has, so a folder of 40 stamps lands
+   in well under half a second instead of one stamp after another for two or three seconds. */
+function staggerStep(i, n){ const k=n>7 ? 6/(n-1) : 1; return +(i*k).toFixed(3); }
 
 /* Replay every entrance animation inside a collapsible when it's reopened.
 
@@ -6808,7 +6810,7 @@ function replayAnims(scope){
     els.forEach(e=>e.classList.remove(a.cls));
     void scope.offsetWidth;                       // one reflow per group, not per node
     els.forEach((e,i)=>{
-      if(a.stagger) e.style.setProperty('--i', Math.min(i, a.cap||24));
+      if(a.stagger) e.style.setProperty('--i', staggerStep(i, els.length));
       e.classList.add(a.cls);
     });
   });
@@ -8312,14 +8314,17 @@ function perfPath(W,H,r,s,inset){
 // element so the traced outline always matches the actual perforation.
 function syncStampPerf(host){
   if(!host) return;
+  /* every measurement first, then every write: reading a size after a write forces the whole page to
+     lay out again, once per stamp, which is what made folders slow to open */
+  const jobs=[];
   host.querySelectorAll('.stamp-item').forEach(el=>{
     const svg=el.querySelector('.stamp-perf'); if(!svg) return;
     const rect=el.getBoundingClientRect();
     const W=rect.width, H=rect.height; if(!(W>0&&H>0)) return;
     const cs=getComputedStyle(el);
-    const r=parseFloat(cs.getPropertyValue('--r'))||4;
-    const s=parseFloat(cs.getPropertyValue('--s'))||12;
-    const sw=parseFloat(getComputedStyle(svg.querySelector('path')).strokeWidth)||1.5;
+    jobs.push([svg, W, H, parseFloat(cs.getPropertyValue('--r'))||4, parseFloat(cs.getPropertyValue('--s'))||12, parseFloat(getComputedStyle(svg.querySelector('path')).strokeWidth)||1.5]);
+  });
+  jobs.forEach(([svg,W,H,r,s,sw])=>{
     svg.setAttribute('viewBox','0 0 '+W.toFixed(2)+' '+H.toFixed(2));
     // inset = sw/2 is the exact fit: the stroke's outer edge lands on the box edge (so it rides the
     // perforation, not inset from it) while its notch arcs clear the mask cuts by just enough to
