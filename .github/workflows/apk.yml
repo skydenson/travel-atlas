@@ -2,7 +2,7 @@ name: Android app
 
 on:
   push:
-    branches: [main]
+    branches: [main, app]   # the app lives on 'app'; 'main' on GitHub is the website
     paths: ['app/**', 'android/**', 'pipeline/**', 'package.json', 'package-lock.json', 'capacitor.config.json', '.github/workflows/apk.yml']
   workflow_dispatch:
 
