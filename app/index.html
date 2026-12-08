@@ -6015,6 +6015,46 @@ html[data-motion="full"] .br-grid .ring2{animation:brPulse 2.4s steps(12) infini
 #timeBtn .time-ic{font-size:16px; line-height:1}
 #timeBtn.time-present{box-shadow:0 0 0 2px var(--hot), 0 0 10px rgba(var(--warn-rgb),.35)}
 :root[data-theme="dark"] #timeBtn.time-present{box-shadow:0 0 0 2px var(--b-cyan, #6ee7ff), 0 0 12px rgba(110,231,255,.45)}
+
+/* ---------- lighter entrances (scroll performance) ----------
+   Each card now arrives with one plain slide, and the small pieces inside it (stamps, tape,
+   pins, handwriting, circles) just fade. Rotation, scale and brightness all made the browser
+   redraw the card on every frame; opacity and a straight move are handled by the GPU.
+   Redefining a keyframe later in the sheet replaces the earlier one, so timings are kept. */
+@keyframes fxSettle{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes fxBoot{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes ldSlideL{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes ldSlideR{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes tlLand{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes tlCard{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes weLay{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes vlSlide{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes yySlide{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes prSlide{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes dnSlide{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes glSlide{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes cpIn{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes tcRoll{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes ldDrop{from{opacity:0}}
+@keyframes ldStamp{from{opacity:0}}
+@keyframes tlStamp{from{opacity:0}}
+@keyframes tlPm{from{opacity:0}}
+@keyframes tlTab{from{opacity:0}}
+@keyframes wePin{from{opacity:0}}
+@keyframes weCart{from{opacity:0}}
+@keyframes weRose{from{opacity:0}}
+@keyframes yyWrite{from{opacity:0}}
+@keyframes yyCircle{from{opacity:0}}
+@keyframes prClip{from{opacity:0}}
+@keyframes prLine{from{opacity:0}}
+@keyframes dnTape{from{opacity:0}}
+@keyframes reSeal{from{opacity:0}}
+@keyframes reUnfold{from{opacity:0}}
+@keyframes tcTag{from{opacity:0}}
+@keyframes cpStrike{from{opacity:0}}
+/* Light mode: each paper panel (texture, deckle edge, layered shadows) is painted once onto its
+   own layer, so scrolling moves the finished picture instead of repainting the paper. */
+html[data-theme="light"] .panel:not(.rt-full){will-change:transform}
 </style>
 
 <script>document.body.classList.add("pg-1")</script>
@@ -6776,10 +6816,20 @@ function staggerInView(host, sel, animate, cls, cap){
 
 /* Staggered entrance for a list/grid of freshly-rendered nodes. Sets a --i index the CSS turns
    into an animation-delay, capped so a 60-cell heatmap doesn't take four seconds to finish. */
+/* Stamps: only the ones actually on screen (first row or two) play the strike; the rest of the
+   wall is simply there when you scroll to it. A wall of 100+ stamps each striking as it scrolled
+   in was the single biggest cause of scroll lag. Reads every rect first, then writes. */
+function onScreenOnly(els, max){
+  const vh=window.innerHeight||document.documentElement.clientHeight, out=[];
+  const rs=[...els].map(e=>e.getBoundingClientRect());
+  rs.forEach((r,i)=>{ if(out.length<max && r.height>0 && r.bottom>0 && r.top<vh) out.push(els[i]); });
+  return out;
+}
 function staggerIn(host, sel, animate, cls, cap){
   if(!host) return;
-  const els = host.querySelectorAll(sel);
+  let els = host.querySelectorAll(sel);
   if(!animate || prefersReducedMotion()){ els.forEach(e=>e.classList.remove(cls)); return; }
+  if(cls==='anim-stamp'){ els.forEach(e=>e.classList.remove(cls)); els=onScreenOnly(els, 15); }
   els.forEach((e,i)=>{ e.style.setProperty('--i', staggerStep(i, els.length)); e.classList.add(cls); });
 }
 /* A cascade is squeezed into about six steps however many items it has, so a folder of 40 stamps lands
@@ -6806,10 +6856,11 @@ const REOPEN_ANIMS=[
 function replayAnims(scope){
   if(!scope || prefersReducedMotion()) return;
   REOPEN_ANIMS.forEach(a=>{
-    const els=scope.querySelectorAll(a.sel);
+    let els=scope.querySelectorAll(a.sel);
     if(!els.length) return;
     els.forEach(e=>e.classList.remove(a.cls));
     void scope.offsetWidth;                       // one reflow per group, not per node
+    if(a.cls==='anim-stamp') els=onScreenOnly(els, 15);
     els.forEach((e,i)=>{
       if(a.stagger) e.style.setProperty('--i', staggerStep(i, els.length));
       e.classList.add(a.cls);
@@ -8012,10 +8063,20 @@ function provShapeSVG(key, unit, color){
   return out;
 }
 
+/* A hidden nation's book is not built (a page of 50 books was ~6,000 nodes, most never seen).
+   It is emptied and marked owed; showBook() pays it when that tab opens. */
+var PROV_OWED = new Set();
+function provLazyPay(book){
+  if(!book) return;
+  Object.keys(PROV_BOOKS).forEach(k=>{ if(PROV_OWED.has(k) && book.querySelector('#'+PROV_BOOKS[k].host)){ PROV_OWED.delete(k); renderProvinceStampGrid(k); } });
+}
 function renderProvinceStampGrid(key){
   const cfg=PROV_BOOKS[key];
   const host=document.getElementById(cfg.host);
   if(!host) return;
+  const book=host.closest('.cm-book');
+  if(book && book.hidden){ host.innerHTML=''; PROV_OWED.add(key); return; }
+  PROV_OWED.delete(key);
   const units=provUnits(key);
   if(!units.length){ host.innerHTML=''; return; }
   const rows=units.map(u=>Object.assign({}, u, provStats(key,u)));
@@ -15884,7 +15945,7 @@ function buildDetail(){ const N=nation(), el=$('cmDetail'); el.hidden=!N.groups;
   el.innerHTML=`<button type="button" data-f="0" aria-pressed="${!S.fine}">${N.units}</button><button type="button" data-f="1" aria-pressed="${S.fine}">${N.fine}</button>`;
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const f=b.dataset.f==='1'; if(f===S.fine) return; S.fine=f; S.focus=null; $('cmCard').hidden=true; draw(true); }); }
 /* ---------- stamps ---------- */
-function showBook(){ panel.querySelectorAll('.cm-book').forEach(b=>{ b.hidden=!(b.dataset.k===S.n&&(b.dataset.fine===undefined||(b.dataset.fine==='1')===(S.fine&&S.n==='jp'))); }); }
+function showBook(){ panel.querySelectorAll('.cm-book').forEach(b=>{ b.hidden=!(b.dataset.k===S.n&&(b.dataset.fine===undefined||(b.dataset.fine==='1')===(S.fine&&S.n==='jp'))); if(!b.hidden && typeof provLazyPay==='function') provLazyPay(b); }); }
 function stampName(el){ const t=(el.getAttribute('title')||'').split(' · ')[0].trim(); if(t) return t; const n=el.querySelector('.stamp-name'); return n?n.textContent.trim():''; }
 function unitFor(name){ const k=norm(name); if(!k) return null; const list=Object.values(U);
   let u=list.find(x=>norm(x.name)===k)||list.find(x=>norm(x.x.raw||'')===k)||list.find(x=>(x.x.provs||[]).some(p=>norm(p)===k)); return u?u.name:null; }
