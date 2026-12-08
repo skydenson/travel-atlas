@@ -4356,6 +4356,7 @@ html[data-theme="dark"] .cp-arm-img{filter:drop-shadow(0 0 6px rgba(110,231,255,
   background:rgba(251,243,220,.9); box-shadow:0 1px 3px rgba(58,40,18,.3); opacity:0; transform:translateY(3px); transition:opacity .2s, transform .2s}
 .cp-map:hover .cp-map-go,.cp-map:focus-visible .cp-map-go{opacity:1; transform:none}
 .cp-map:focus-visible{outline:2px dashed #9C3B2A; outline-offset:3px}
+.cp-map.cp-map-still{cursor:default}
 @media (hover:none){ .cp-map-go{opacity:1; transform:none} }
 html[data-theme="dark"] .cp-map{background:rgba(7,10,20,.6); box-shadow:inset 0 0 0 1px rgba(110,231,255,.45), 0 0 18px -6px rgba(110,231,255,.35)}
 html[data-theme="dark"] .cp-map-go{font:600 11px/1 var(--b-ui); letter-spacing:.12em; text-transform:uppercase; color:var(--b-cyan); background:rgba(7,10,20,.85); box-shadow:inset 0 0 0 1px rgba(110,231,255,.45)}
@@ -7608,6 +7609,7 @@ function countryProfileHTML(P){
   const jump=(go,em,lab)=>'<button type="button" class="cp-jump" data-go="'+go+'"><span class="em">'+em+'</span><span>'+lab+'</span><span class="ar" aria-hidden="true">→</span></button>';
   const jumps = (L.pie?jump('pie','\u{1F3D9}️','Cities in '+esc(P.label)):'');   // the map opens from its own section; photos are linked above   // photos are already linked above
   let cmap=null; try{ cmap = window.atlasCountryMap && window.atlasCountryMap.svg ? window.atlasCountryMap.svg(P.flag) : null; }catch(e){ console.warn('profile map', e); }
+  let cshape=null; if(!cmap) try{ cshape = window.atlasCountryMap && window.atlasCountryMap.shape ? window.atlasCountryMap.shape(P.flag) : null; }catch(e){ console.warn('profile shape', e); }
   const sec=(t,body,cls)=> body ? '<section class="cp-sec '+(cls||'')+'"><h4 class="cp-h">'+t+'</h4>'+body+'</section>' : '';
 
   return '<div class="cp-desk"><div class="cp-under" aria-hidden="true"></div>'
@@ -7624,6 +7626,7 @@ function countryProfileHTML(P){
     + sec('Guides & photos', tiles ? '<div class="cp-tiles">'+tiles+'</div>' : '')
     + (cmap ? sec('Map <span class="cp-more">'+esc(cmap.cap)+'</span>', '<button type="button" class="cp-map" data-go="map" title="Open the full country map">'+cmap.svg+'<span class="cp-map-go">Open country map →</span></button>'
         + (cmap.arms && cmap.arms.length ? '<div class="cp-arms'+(cmap.armsKind!=='ch'?' cp-flags':'')+'">'+cmap.arms.map(a=>'<figure class="cp-arm" title="'+esc(a.name)+'">'+(cmap.armsKind==='us'?usFlagImg(a.name,'cp-flag-img'):cmap.armsKind==='gb'?(GB_FLAG_IMG[a.name]?'<img class="cp-flag-img" src="'+GB_FLAG_IMG[a.name]+'" alt="" aria-hidden="true">':''):CH_ARMS(a.name,'cp-arm-img'))+'<figcaption>'+esc(a.name)+'<span>'+(a.days?a.days+'d':'day trip')+'</span></figcaption></figure>').join('')+'</div>' : ''), 'cp-mapsec') : '')
+    + (cshape ? sec('Map'+(cshape.cap?' <span class="cp-more">'+esc(cshape.cap)+'</span>':''), '<div class="cp-map cp-map-still">'+cshape.svg+'</div>') : '')
     + sec('Cities', tags)
     + (jumps ? '<nav class="cp-jumps" aria-label="Open elsewhere in the atlas">'+jumps+'</nav>' : '')
     + '</article></div>';
@@ -9363,8 +9366,14 @@ function updateYearCompare(){
   html += buildRow('States visited', YEARS.map((y,i)=>statesFor(i)));
   html += buildRow('Countries visited', YEARS.map((y,i)=>countriesFor(i)));
   /* the flags of that year's countries, most days first. Folded by default: the arrow by the row title opens it */
-  const flagsFor = i => DATA.countries.filter(c=>(c.days[i]||0)>0).sort((a,b)=>(b.days[i]||0)-(a.days[i]||0))
-    .map(c=>'<span class="yoy-flag" title="'+c.name+'">'+c.flag+'</span>').join('');
+  /* in the order you first arrived in each country that year, the same as the light mode pocket */
+  const firstIn=i=>{ const m={}; if(typeof DAYS_COUNTRY==='undefined'||typeof DNA_D0==='undefined') return m;
+    const y=YEARS[i], a=Math.round((new Date(y,0,1)-DNA_D0)/86400000), b=Math.round((new Date(y+1,0,1)-DNA_D0)/86400000);
+    for(let d=Math.max(0,a); d<Math.min(b,DAYS_COUNTRY.length); d++){ const f=DAYS_COUNTRY[d]; if(f&&f!==HOME_FLAG&&m[f]===undefined) m[f]=d; }
+    (typeof dayTripCountries==='function'?dayTripCountries():[]).forEach(t=>{ if(!t.date) return; const d=Math.round((new Date(t.date+'T00:00:00')-DNA_D0)/86400000); if(d>=a&&d<b&&m[t.flag]===undefined) m[t.flag]=d-.5; });
+    return m; };
+  const flagsFor = i => { const m=firstIn(i); return DATA.countries.filter(c=>(c.days[i]||0)>0).sort((x,z)=>(m[x.flag]??1e9)-(m[z.flag]??1e9)||(z.days[i]||0)-(x.days[i]||0))
+    .map(c=>'<span class="yoy-flag" title="'+c.name+'">'+c.flag+'</span>').join(''); };
   html += buildRow('New Countries Visited', YEARS.map((y,i)=>newCountriesFor(i)));
   html += '</div>';
   wrap.innerHTML = html;
@@ -15939,6 +15948,27 @@ window.atlasCountryMap={ has:f=>NATIONS.some(N=>N.flag===f),
       /* Switzerland only: the arms of every canton visited, most days first */
       armsKind: N.k,
       arms: (N.k==='ch'||N.k==='us'||N.k==='gb') ? all.filter(u=>u.visited).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name)).map(u=>({name:u.name, days:u.total})) : null }; },
+  /* countries with no state map: the country's own outline with the visited cities dotted. No link out. */
+  shape:f=>{ if(typeof PROFILE_SHAPES==='undefined') return null;
+    const iso=[...f].map(c=>String.fromCharCode(c.codePointAt(0)-0x1F1E6+65)).join(''); const T=PROFILE_SHAPES[iso]; if(!T) return null;
+    readPal(); const cs=getComputedStyle(panel), v=n=>cs.getPropertyValue(n).trim();
+    const geo=topojson.feature(T,T.objects.s), WW=960;
+    const pj=d3.geoMercator(); pj.fitExtent([[20,20],[WW-20,1100]],geo); const g=d3.geoPath(pj), bb=g.bounds(geo);
+    const pad=24, x0=bb[0][0]-pad, y0=bb[0][1]-pad, w=bb[1][0]-bb[0][0]+pad*2, h=bb[1][1]-bb[0][1]+pad*2;
+    const cd=(typeof CITYDATA!=='undefined'?CITYDATA:[]), CF=(typeof CITY_FLAG!=='undefined'?CITY_FLAG:{}), CO=(typeof COORD!=='undefined'?COORD:{});
+    const MC={}; ((typeof MAPDATA!=='undefined'&&MAPDATA.cities)||[]).forEach(c=>{ MC[c.name]=[c.lat,c.lng]; });
+    const ll=n=>CO[n]||MC[n]||(n==='Paris'?[48.86,2.35]:null);
+    const pts=cd.filter(c=>c.total>0 && CF[c.name]===f && ll(c.name)).map(c=>{ const q=ll(c.name); return {n:c.name,p:pj([q[1],q[0]]),d:c.total}; }).filter(x=>x.p).sort((a,b)=>b.d-a.d);
+    const land=scale(1)(.06);
+    const cmx=Math.max(1,...pts.map(x=>x.d)), fs=Math.max(16,Math.round(Math.max(w,h)/24)), placed=[], labs=[];
+    pts.forEach(x=>{ if(labs.length>=8) return; const lw=x.n.length*fs*.62+6; x.left = x.p[0]+10+lw > x0+w-4;
+      const box={x:x.left?x.p[0]-10-lw:x.p[0]+8,y:x.p[1]-fs,w:lw,h:fs+4};
+      if(placed.some(b=>!(box.x+box.w<b.x||b.x+b.w<box.x||box.y+box.h<b.y||b.y+b.h<box.y))) return; placed.push(box); labs.push(x); });
+    const dots=pts.map(x=>`<circle cx="${x.p[0].toFixed(1)}" cy="${x.p[1].toFixed(1)}" r="${(fs*(.3+.35*Math.sqrt(x.d/cmx))).toFixed(1)}" fill="${v('--cm-cityfill')}" stroke="${v('--cm-citystroke')}" stroke-width="${(fs/9).toFixed(1)}"><title>${x.n} · ${x.d} day${x.d===1?'':'s'}</title></circle>`).join('');
+    const ink=v('--ink')||'#3A2A18';
+    const text=labs.map(x=>`<text x="${(x.left?x.p[0]-10:x.p[0]+10).toFixed(1)}" text-anchor="${x.left?'end':'start'}" y="${(x.p[1]+fs*.35).toFixed(1)}" font-size="${fs}" fill="${ink}" stroke="${v('--cm-stage')}" stroke-width="${(fs/4).toFixed(1)}" stroke-linejoin="round" paint-order="stroke" font-family="'Courier Prime','Courier New',monospace" font-weight="600">${x.n}</text>`).join('');
+    return { svg:`<svg class="cp-map-svg" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of visited cities" style="background:${v('--cm-ocean')}"><path d="${g(geo)||''}" fill="${land}" stroke="${v('--cm-landline')}" stroke-width="1.6" stroke-linejoin="round"/>${dots}${text}</svg>`,
+      cap: pts.length ? pts.length+' '+(pts.length===1?'city':'cities')+' visited' : '' }; },
   open:f=>{ const N=NATIONS.find(N=>N.flag===f); if(!N) return false;
     if(S.n!==N.k){ S.n=N.k; S.fine=false; S.focus=null; $('cmCard').hidden=true; untt(); buildTabs(); draw(true); } return true; } };
 function buildDetail(){ const N=nation(), el=$('cmDetail'); el.hidden=!N.groups; if(!N.groups) return;
