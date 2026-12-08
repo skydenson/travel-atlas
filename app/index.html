@@ -15957,7 +15957,8 @@ window.atlasCountryMap={ has:f=>NATIONS.some(N=>N.flag===f),
     const pad=24, x0=bb[0][0]-pad, y0=bb[0][1]-pad, w=bb[1][0]-bb[0][0]+pad*2, h=bb[1][1]-bb[0][1]+pad*2;
     const cd=(typeof CITYDATA!=='undefined'?CITYDATA:[]), CF=(typeof CITY_FLAG!=='undefined'?CITY_FLAG:{}), CO=(typeof COORD!=='undefined'?COORD:{});
     const MC={}; ((typeof MAPDATA!=='undefined'&&MAPDATA.cities)||[]).forEach(c=>{ MC[c.name]=[c.lat,c.lng]; });
-    const ll=n=>CO[n]||MC[n]||(n==='Paris'?[48.86,2.35]:null);
+    const CE=(typeof CENTROID!=='undefined'?CENTROID:{});   // a city state (Singapore) sits at its centre, not at the airport
+    const ll=n=>CE[n]||CO[n]||MC[n]||(n==='Paris'?[48.86,2.35]:null);
     const pts=cd.filter(c=>c.total>0 && CF[c.name]===f && ll(c.name)).map(c=>{ const q=ll(c.name); return {n:c.name,p:pj([q[1],q[0]]),d:c.total}; }).filter(x=>x.p).sort((a,b)=>b.d-a.d);
     const land=scale(1)(.06);
     const cmx=Math.max(1,...pts.map(x=>x.d)), fs=Math.max(16,Math.round(Math.max(w,h)/24)), placed=[], labs=[];
