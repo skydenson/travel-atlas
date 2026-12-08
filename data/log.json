@@ -3006,7 +3006,7 @@
    "section": "EUROPE"
   },
   {
-   "date": "2026-11-20",
+   "date": "2026-11-19",
    "mode": "plane",
    "dep": "Lisbon",
    "via": null,
@@ -3019,16 +3019,29 @@
    "section": "EUROPE"
   },
   {
-   "date": "2026-11-21",
+   "date": "2026-11-20",
    "mode": "train",
    "dep": "Paris",
-   "via": "Grenoble",
-   "arr": "Geneva",
-   "flag": "🇨🇭",
+   "via": null,
+   "arr": "Grenoble",
+   "flag": "🇫🇷",
    "notes": "Reunite w/ Cem",
    "provider": null,
    "sheet": 2026,
    "row": 60,
+   "section": "EUROPE"
+  },
+  {
+   "date": "2026-11-22",
+   "mode": "bus",
+   "dep": "Grenoble",
+   "via": null,
+   "arr": "Geneva",
+   "flag": "🇨🇭",
+   "notes": null,
+   "provider": null,
+   "sheet": 2026,
+   "row": 61,
    "section": "EUROPE"
   },
   {
@@ -3041,7 +3054,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 61,
+   "row": 62,
    "section": "EUROPE"
   },
   {
@@ -3054,11 +3067,11 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 62,
+   "row": 63,
    "section": "EUROPE"
   },
   {
-   "date": "2026-11-24",
+   "date": "2026-11-23",
    "mode": "bus",
    "dep": "Annecy",
    "via": null,
@@ -3067,7 +3080,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 63,
+   "row": 64,
    "section": "EUROPE"
   },
   {
@@ -3080,11 +3093,11 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 64,
+   "row": 65,
    "section": "EUROPE"
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-11-26",
    "mode": "bus",
    "dep": "Lyon",
    "via": null,
@@ -3093,7 +3106,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 65,
+   "row": 66,
    "section": "EUROPE"
   },
   {
@@ -3106,7 +3119,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2026,
-   "row": 66,
+   "row": 67,
    "section": "EUROPE"
   },
   {
@@ -3119,7 +3132,7 @@
    "notes": null,
    "provider": "Air Portugal TP453",
    "sheet": 2026,
-   "row": 67,
+   "row": 68,
    "section": "EUROPE"
   },
   {
@@ -3361,7 +3374,7 @@
    "mode": "plane",
    "dep": "Dubai",
    "via": null,
-   "arr": "New York City",
+   "arr": "New York",
    "flag": "🇺🇸",
    "notes": null,
    "provider": null,
@@ -3370,24 +3383,11 @@
    "section": "AMERICA"
   },
   {
-   "date": "2027-01-20",
+   "date": "2027-01-28",
    "mode": "plane",
-   "dep": "New York City",
+   "dep": "New York",
    "via": null,
-   "arr": "Houston",
-   "flag": "🇺🇸",
-   "notes": "Home",
-   "provider": null,
-   "sheet": 2027,
-   "row": 7,
-   "section": "AMERICA"
-  },
-  {
-   "date": "2027-01-24",
-   "mode": "plane",
-   "dep": "Houston",
-   "via": null,
-   "arr": "New York City",
+   "arr": "San Diego",
    "flag": "🇺🇸",
    "notes": null,
    "provider": null,
@@ -3396,20 +3396,7 @@
    "section": "AMERICA"
   },
   {
-   "date": "2027-01-27",
-   "mode": "plane",
-   "dep": "New York City",
-   "via": null,
-   "arr": "San Diego",
-   "flag": "🇺🇸",
-   "notes": null,
-   "provider": null,
-   "sheet": 2027,
-   "row": 9,
-   "section": "AMERICA"
-  },
-  {
-   "date": "2027-01-27",
+   "date": "2027-01-28",
    "mode": "car",
    "dep": "San Diego",
    "via": null,
@@ -3418,7 +3405,7 @@
    "notes": "Rosemary",
    "provider": null,
    "sheet": 2027,
-   "row": 10,
+   "row": 9,
    "section": "AMERICA"
   },
   {
@@ -3431,7 +3418,7 @@
    "notes": null,
    "provider": null,
    "sheet": 2027,
-   "row": 13,
+   "row": 12,
    "section": "AMERICA"
   },
   {
@@ -3439,17 +3426,17 @@
    "mode": "plane",
    "dep": "San Diego",
    "via": null,
-   "arr": "New York City",
+   "arr": "New York",
    "flag": "🇺🇸",
    "notes": null,
    "provider": null,
    "sheet": 2027,
-   "row": 14,
+   "row": 13,
    "section": "AMERICA"
   },
   {
    "date": "2027-02-11",
-   "mode": "train",
+   "mode": null,
    "dep": "New York City",
    "via": null,
    "arr": "Philadelphia",
@@ -3462,7 +3449,7 @@
   },
   {
    "date": "2027-02-14",
-   "mode": "train",
+   "mode": null,
    "dep": "Philadelphia",
    "via": null,
    "arr": "New York City",
@@ -3471,6 +3458,32 @@
    "provider": null,
    "sheet": 2027,
    "row": 17,
+   "section": "AMERICA"
+  },
+  {
+   "date": null,
+   "mode": "plane",
+   "dep": "New York",
+   "via": null,
+   "arr": "Houston",
+   "flag": "🇺🇸",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 19,
+   "section": "AMERICA"
+  },
+  {
+   "date": null,
+   "mode": "plane",
+   "dep": "Houston",
+   "via": null,
+   "arr": "New York",
+   "flag": "🇺🇸",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 20,
    "section": "AMERICA"
   },
   {
@@ -3591,6 +3604,11 @@
    "year": 2027,
    "row": 26,
    "name": "AMERICA"
+  },
+  {
+   "year": 2027,
+   "row": 34,
+   "name": "EUROPE"
   }
  ]
 }

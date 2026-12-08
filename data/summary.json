@@ -1,7 +1,7 @@
 {
  "source": {
   "file": "Travel_Log.xlsx",
-  "modified": "2026-11-26T09:11:33.000Z"
+  "modified": null
  },
  "years": [
   2022,
@@ -161,10 +161,10 @@
     0,
     0,
     2,
-    8,
+    9,
     0
    ],
-   "total": 10
+   "total": 11
   },
   {
    "name": "Switzerland",
@@ -1094,6 +1094,21 @@
    "total": 4
   },
   {
+   "name": "Grenoble",
+   "nation": "France",
+   "flag": "",
+   "region": "Europe",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    0
+   ],
+   "total": 4
+  },
+  {
    "name": "Mexico City",
    "nation": "Mexico",
    "flag": "",
@@ -1209,21 +1224,6 @@
     0,
     2,
     1,
-    0
-   ],
-   "total": 3
-  },
-  {
-   "name": "Grenoble",
-   "nation": "France",
-   "flag": "",
-   "region": "Europe",
-   "days": [
-    0,
-    0,
-    0,
-    0,
-    3,
     0
    ],
    "total": 3
@@ -1912,6 +1912,6 @@
   7,
   0
  ],
- "totalDaysAbroad": 308,
+ "totalDaysAbroad": 309,
  "totalUSDays": 1607
 }
