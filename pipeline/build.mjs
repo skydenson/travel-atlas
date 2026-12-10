@@ -22,6 +22,18 @@ html = html.replace(local, (tag, name) => {
 });
 if (!used.length) throw new Error('build: no local scripts found to inline');
 
+// ATLAS_UNTIL=YYYY-MM-DD builds a copy that ends on that day (the TIME RANGE code in the page cuts every
+// table there before anything draws), e.g. the 2022 to 2026 copy for family.
+const until = process.env.ATLAS_UNTIL;
+if (until) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(until)) throw new Error('build: ATLAS_UNTIL must be YYYY-MM-DD');
+  const head = '<head>';
+  if (!html.includes(head)) throw new Error('build: no <head> to inject ATLAS_UNTIL into');
+  html = html.replace(head, `${head}\n<script>window.ATLAS_UNTIL='${until}';</script>`);
+  const span = /Where every day was spent · 2022–\d{4}/;
+  if (!span.test(html)) throw new Error('build: year span caption not found');
+  html = html.replace(span, `Where every day was spent · 2022–${until.slice(0, 4)}`);
+}
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'index.html'), html);
-console.log(`build: dist/index.html (${(html.length / 1e6).toFixed(2)} MB), inlined ${used.join(', ')}`);
+console.log(`build: dist/index.html (${(html.length / 1e6).toFixed(2)} MB), inlined ${used.join(', ')}${until ? ', ends ' + until : ''}`);

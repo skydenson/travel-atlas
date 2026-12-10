@@ -16,6 +16,15 @@ concurrency:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    # two copies: the full atlas, and the family copy that ends on Dec 31 2026 (no 2027)
+    strategy:
+      max-parallel: 1
+      matrix:
+        include:
+          - variant: ''
+            until: ''
+          - variant: '-Family-2022-2026'
+            until: '2026-12-31'
     env:
       APP_VERSION_CODE: ${{ github.run_number }}
       APP_VERSION_NAME: 1.0.${{ github.run_number }}
@@ -27,6 +36,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build the page
+        env:
+          ATLAS_UNTIL: ${{ matrix.until }}
         run: node pipeline/build.mjs
       - name: Build the app files (local libraries, bundled fonts)
         run: node pipeline/build-app.mjs
@@ -63,11 +74,11 @@ jobs:
       - name: Name the APK
         run: |
           mkdir -p out
-          cp android/app/build/outputs/apk/release/app-release.apk "out/TravelAtlas-$APP_VERSION_NAME.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "out/TravelAtlas${{ matrix.variant }}-$APP_VERSION_NAME.apk"
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
-          name: TravelAtlas-${{ env.APP_VERSION_NAME }}
+          name: TravelAtlas${{ matrix.variant }}-${{ env.APP_VERSION_NAME }}
           path: out/*.apk
       - name: Publish a release
         uses: softprops/action-gh-release@v2

@@ -6516,7 +6516,8 @@ function computeStateFirstVisit(){ STATE_FIRSTVISIT={}; DATA.states.forEach(s=>{
    cut at today before any module reads it, so each module simply draws less, with no
    special cases of its own. The 🕐 button in the header switches the range and reloads. */
 (function(){
-  var MODE='present', K=window.__ATLAS_KEEP||{}; try{ MODE=localStorage.getItem('atlasTimeMode')||K.mode||'present'; }catch(e){ MODE=K.mode||'present'; }
+  var DEF=window.ATLAS_UNTIL?'planned':'present';   // a copy that ends on a fixed day opens showing all of it
+  var MODE=DEF, K=window.__ATLAS_KEEP||{}; try{ MODE=localStorage.getItem('atlasTimeMode')||K.mode||DEF; }catch(e){ MODE=K.mode||DEF; }
   var pad=function(n){ return String(n).padStart(2,'0'); };
   var iso=function(x){ return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate()); };
   var d0=new Date(DNA_START+'T00:00:00');
@@ -6524,7 +6525,13 @@ function computeStateFirstVisit(){ STATE_FIRSTVISIT={}; DATA.states.forEach(s=>{
   var nDays=DNA_COUNTRY.reduce(function(a,r){ return a+r[1]; },0);
   var end=new Date(d0); end.setDate(end.getDate()+nDays-1);
   window.ATLAS_TIME={mode:MODE, start:DNA_START, end:iso(end), today:iso(today), cut:false};
-  if(MODE!=='present' || today>=end) return;
+  /* A build can end the whole atlas on a fixed day (ATLAS_UNTIL, set by pipeline/build.mjs, e.g. the
+     2022 to 2026 copy for family). That day caps both ranges; "present" still stops at today if sooner.
+     From here on `today` means the day the atlas stops. */
+  var UNTIL=window.ATLAS_UNTIL?new Date(window.ATLAS_UNTIL+'T00:00:00'):null;
+  var stop=MODE==='present'?today:null; if(UNTIL&&(!stop||UNTIL<stop)) stop=UNTIL;
+  if(!stop || stop>=end) return;
+  today=stop;
   var CUT=iso(today), cut=Math.round((today-d0)/864e5);          // days 0..cut are kept
   window.ATLAS_TIME.cut=true; window.ATLAS_TIME.cutDate=CUT;
   var HOMEF='\u{1F1FA}\u{1F1F8}';
