@@ -161,10 +161,10 @@
     0,
     0,
     2,
-    9,
+    12,
     0
    ],
-   "total": 11
+   "total": 14
   },
   {
    "name": "Switzerland",
@@ -190,9 +190,9 @@
     0,
     0,
     6,
-    5
+    3
    ],
-   "total": 11
+   "total": 9
   },
   {
    "name": "South Africa",
@@ -232,9 +232,9 @@
     0,
     0,
     0,
-    4
+    7
    ],
-   "total": 4
+   "total": 7
   },
   {
    "name": "Luxembourg",
@@ -377,6 +377,20 @@
    "total": 1
   },
   {
+   "name": "Spain",
+   "flag": "🇪🇸",
+   "region": "Europe",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "total": 0
+  },
+  {
    "name": "Germany",
    "flag": "🇩🇪",
    "region": "Europe",
@@ -400,9 +414,9 @@
     126,
     73,
     97,
-    5
+    3
    ],
-   "total": 672
+   "total": 670
   },
   {
    "name": "Nevada",
@@ -423,10 +437,10 @@
     10,
     8,
     0,
-    86,
-    57
+    83,
+    28
    ],
-   "total": 165
+   "total": 133
   },
   {
    "name": "California",
@@ -624,9 +638,9 @@
     121,
     73,
     97,
-    5
+    3
    ],
-   "total": 646
+   "total": 644
   },
   {
    "name": "New York City",
@@ -638,10 +652,10 @@
     10,
     8,
     0,
-    85,
-    57
+    82,
+    0
    ],
-   "total": 164
+   "total": 104
   },
   {
    "name": "Melbourne",
@@ -884,6 +898,21 @@
    "total": 8
   },
   {
+   "name": "Addis Ababa",
+   "nation": "Ethiopia",
+   "flag": "",
+   "region": "Africa",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    7
+   ],
+   "total": 7
+  },
+  {
    "name": "Cape Town",
    "nation": "South Africa",
    "flag": "",
@@ -899,6 +928,21 @@
    "total": 7
   },
   {
+   "name": "Grenoble",
+   "nation": "France",
+   "flag": "",
+   "region": "Europe",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    7,
+    0
+   ],
+   "total": 7
+  },
+  {
    "name": "Honolulu",
    "nation": "Hawaii",
    "flag": "",
@@ -910,21 +954,6 @@
     5,
     1,
     0
-   ],
-   "total": 7
-  },
-  {
-   "name": "Rosarito",
-   "nation": "Mexico",
-   "flag": "",
-   "region": "North America",
-   "days": [
-    0,
-    0,
-    0,
-    0,
-    2,
-    5
    ],
    "total": 7
   },
@@ -1019,6 +1048,21 @@
    "total": 5
   },
   {
+   "name": "Rosarito",
+   "nation": "Mexico",
+   "flag": "",
+   "region": "North America",
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    3
+   ],
+   "total": 5
+  },
+  {
    "name": "San Antonio",
    "nation": "Texas",
    "flag": "",
@@ -1049,21 +1093,6 @@
    "total": 5
   },
   {
-   "name": "Addis Ababa",
-   "nation": "Ethiopia",
-   "flag": "",
-   "region": "Africa",
-   "days": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    4
-   ],
-   "total": 4
-  },
-  {
    "name": "Chicago",
    "nation": "Illinois",
    "flag": "",
@@ -1089,21 +1118,6 @@
     0,
     4,
     0,
-    0
-   ],
-   "total": 4
-  },
-  {
-   "name": "Grenoble",
-   "nation": "France",
-   "flag": "",
-   "region": "Europe",
-   "days": [
-    0,
-    0,
-    0,
-    0,
-    4,
     0
    ],
    "total": 4
@@ -1912,6 +1926,6 @@
   7,
   0
  ],
- "totalDaysAbroad": 309,
- "totalUSDays": 1607
+ "totalDaysAbroad": 313,
+ "totalUSDays": 1573
 }

@@ -1,6 +1,6 @@
 {
  "firstDate": "2022-01-07",
- "lastDate": "2027-03-21",
+ "lastDate": "2027-03-24",
  "legs": [
   {
    "date": "2022-01-07",
@@ -2993,7 +2993,7 @@
    "section": "GRAD SCHOOL"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-11-18",
    "mode": "plane",
    "dep": "New York",
    "via": null,
@@ -3032,7 +3032,7 @@
    "section": "EUROPE"
   },
   {
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "mode": "bus",
    "dep": "Grenoble",
    "via": null,
@@ -3045,7 +3045,7 @@
    "section": "EUROPE"
   },
   {
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "mode": "bus",
    "dep": "Geneva",
    "via": null,
@@ -3058,7 +3058,7 @@
    "section": "EUROPE"
   },
   {
-   "date": "2026-11-23",
+   "date": "2026-11-22",
    "mode": "bus",
    "dep": "Chamonix",
    "via": null,
@@ -3461,7 +3461,7 @@
    "section": "AMERICA"
   },
   {
-   "date": null,
+   "date": "2027-02-18",
    "mode": "plane",
    "dep": "New York",
    "via": null,
@@ -3474,7 +3474,7 @@
    "section": "AMERICA"
   },
   {
-   "date": null,
+   "date": "2027-02-21",
    "mode": "plane",
    "dep": "Houston",
    "via": null,
@@ -3526,7 +3526,7 @@
    "section": "AFRICA"
   },
   {
-   "date": "2027-03-21",
+   "date": "2027-03-24",
    "mode": "plane",
    "dep": "Addis Ababa",
    "via": null,
@@ -3537,6 +3537,45 @@
    "sheet": 2027,
    "row": 27,
    "section": "AMERICA"
+  },
+  {
+   "date": null,
+   "mode": null,
+   "dep": "",
+   "via": null,
+   "arr": "",
+   "flag": "",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 35,
+   "section": "EUROPE"
+  },
+  {
+   "date": null,
+   "mode": null,
+   "dep": "",
+   "via": null,
+   "arr": "",
+   "flag": "",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 36,
+   "section": "EUROPE"
+  },
+  {
+   "date": null,
+   "mode": null,
+   "dep": "",
+   "via": null,
+   "arr": "",
+   "flag": "",
+   "notes": null,
+   "provider": null,
+   "sheet": 2027,
+   "row": 44,
+   "section": "EUROPE"
   }
  ],
  "sections": [
